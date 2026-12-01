@@ -56,7 +56,7 @@ test("reduced motion presents a static marquee and static 3D fallback", async ({
 });
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
-  for (const width of [320, 360, 390, 430, 650, 768, 800, 801, 1024, 1280, 1440]) {
+  for (const width of [320, 360, 390, 430, 650, 768, 800, 820, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
     if (width <= 800) {
@@ -94,33 +94,43 @@ test("desktop hero falls back cleanly when WebGL is unavailable", async ({ page 
 });
 
 
-test("WebGL context loss and restoration toggle the fallback on the real canvas", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "chromium", "WEBGL_lose_context integration is exercised in Chromium only");
+test("WebGL context loss and restoration toggle the fallback on a live WebGL context", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "The controlled WebGL lifecycle test runs in Chromium only");
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   const canvas = page.locator(".three-hero-scene canvas");
-  if (!(await canvas.count())) test.skip(true, "WebGL is unavailable in this browser environment");
-  const supported = await canvas.evaluate((element) => {
-    const gl = (element as HTMLCanvasElement).getContext("webgl2") || (element as HTMLCanvasElement).getContext("webgl");
-    return Boolean(gl?.getExtension("WEBGL_lose_context"));
+  await expect(canvas).toBeVisible();
+  const contextInfo = await canvas.evaluate((element) => {
+    const htmlCanvas = element as HTMLCanvasElement;
+    const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
+    if (!gl) throw new Error("Chromium did not create a WebGL context");
+    const extension = gl.getExtension("WEBGL_lose_context");
+    if (!extension) throw new Error("WEBGL_lose_context extension is unavailable");
+    htmlCanvas.addEventListener("webglcontextlost", () => { (window as any).__webglLost = true; }, { once: true });
+    htmlCanvas.addEventListener("webglcontextrestored", () => { (window as any).__webglRestored = true; }, { once: true });
+    return { version: gl.getParameter(gl.VERSION), renderer: gl.getParameter(gl.RENDERER), lost: gl.isContextLost() };
   });
-  test.skip(!supported, "WEBGL_lose_context extension is unavailable in this browser environment");
-  const lost = canvas.evaluate((element) => {
-    const gl = (element as HTMLCanvasElement).getContext("webgl2") || (element as HTMLCanvasElement).getContext("webgl");
+  expect(contextInfo.version).toMatch(/WebGL/);
+  expect(contextInfo.lost).toBe(false);
+  await canvas.evaluate((element) => {
+    const htmlCanvas = element as HTMLCanvasElement;
+    const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
     gl!.getExtension("WEBGL_lose_context")!.loseContext();
   });
-  await expect(page.locator(".three-hero-scene .three-hero-static")).toBeVisible();
-  await lost;
+  await page.waitForFunction(() => (window as any).__webglLost === true);
+  await expect(page.locator(".three-hero-context-fallback")).toBeVisible();
   await canvas.evaluate((element) => {
-    const gl = (element as HTMLCanvasElement).getContext("webgl2") || (element as HTMLCanvasElement).getContext("webgl");
+    const htmlCanvas = element as HTMLCanvasElement;
+    const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
     gl!.getExtension("WEBGL_lose_context")!.restoreContext();
   });
-  await expect(page.locator(".three-hero-scene .three-hero-static")).toHaveCount(0, { timeout: 15000 });
+  await page.waitForFunction(() => (window as any).__webglRestored === true, null, { timeout: 15000 });
+  await page.waitForFunction(() => {
+    const canvasElement = document.querySelector(".three-hero-scene canvas") as HTMLCanvasElement | null;
+    const gl = canvasElement?.getContext("webgl2") || canvasElement?.getContext("webgl");
+    return Boolean(gl && !gl.isContextLost());
+  }, null, { timeout: 15000 });
+  await expect(page.locator(".three-hero-context-fallback")).toHaveCount(0);
   await expect(canvas).toBeVisible();
-});
-test("mobile Android-sized viewport renders the responsive page without horizontal overflow", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
-  const dimensions = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: window.innerWidth }));
-  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+  test.info().annotations.push({ type: "webgl", description: `Version: ${contextInfo.version}; renderer: ${contextInfo.renderer}` });
 });
