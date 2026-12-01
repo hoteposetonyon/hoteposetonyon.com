@@ -1,0 +1,29 @@
+import { expect, test } from "@playwright/test";
+
+test("home page exposes canonical, social metadata and Person/WebSite JSON-LD", async ({ page }) => {
+  await page.goto("/");
+  await expect(page).toHaveTitle(/Hotepo Setonyon/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://hoteposetonyon.com/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+
+  const jsonLd = await page.locator('script[type="application/ld+json"]').first().textContent();
+  expect(jsonLd).toContain('"Person"');
+  expect(jsonLd).toContain('"WebSite"');
+});
+
+test("project pages have unique titles and canonical URLs", async ({ page }) => {
+  await page.goto("/projects/aunty-ire-ai");
+  await expect(page).toHaveTitle(/Aunty Ire AI/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://hoteposetonyon.com/projects/aunty-ire-ai");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Aunty Ire AI");
+
+  await page.goto("/projects/arinade-ai");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Arinade AI");
+});
+
+test("writing hub identifies its author", async ({ page }) => {
+  await page.goto("/writing");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ideas, stories");
+  await expect(page.getByRole("heading", { level: 2, name: "Hotepo Setonyon" })).toBeVisible();
+});
