@@ -58,9 +58,9 @@ test("reduced motion presents a static marquee and static 3D fallback", async ({
 });
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   for (const width of [320, 360, 390, 430, 650, 768, 800, 820, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
     if (width <= 800) {
       await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
       await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeHidden();
