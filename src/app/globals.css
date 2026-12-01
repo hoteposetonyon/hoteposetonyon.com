@@ -255,3 +255,8 @@ main:focus{outline:none}
 
 /* Keep primary-action text readable across the full gradient */
 .button-primary{background:linear-gradient(105deg,#176BFF,#6B35C8 65%,#C72C50);color:#FFFFFF}
+
+/* High-contrast text gradients and compact decorative labels */
+.gradient-text{background-image:linear-gradient(100deg,#6DA0FF,#B18CFF 52%,#FF7183)}
+.brand-mark{background:linear-gradient(135deg,#176BFF,#6B35C8 60%,#C72C50)}
+.service-item b{color:#B18CFF}
