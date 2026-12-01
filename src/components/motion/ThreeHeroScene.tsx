@@ -147,7 +147,12 @@ export default function ThreeHeroScene() {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobileQuery = window.matchMedia("(max-width: 650px), (pointer: coarse)");
     const updateMotion = () => setReducedMotion(motionQuery.matches);
-    const updateMobile = () => setMobile(mobileQuery.matches);
+    const updateMobile = () => {
+      const isMobile = mobileQuery.matches;
+      setMobile(isMobile);
+      if (isMobile || motionQuery.matches) setWebglAvailable(false);
+      else setWebglAvailable(true);
+    };
     updateMotion(); updateMobile();
     motionQuery.addEventListener("change", updateMotion);
     mobileQuery.addEventListener("change", updateMobile);
@@ -171,10 +176,14 @@ export default function ThreeHeroScene() {
     updateScroll();
 
     try {
+      if (mobileQuery.matches || motionQuery.matches) {
+        setWebglAvailable(false);
+      } else {
       const canvas = document.createElement("canvas");
       const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
       setWebglAvailable(Boolean(gl));
       gl?.getExtension("WEBGL_lose_context")?.loseContext();
+      }
     } catch { setWebglAvailable(false); }
 
     return () => {
@@ -186,7 +195,7 @@ export default function ThreeHeroScene() {
     };
   }, []);
 
-  const animate = active && !reducedMotion;
+  const animate = active && !reducedMotion && !mobile;
   if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
   if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
