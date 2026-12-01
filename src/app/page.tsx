@@ -2,6 +2,7 @@ import Link from "next/link";
 import { engagements, navigation, products, services, site } from "@/lib/site";
 import { KineticMarquee, MagneticLink, MotionCard, Reveal, ScrollProgressBar } from "@/components/motion/PortfolioMotion";
 import HeroExperience from "@/components/motion/HeroExperience";
+import SiteNavigation from "@/components/navigation/SiteNavigation";
 
 export default function HomePage() {
   return (
@@ -10,15 +11,12 @@ export default function HomePage() {
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/"><span className="brand-mark">H</span>{site.name}<span className="brand-dot">.</span></Link>
-          <nav className="nav-links" aria-label="Main navigation">
-            <a href="#">Home</a>
-            {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
-          </nav>
+          <SiteNavigation items={navigation} />
           <MagneticLink className="nav-cta" href="#contact">Let&apos;s build <span>↗</span></MagneticLink>
         </div>
       </header>
 
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="container hero" id="home">
           <div className="hero-copy-wrap">
             <div className="eyebrow"><span className="eyebrow-pulse" /> Tech × products × creativity</div>
@@ -122,7 +120,7 @@ export default function HomePage() {
             <div className="section-kicker"><span>06</span> / Writing &amp; publications</div>
             <div className="writing-panel">
               <div><div className="section-kicker">Ideas, stories &amp; perspectives</div><h3>Words are another way I build<span className="accent-period">.</span></h3></div>
-              <a className="button button-primary" href={site.social.substack} target="_blank" rel="noreferrer">Read my writing ↗</a>
+              <div className="writing-actions"><Link className="button button-secondary" href="/writing">Explore publications ↗</Link><a className="button button-primary" href={site.social.substack} target="_blank" rel="noreferrer">Read on Substack ↗</a></div>
             </div>
           </div>
         </section>
