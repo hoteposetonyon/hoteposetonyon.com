@@ -45,3 +45,12 @@ test("reduced motion presents a static marquee and static 3D fallback", async ({
   await expect(page.locator(".kinetic-marquee-static")).toBeVisible();
   await expect(page.locator(".three-hero-static")).toBeVisible();
 });
+
+test("tablet widths use the compact navigation without horizontal overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
+  const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+  const viewportWidth = await page.evaluate(() => window.innerWidth);
+  expect(documentWidth).toBeLessThanOrEqual(viewportWidth);
+});
