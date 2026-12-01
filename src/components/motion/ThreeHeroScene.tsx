@@ -196,7 +196,7 @@ export default function ThreeHeroScene() {
   }, []);
 
   const animate = active && !reducedMotion && !mobile;
-  if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
+  if (webglAvailable === false && !contextLost) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
   if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
   return (
@@ -218,6 +218,7 @@ export default function ThreeHeroScene() {
           }}>
           <React.Suspense fallback={null}><SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} /></React.Suspense>
         </Canvas>
+        {contextLost && <div className="three-hero-static" aria-hidden="true"><span /></div>}
       </SceneErrorBoundary>
     </div>
   );
