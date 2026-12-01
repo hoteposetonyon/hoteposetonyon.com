@@ -66,9 +66,27 @@ export default function HomePage() {
           </div>
         </section>
 
+
+        <section className="section" id="websites">
+          <div className="container">
+            <div className="section-kicker">03 / Websites</div>
+            <div className="section-heading">
+              <h2>Web experiences and digital spaces.</h2>
+              <p>A dedicated showcase for websites I have designed, developed or contributed to. Individual case studies will be added as project details are confirmed.</p>
+            </div>
+            <div className="writing-panel">
+              <div>
+                <div className="section-kicker">Website portfolio</div>
+                <h3>Selected website projects are being documented.</h3>
+              </div>
+              <a className="button" href="#contact">Discuss a website project ↗</a>
+            </div>
+          </div>
+        </section>
+
         <section className="section" id="engagements">
           <div className="container">
-            <div className="section-kicker">03 / Professional engagements</div>
+            <div className="section-kicker">04 / Professional engagements</div>
             <div className="section-heading">
               <h2>Work beyond my own products.</h2>
               <p>Selected professional contributions and engagements.</p>
@@ -87,7 +105,7 @@ export default function HomePage() {
 
         <section className="section" id="services">
           <div className="container">
-            <div className="section-kicker">04 / What I can help with</div>
+            <div className="section-kicker">05 / What I can help with</div>
             <div className="section-heading">
               <h2>From first idea to digital growth.</h2>
               <p>Flexible support for founders, teams, businesses and creators.</p>
@@ -100,7 +118,7 @@ export default function HomePage() {
 
         <section className="section" id="writing">
           <div className="container">
-            <div className="section-kicker">05 / Writing & publications</div>
+            <div className="section-kicker">06 / Writing & publications</div>
             <div className="writing-panel">
               <div>
                 <div className="section-kicker">Ideas, stories & perspectives</div>
@@ -113,7 +131,7 @@ export default function HomePage() {
 
         <section className="section contact-section" id="contact">
           <div className="container">
-            <div className="section-kicker">06 / Have something in mind?</div>
+            <div className="section-kicker">07 / Have something in mind?</div>
             <div className="section-heading">
               <h2>Let&apos;s make something meaningful.</h2>
               <p>Have a project, opportunity or idea worth exploring? Get in touch.</p>
