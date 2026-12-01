@@ -158,3 +158,31 @@ button,a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 900px) { .hero-experience { min-height: 430px; width: min(100%,650px); margin-inline: auto; } }
 @media (max-width: 650px) { .hero-experience { min-height: 350px; } }
 @media (prefers-reduced-motion: reduce) { .cinematic-preloader { display: none; } }
+
+
+/* Lightweight static treatment used while WebGL initializes or when unavailable. */
+.three-hero-static {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(23,107,255,.18), transparent 38%),
+    radial-gradient(ellipse at 50% 50%, rgba(135,59,255,.12), transparent 62%);
+}
+.three-hero-static span {
+  display: block;
+  width: min(42%, 210px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(0,216,240,.5);
+  border-radius: 34% 66% 58% 42% / 44% 40% 60% 56%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(42,145,255,.75), rgba(23,65,160,.55) 38%, rgba(48,22,111,.3) 70%, transparent 100%);
+  box-shadow: 0 0 45px rgba(23,107,255,.25), inset 0 0 35px rgba(255,70,92,.12);
+}
+@media (max-width: 650px) {
+  .three-hero-scene canvas { image-rendering: auto; }
+  .three-hero-static span { width: min(48%, 170px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual-motion .hero-visual-aura { filter: none; }
+}
