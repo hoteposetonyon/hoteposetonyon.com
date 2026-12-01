@@ -1,0 +1,22 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import CinematicPreloader from "./CinematicPreloader";
+import { HeroVisual } from "./PortfolioMotion";
+
+const ThreeHeroScene = dynamic(() => import("./ThreeHeroScene"), {
+  ssr: false,
+  loading: () => <div className="three-hero-fallback" aria-hidden="true" />,
+});
+
+export default function HeroExperience() {
+  return (
+    <>
+      <CinematicPreloader />
+      <div className="hero-experience">
+        <ThreeHeroScene />
+        <HeroVisual />
+      </div>
+    </>
+  );
+}
