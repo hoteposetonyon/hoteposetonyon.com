@@ -53,11 +53,18 @@ test("reduced motion presents a static marquee and static 3D fallback", async ({
   await expect(page.locator(".three-hero-static")).toBeVisible();
 });
 
-test("tablet widths use the compact navigation without horizontal overflow", async ({ page }) => {
-  await page.setViewportSize({ width: 768, height: 1024 });
-  await page.goto("/");
-  await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
-  const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-  const viewportWidth = await page.evaluate(() => window.innerWidth);
-  expect(documentWidth).toBeLessThanOrEqual(viewportWidth);
+test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
+  for (const width of [320, 360, 390, 430, 650, 768, 800, 801, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    if (width <= 800) {
+      await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
+      await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeHidden();
+    } else {
+      await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeVisible();
+      await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeHidden();
+    }
+    const dimensions = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+    expect(dimensions.document, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
+  }
 });
