@@ -45,7 +45,7 @@ const fragmentShader = `
     color = mix(color, coral, smoothstep(0.35, 1.0, wave * 0.5 + n * 0.5) * 0.42);
     float glow = rings * 0.13 + center * 0.16;
     color *= glow;
-    float vignette = smoothstep(1.2, 0.12, length(p));
+    float vignette = 1.0 - smoothstep(0.12, 1.2, length(p));
     gl_FragColor = vec4(color * vignette, glow * vignette);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
