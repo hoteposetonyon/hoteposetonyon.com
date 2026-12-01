@@ -2,16 +2,17 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 type LoseContextExtension = { loseContext(): void; restoreContext(): void };
-
 type DeviceWebGLWindow = Window & {
-  __deviceWebGL?: {
+  __portfolioContextLost?: boolean;
+  __portfolioContextRestored?: boolean;
+  __portfolioWebGL?: {
     canvas: HTMLCanvasElement;
     context: WebGLRenderingContext | WebGL2RenderingContext;
-    lose: LoseContextExtension;
+    extension: LoseContextExtension;
   };
 };
 
-test("physical mobile browser loads the portfolio and mobile navigation works", async ({ page }) => {
+test("physical Android Chrome or iPhone Safari loads and supports touch navigation", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("main")).toBeVisible();
   const device = await page.evaluate(() => ({
@@ -22,11 +23,13 @@ test("physical mobile browser loads the portfolio and mobile navigation works", 
     touchPoints: navigator.maxTouchPoints,
     viewport: document.querySelector("meta[name=viewport]")?.getAttribute("content") ?? null,
   }));
+  expect(device.userAgent).toMatch(/Android|iPhone|iPad/i);
   expect(device.touchPoints).toBeGreaterThan(0);
   expect(device.documentWidth).toBeLessThanOrEqual(device.width);
   expect(device.viewport ?? "").toContain("width=device-width");
-  console.log("REAL_DEVICE_PROFILE", JSON.stringify(device));
+  console.log("PHYSICAL_DEVICE_PROFILE", JSON.stringify(device));
 
+  await expect(page.locator(".hero-experience .three-hero-fallback.three-hero-static")).toBeVisible();
   const trigger = page.getByRole("button", { name: "Open navigation menu" });
   await expect(trigger).toBeVisible();
   await trigger.tap();
@@ -43,63 +46,89 @@ test("physical mobile browser loads the portfolio and mobile navigation works", 
   expect(audit.violations).toEqual([]);
 });
 
-test("physical mobile GPU supports WebGL context loss and successful restoration", async ({ page }) => {
+test("physical device GPU restores the portfolio Three.js canvas after context loss", async ({ page }) => {
+  // Force the desktop 3D branch only in this test so the real device GPU exercises the actual portfolio Canvas.
+  await page.addInitScript(() => {
+    const nativeMatchMedia = window.matchMedia.bind(window);
+    window.matchMedia = ((query: string) => {
+      if (query.includes("(pointer: coarse)") && query.includes("(max-width:")) {
+        return {
+          matches: false,
+          media: query,
+          onchange: null,
+          addListener() {},
+          removeListener() {},
+          addEventListener() {},
+          removeEventListener() {},
+          dispatchEvent() { return false; },
+        } as MediaQueryList;
+      }
+      return nativeMatchMedia(query);
+    }) as typeof window.matchMedia;
+  });
+
   await page.goto("/");
-  const profile = await page.evaluate((): { supported: boolean; reason?: string; version?: string; renderer?: string; initiallyLost?: boolean } => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 64;
-    canvas.height = 64;
-    canvas.style.cssText = "position:fixed;left:-1000px;top:0;width:64px;height:64px";
-    document.body.appendChild(canvas);
-    const context = canvas.getContext("webgl2") || canvas.getContext("webgl");
-    if (!context) return { supported: false, reason: "WebGL context creation failed" };
-    const lose = context.getExtension("WEBGL_lose_context");
-    if (!lose) return { supported: false, reason: "WEBGL_lose_context extension unavailable" };
+  const canvas = page.locator(".hero-experience .three-hero-scene canvas");
+  await expect(canvas).toBeVisible({ timeout: 60_000 });
+  const profile = await canvas.evaluate((element) => {
+    const htmlCanvas = element as HTMLCanvasElement;
+    const context = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
+    if (!context) throw new Error("The portfolio Canvas did not create a WebGL context");
+    const extension = context.getExtension("WEBGL_lose_context");
+    if (!extension) throw new Error("WEBGL_lose_context is unavailable on this device GPU");
     const debug = context.getExtension("WEBGL_debug_renderer_info");
     const renderer = debug
       ? context.getParameter(debug.UNMASKED_RENDERER_WEBGL)
       : context.getParameter(context.RENDERER);
-    (window as DeviceWebGLWindow).__deviceWebGL = { canvas, context, lose };
+    (window as DeviceWebGLWindow).__portfolioWebGL = { canvas: htmlCanvas, context, extension };
+    htmlCanvas.addEventListener("webglcontextlost", () => {
+      (window as DeviceWebGLWindow).__portfolioContextLost = true;
+    }, { once: true });
+    htmlCanvas.addEventListener("webglcontextrestored", () => {
+      (window as DeviceWebGLWindow).__portfolioContextRestored = true;
+    }, { once: true });
     return {
-      supported: true,
       version: context.getParameter(context.VERSION),
-      renderer,
+      renderer: String(renderer),
+      debugRendererInfoAvailable: Boolean(debug),
       initiallyLost: context.isContextLost(),
     };
   });
-  expect(profile.supported, profile.reason ?? "WebGL is unavailable on this device").toBe(true);
+
+  expect(profile.version).toMatch(/WebGL/i);
+  expect(profile.debugRendererInfoAvailable).toBe(true);
+  expect(profile.renderer).not.toMatch(/swiftshader|llvmpipe|softpipe|software rasterizer/i);
   expect(profile.initiallyLost).toBe(false);
-  console.log("REAL_DEVICE_WEBGL", JSON.stringify(profile));
+  console.log("PORTFOLIO_SCENE_GPU", JSON.stringify(profile));
 
-  const lost = await page.evaluate(() => {
-    const probe = (window as DeviceWebGLWindow).__deviceWebGL;
-    if (!probe) throw new Error("WebGL probe was not created");
-    return new Promise<{ event: boolean; contextLost: boolean }>((resolve) => {
-      const timeout = window.setTimeout(() => resolve({ event: false, contextLost: probe.context.isContextLost() }), 10000);
-      probe.canvas.addEventListener("webglcontextlost", (event) => {
-        event.preventDefault();
-        window.clearTimeout(timeout);
-        resolve({ event: true, contextLost: probe.context.isContextLost() });
-      }, { once: true });
-      probe.lose.loseContext();
-    });
+  await page.evaluate(() => {
+    const webgl = (window as DeviceWebGLWindow).__portfolioWebGL;
+    if (!webgl) throw new Error("Portfolio WebGL controller was not registered");
+    webgl.extension.loseContext();
   });
-  expect(lost.event).toBe(true);
-  expect(lost.contextLost).toBe(true);
+  await page.waitForFunction(() => (window as DeviceWebGLWindow).__portfolioContextLost === true);
+  await expect(page.locator(".three-hero-context-fallback")).toBeVisible();
+  await expect(canvas).toBeVisible();
 
-  const restored = await page.evaluate(() => {
-    const probe = (window as DeviceWebGLWindow).__deviceWebGL;
-    if (!probe) throw new Error("WebGL probe was not created");
-    return new Promise<{ event: boolean; contextLost: boolean }>((resolve) => {
-      const timeout = window.setTimeout(() => resolve({ event: false, contextLost: probe.context.isContextLost() }), 15000);
-      probe.canvas.addEventListener("webglcontextrestored", () => {
-        window.clearTimeout(timeout);
-        resolve({ event: true, contextLost: probe.context.isContextLost() });
-      }, { once: true });
-      probe.lose.restoreContext();
-    });
+  await page.evaluate(() => {
+    const webgl = (window as DeviceWebGLWindow).__portfolioWebGL;
+    if (!webgl) throw new Error("Portfolio WebGL controller was not registered");
+    webgl.extension.restoreContext();
   });
-  expect(restored.event).toBe(true);
-  expect(restored.contextLost).toBe(false);
-  await page.evaluate(() => (window as DeviceWebGLWindow).__deviceWebGL?.canvas.remove());
+  await page.waitForFunction(() => (window as DeviceWebGLWindow).__portfolioContextRestored === true, null, { timeout: 20_000 });
+  await page.waitForFunction(() => {
+    const webgl = (window as DeviceWebGLWindow).__portfolioWebGL;
+    return Boolean(webgl && !webgl.context.isContextLost());
+  }, null, { timeout: 20_000 });
+  await expect(page.locator(".three-hero-context-fallback")).toHaveCount(0, { timeout: 20_000 });
+  await expect(canvas).toBeVisible();
+
+  const recovered = await canvas.evaluate((element) => {
+    const htmlCanvas = element as HTMLCanvasElement;
+    const context = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
+    return { contextAvailable: Boolean(context), contextLost: context?.isContextLost() ?? true };
+  });
+  expect(recovered.contextAvailable).toBe(true);
+  expect(recovered.contextLost).toBe(false);
+  console.log("PORTFOLIO_SCENE_RECOVERED", JSON.stringify(recovered));
 });
