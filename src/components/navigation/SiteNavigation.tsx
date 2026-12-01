@@ -58,7 +58,7 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
         <span>{open ? "Close" : "Menu"}</span>
       </button>
       <nav id="mobile-site-menu" className="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
-        <a ref={firstLinkRef} href="#home" onClick={closeMenu}>Home</a>
+        <a ref={firstLinkRef} href="#home" onClick={navigateFromMenu}>Home</a>
         {items.map((item) => <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>)}
         <a className="mobile-nav-contact" href="#contact" onClick={closeMenu}>Let&apos;s build something <span aria-hidden="true">↗</span></a>
       </nav>
