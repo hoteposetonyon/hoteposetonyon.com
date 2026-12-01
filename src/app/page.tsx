@@ -56,7 +56,7 @@ export default function HomePage() {
         <section className="section" id="work">
           <div className="container">
             <Reveal><div className="section-kicker"><span>02</span> / Apps &amp; products</div></Reveal>
-            <div className="section-heading">
+            <Reveal className="section-heading">
               <h2>Ideas taking <span className="gradient-text">shape.</span></h2>
               <p>A selection of product projects and concepts. Their development status is shown clearly.</p>
             </Reveal>
@@ -75,7 +75,7 @@ export default function HomePage() {
         <section className="section" id="websites">
           <div className="container">
             <div className="section-kicker"><span>03</span> / Websites</div>
-            <div className="section-heading">
+            <Reveal className="section-heading">
               <h2>Digital spaces with <span className="gradient-text">purpose.</span></h2>
               <p>A dedicated showcase for websites I have designed, developed or contributed to. Individual case studies will be added as project details are confirmed.</p>
             </Reveal>
@@ -89,7 +89,7 @@ export default function HomePage() {
         <section className="section" id="engagements">
           <div className="container">
             <div className="section-kicker"><span>04</span> / Professional engagements</div>
-            <div className="section-heading">
+            <Reveal className="section-heading">
               <h2>Work beyond my <span className="gradient-text">own products.</span></h2>
               <p>Selected professional contributions and engagements.</p>
             </Reveal>
@@ -107,7 +107,7 @@ export default function HomePage() {
         <section className="section" id="services">
           <div className="container">
             <div className="section-kicker"><span>05</span> / What I can help with</div>
-            <div className="section-heading">
+            <Reveal className="section-heading">
               <h2>From first idea to <span className="gradient-text">digital growth.</span></h2>
               <p>Flexible support for founders, teams, businesses and creators.</p>
             </Reveal>
@@ -119,7 +119,7 @@ export default function HomePage() {
 
         <section className="section" id="writing">
           <div className="container">
-            <div className="section-kicker"><span>06</span> / Writing &amp; publications</Reveal>
+            <div className="section-kicker"><span>06</span> / Writing &amp; publications</div>
             <div className="writing-panel">
               <div><div className="section-kicker">Ideas, stories &amp; perspectives</div><h3>Words are another way I build<span className="accent-period">.</span></h3></div>
               <a className="button button-primary" href={site.social.substack} target="_blank" rel="noreferrer">Read my writing ↗</a>
@@ -130,7 +130,7 @@ export default function HomePage() {
         <section className="section contact-section" id="contact">
           <div className="container">
             <div className="section-kicker"><span>07</span> / Have something in mind?</div>
-            <div className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></Reveal>
+            <Reveal className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></Reveal>
             <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>
             <div className="hero-actions"><a className="button button-primary" href={site.whatsapp} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a><a className="button button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
           </div>
