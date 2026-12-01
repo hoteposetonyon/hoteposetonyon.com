@@ -6,7 +6,7 @@ import { HeroVisual } from "./PortfolioMotion";
 
 const ThreeHeroScene = dynamic(() => import("./ThreeHeroScene"), {
   ssr: false,
-  loading: () => <div className="three-hero-fallback" aria-hidden="true" />,
+  loading: () => <div className="three-hero-fallback three-hero-static" aria-hidden="true"><span /></div>,
 });
 
 export default function HeroExperience() {
