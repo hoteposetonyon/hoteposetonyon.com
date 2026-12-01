@@ -7,6 +7,7 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const firstLinkRef = React.useRef<HTMLAnchorElement>(null);
+  const restoreTriggerFocus = React.useRef(false);
 
   React.useEffect(() => {
     if (!open) return;
@@ -27,9 +28,16 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
     };
   }, [open]);
 
+  React.useEffect(() => {
+    if (!open && restoreTriggerFocus.current) {
+      triggerRef.current?.focus();
+      restoreTriggerFocus.current = false;
+    }
+  }, [open]);
+
   const closeMenu = () => {
+    restoreTriggerFocus.current = true;
     setOpen(false);
-    triggerRef.current?.focus();
   };
   return (
     <>
