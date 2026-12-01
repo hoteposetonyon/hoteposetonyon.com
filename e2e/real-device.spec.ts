@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+type LoseContextExtension = { loseContext(): void; restoreContext(): void };
+
 type DeviceWebGLWindow = Window & {
   __deviceWebGL?: {
     canvas: HTMLCanvasElement;
     context: WebGLRenderingContext | WebGL2RenderingContext;
-    lose: WEBGL_lose_context;
+    lose: LoseContextExtension;
   };
 };
 
@@ -22,7 +24,7 @@ test("physical mobile browser loads the portfolio and mobile navigation works", 
   }));
   expect(device.touchPoints).toBeGreaterThan(0);
   expect(device.documentWidth).toBeLessThanOrEqual(device.width);
-  expect(device.viewport).toContain("width=device-width");
+  expect(device.viewport ?? "").toContain("width=device-width");
   console.log("REAL_DEVICE_PROFILE", JSON.stringify(device));
 
   const trigger = page.getByRole("button", { name: "Open navigation menu" });
@@ -43,7 +45,7 @@ test("physical mobile browser loads the portfolio and mobile navigation works", 
 
 test("physical mobile GPU supports WebGL context loss and successful restoration", async ({ page }) => {
   await page.goto("/");
-  const profile = await page.evaluate(() => {
+  const profile = await page.evaluate((): { supported: boolean; reason?: string; version?: string; renderer?: string; initiallyLost?: boolean } => {
     const canvas = document.createElement("canvas");
     canvas.width = 64;
     canvas.height = 64;
@@ -65,7 +67,7 @@ test("physical mobile GPU supports WebGL context loss and successful restoration
       initiallyLost: context.isContextLost(),
     };
   });
-  expect(profile.supported, profile.reason).toBe(true);
+  expect(profile.supported, profile.reason ?? "WebGL is unavailable on this device").toBe(true);
   expect(profile.initiallyLost).toBe(false);
   console.log("REAL_DEVICE_WEBGL", JSON.stringify(profile));
 
