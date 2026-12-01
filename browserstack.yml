@@ -5,10 +5,12 @@ platforms:
   - deviceName: Google Pixel 10
     osVersion: "16.0"
     browserName: chrome
+    realMobile: true
     deviceOrientation: portrait
   - deviceName: iPhone 15 Pro Max
     osVersion: "17"
     browserName: safari
+    realMobile: true
 browserstackLocal: true
 projectName: Hotepo Setonyon Portfolio
 buildName: Real Android and iPhone QA
