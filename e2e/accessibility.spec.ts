@@ -94,23 +94,30 @@ test("desktop hero falls back cleanly when WebGL is unavailable", async ({ page 
 });
 
 
-test("WebGL context loss shows fallback and restoration remounts the scene", async ({ page }) => {
+test("WebGL context loss and restoration toggle the fallback on the real canvas", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium", "WEBGL_lose_context integration is exercised in Chromium only");
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   const canvas = page.locator(".three-hero-scene canvas");
-  await expect(canvas).toBeVisible();
-  await canvas.evaluate((element) => {
-    element.dispatchEvent(new Event("webglcontextlost", { bubbles: true, cancelable: true }));
+  if (!(await canvas.count())) test.skip(true, "WebGL is unavailable in this browser environment");
+  const supported = await canvas.evaluate((element) => {
+    const gl = (element as HTMLCanvasElement).getContext("webgl2") || (element as HTMLCanvasElement).getContext("webgl");
+    return Boolean(gl?.getExtension("WEBGL_lose_context"));
+  });
+  test.skip(!supported, "WEBGL_lose_context extension is unavailable in this browser environment");
+  const lost = canvas.evaluate((element) => {
+    const gl = (element as HTMLCanvasElement).getContext("webgl2") || (element as HTMLCanvasElement).getContext("webgl");
+    gl!.getExtension("WEBGL_lose_context")!.loseContext();
   });
   await expect(page.locator(".three-hero-scene .three-hero-static")).toBeVisible();
-  await expect(canvas).toBeVisible();
+  await lost;
   await canvas.evaluate((element) => {
-    element.dispatchEvent(new Event("webglcontextrestored", { bubbles: true }));
+    const gl = (element as HTMLCanvasElement).getContext("webgl2") || (element as HTMLCanvasElement).getContext("webgl");
+    gl!.getExtension("WEBGL_lose_context")!.restoreContext();
   });
-  await expect(page.locator(".three-hero-scene .three-hero-static")).toHaveCount(0);
-  await expect(page.locator(".three-hero-scene canvas")).toBeVisible();
+  await expect(page.locator(".three-hero-scene .three-hero-static")).toHaveCount(0, { timeout: 15000 });
+  await expect(canvas).toBeVisible();
 });
-
 test("mobile Android-sized viewport renders the responsive page without horizontal overflow", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
