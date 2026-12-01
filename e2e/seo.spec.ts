@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("home page exposes canonical, social metadata and Person/WebSite JSON-LD", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Hotepo Setonyon/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://hoteposetonyon.com/");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://hoteposetonyon.com");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
 
