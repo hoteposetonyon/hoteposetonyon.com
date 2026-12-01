@@ -36,7 +36,7 @@ const fragmentShader = `
     float t = uTime * 0.12;
     float n = noise(p * 3.2 + vec2(t, -t * 0.7));
     float wave = sin(length(p) * 13.0 - uTime * 0.48 + uScroll * 5.0);
-    float rings = smoothstep(0.96, 0.15, abs(wave + n * 0.42));
+    float rings = 1.0 - smoothstep(0.15, 0.96, abs(wave + n * 0.42));
     float center = exp(-length(p) * 2.8);
     vec3 blue = vec3(0.035, 0.20, 0.72);
     vec3 violet = vec3(0.27, 0.08, 0.62);
@@ -52,7 +52,7 @@ const fragmentShader = `
   }
 `;
 
-function ShaderAtmosphere({ active, scroll }: { active: boolean; scroll: number }) {
+function ShaderAtmosphere({ active, scroll }: { active: boolean; scroll: React.MutableRefObject<number> }) {
   const material = React.useRef<THREE.ShaderMaterial>(null);
   const uniforms = React.useMemo(() => ({
     uTime: { value: 0 },
@@ -63,7 +63,7 @@ function ShaderAtmosphere({ active, scroll }: { active: boolean; scroll: number 
   useFrame((state, delta) => {
     if (!material.current) return;
     if (active) uniforms.uTime.value += Math.min(delta, 0.04);
-    uniforms.uScroll.value = THREE.MathUtils.damp(uniforms.uScroll.value, scroll, 3, delta);
+    uniforms.uScroll.value = THREE.MathUtils.damp(uniforms.uScroll.value, scroll.current, 3, delta);
     uniforms.uResolution.value.set(state.size.width, state.size.height);
   });
 
@@ -114,7 +114,7 @@ function EnergyCore({ animate, pointer }: { animate: boolean; pointer: React.Mut
 }
 
 function SceneContents({ animate, mobile, scroll, pointer }: {
-  animate: boolean; mobile: boolean; scroll: number; pointer: React.MutableRefObject<THREE.Vector2>;
+  animate: boolean; mobile: boolean; scroll: React.MutableRefObject<number>; pointer: React.MutableRefObject<THREE.Vector2>;
 }) {
   return (
     <>
@@ -139,7 +139,7 @@ export default function ThreeHeroScene() {
   const [reducedMotion, setReducedMotion] = React.useState(false);
   const [mobile, setMobile] = React.useState(false);
   const [webglAvailable, setWebglAvailable] = React.useState<boolean | null>(null);
-  const [scroll, setScroll] = React.useState(0);
+  const scroll = React.useRef(0);
   const containerRef = React.useRef<HTMLDivElement>(null);
   const pointer = React.useRef(new THREE.Vector2(0, 0));
 
@@ -163,7 +163,7 @@ export default function ThreeHeroScene() {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         const height = document.documentElement.scrollHeight - window.innerHeight;
-        setScroll(height > 0 ? window.scrollY / height : 0);
+        scroll.current = height > 0 ? window.scrollY / height : 0;
         frame = 0;
       });
     };
