@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { engagements, navigation, products, services, site } from "@/lib/site";
+import { HeroVisual, KineticMarquee, MagneticLink, MotionCard, Reveal, ScrollProgressBar } from "@/components/motion/PortfolioMotion";
 
 export default function HomePage() {
   return (
     <>
+      <ScrollProgressBar />
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/"><span className="brand-mark">H</span>{site.name}<span className="brand-dot">.</span></Link>
@@ -11,7 +13,7 @@ export default function HomePage() {
             <a href="#">Home</a>
             {navigation.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
           </nav>
-          <a className="nav-cta" href="#contact">Let&apos;s build <span>↗</span></a>
+          <MagneticLink className="nav-cta" href="#contact">Let&apos;s build <span>↗</span></MagneticLink>
         </div>
       </header>
 
@@ -22,31 +24,20 @@ export default function HomePage() {
             <h1>Building ideas into <span className="gradient-text">digital products</span> &amp; creative experiences<span className="accent-period">.</span></h1>
             <p className="hero-copy">{site.description}</p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">Explore my work <span>↗</span></a>
-              <a className="button button-secondary" href="#about">Discover my story <span>↓</span></a>
+              <MagneticLink className="button button-primary" href="#work">Explore my work <span>↗</span></MagneticLink>
+              <MagneticLink className="button button-secondary" href="#about">Discover my story <span>↓</span></MagneticLink>
             </div>
             <div className="hero-foot">
               <span>AI products · Digital growth · Storytelling</span>
               <span>Nigeria ↗ Worldwide</span>
             </div>
           </div>
-          <div className="hero-art" aria-label="Abstract electric blue, violet and cyan orbital artwork" role="img">
-            <div className="art-glow" />
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="orbit orbit-three" />
-            <div className="core-shape"><span>HS</span></div>
-            <div className="art-spark spark-one" />
-            <div className="art-spark spark-two" />
-            <div className="floating-tag tag-ai"><span className="tag-icon">✳</span><span><b>AI PRODUCT BUILDING</b><small>Ideas → working products</small></span></div>
-            <div className="floating-tag tag-creative"><span className="tag-icon">✎</span><span><b>CREATIVE THINKING</b><small>Stories → experiences</small></span></div>
-            <div className="art-caption">TECHNOLOGY WITH A HUMAN POINT OF VIEW <span>01 / 04</span></div>
-          </div>
+          <HeroVisual />
         </section>
 
-        <section className="section" id="about">
+        <section className="section" id="about"><div className="container"><KineticMarquee text="TECHNOLOGY • CREATIVITY • DIGITAL PRODUCTS • STORYTELLING • " /></div>
           <div className="container">
-            <div className="section-kicker"><span>01</span> / A little about me</div>
+            <Reveal><div className="section-kicker"><span>01</span> / A little about me</div></Reveal>
             <div className="section-heading">
               <h2>Technology meets <span className="gradient-text">communication.</span></h2>
               <p>I work across product building, digital growth and storytelling — connecting ideas to useful experiences.</p>
@@ -63,18 +54,18 @@ export default function HomePage() {
 
         <section className="section" id="work">
           <div className="container">
-            <div className="section-kicker"><span>02</span> / Apps &amp; products</div>
+            <Reveal><div className="section-kicker"><span>02</span> / Apps &amp; products</div></Reveal>
             <div className="section-heading">
               <h2>Ideas taking <span className="gradient-text">shape.</span></h2>
               <p>A selection of product projects and concepts. Their development status is shown clearly.</p>
             </div>
             <div className="work-grid">
               {products.map((product, index) => (
-                <article className="work-card" key={product.name}>
+                <MotionCard className="work-card" key={product.name}>
                   <div className="card-top"><span>0{index + 1} / Product</span><span className="status">{product.status}</span></div>
                   <div><h3>{product.name}</h3><div className="card-type">{product.type}</div></div>
                   <span className="card-arrow" aria-hidden="true">↗</span>
-                </article>
+                </MotionCard>
               ))}
             </div>
           </div>
@@ -103,10 +94,10 @@ export default function HomePage() {
             </div>
             <div className="engagements">
               {engagements.map((item) => (
-                <article className="engagement" key={item.name}>
+                <MotionCard className="engagement" key={item.name}>
                   <div className="section-kicker">Professional engagement</div>
                   <h3>{item.name}</h3><p>{item.detail}</p><span className="engagement-arrow">↗</span>
-                </article>
+                </MotionCard>
               ))}
             </div>
           </div>
@@ -120,7 +111,7 @@ export default function HomePage() {
               <p>Flexible support for founders, teams, businesses and creators.</p>
             </div>
             <div className="service-list">
-              {services.map((service, index) => <div className="service-item" key={service}><span>0{index + 1}</span>{service}<b>↗</b></div>)}
+              {services.map((service, index) => <div className="service-item motion-service-item" key={service}><span>0{index + 1}</span>{service}<b>↗</b></div>)}
             </div>
           </div>
         </section>
