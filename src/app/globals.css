@@ -169,6 +169,7 @@ button,a { -webkit-tap-highlight-color: transparent; }
     radial-gradient(ellipse at 50% 50%, rgba(23,107,255,.18), transparent 38%),
     radial-gradient(ellipse at 50% 50%, rgba(135,59,255,.12), transparent 62%);
 }
+.three-hero-context-fallback { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .three-hero-static span {
   display: block;
   width: min(42%, 210px);
