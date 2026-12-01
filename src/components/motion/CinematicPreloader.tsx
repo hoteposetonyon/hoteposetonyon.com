@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 export default function CinematicPreloader() {
   const [visible, setVisible] = React.useState(false);
   const reduce = useReducedMotion();
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     if (reduce) return;
     try {
       if (sessionStorage.getItem("hotepo-intro-seen")) return;
