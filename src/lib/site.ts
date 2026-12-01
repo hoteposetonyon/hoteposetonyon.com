@@ -24,11 +24,11 @@ export const navigation = [
 ];
 
 export const products = [
-  { name: "Aunty Ire AI", type: "Student learning assistant", status: "In development" },
-  { name: "Arinade AI", type: "AI product-building workspace", status: "In development" },
-  { name: "Vintage Automations", type: "Business automation concept", status: "In development" },
-  { name: "Pocket Ledger", type: "Student finance management concept", status: "Concept" },
-  { name: "Home Find", type: "Digital product concept", status: "Concept" },
+  { slug: "aunty-ire-ai", name: "Aunty Ire AI", type: "Student learning assistant", status: "In development" },
+  { slug: "arinade-ai", name: "Arinade AI", type: "AI product-building workspace", status: "In development" },
+  { slug: "vintage-automations", name: "Vintage Automations", type: "Business automation concept", status: "In development" },
+  { slug: "pocket-ledger", name: "Pocket Ledger", type: "Student finance management concept", status: "Concept" },
+  { slug: "home-find", name: "Home Find", type: "Digital product concept", status: "Concept" },
 ];
 
 export const engagements = [
