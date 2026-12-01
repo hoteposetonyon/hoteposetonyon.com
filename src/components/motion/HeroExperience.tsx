@@ -14,7 +14,7 @@ export default function HeroExperience() {
   const [enable3D, setEnable3D] = React.useState(false);
 
   React.useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 650px), (pointer: coarse)");
+    const mobileQuery = window.matchMedia("(max-width: 800px), (pointer: coarse)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setEnable3D(!mobileQuery.matches && !motionQuery.matches);
     update();
