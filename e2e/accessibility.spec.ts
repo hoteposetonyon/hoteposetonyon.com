@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-type WebGLTestWindow = Window & { __webglLost?: boolean; __webglRestored?: boolean };
+type WebGLTestWindow = Window & { __webglLost?: boolean; __webglRestored?: boolean; __restoreWebGL?: () => void };
 
 test("desktop page has no automatically detected WCAG A/AA violations", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -108,6 +108,7 @@ test("WebGL context loss and restoration toggle the fallback on a live WebGL con
     if (!gl) throw new Error("Chromium did not create a WebGL context");
     const extension = gl.getExtension("WEBGL_lose_context");
     if (!extension) throw new Error("WEBGL_lose_context extension is unavailable");
+    (window as WebGLTestWindow).__restoreWebGL = () => extension.restoreContext();
     htmlCanvas.addEventListener("webglcontextlost", () => { (window as WebGLTestWindow).__webglLost = true; }, { once: true });
     htmlCanvas.addEventListener("webglcontextrestored", () => { (window as WebGLTestWindow).__webglRestored = true; }, { once: true });
     return { version: gl.getParameter(gl.VERSION), renderer: gl.getParameter(gl.RENDERER), lost: gl.isContextLost() };
@@ -121,10 +122,10 @@ test("WebGL context loss and restoration toggle the fallback on a live WebGL con
   });
   await page.waitForFunction(() => (window as WebGLTestWindow).__webglLost === true);
   await expect(page.locator(".three-hero-context-fallback")).toBeVisible();
-  await canvas.evaluate((element) => {
-    const htmlCanvas = element as HTMLCanvasElement;
-    const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
-    gl!.getExtension("WEBGL_lose_context")!.restoreContext();
+  await page.evaluate(() => {
+    const restore = (window as WebGLTestWindow).__restoreWebGL;
+    if (!restore) throw new Error("WebGL restore callback was not registered");
+    restore();
   });
   await page.waitForFunction(() => (window as WebGLTestWindow).__webglRestored === true, null, { timeout: 15000 });
   await page.waitForFunction(() => {
