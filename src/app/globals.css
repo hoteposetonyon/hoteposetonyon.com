@@ -252,3 +252,6 @@ main:focus{outline:none}
   .skip-link{transition:none}
   .mobile-menu-toggle,.mobile-nav a{transition:none!important}
 }
+
+/* Keep primary-action text readable across the full gradient */
+.button-primary{background:linear-gradient(105deg,#176BFF,#6B35C8 65%,#C72C50);color:#FFFFFF}
