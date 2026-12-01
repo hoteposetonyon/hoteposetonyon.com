@@ -24,3 +24,7 @@ jobs:
         run: npm run lint
       - name: Build
         run: npm run build
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+      - name: Accessibility and keyboard tests
+        run: npm run test:e2e
