@@ -35,9 +35,21 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
     }
   }, [open]);
 
-  const closeMenu = () => {
-    restoreTriggerFocus.current = true;
+  const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const href = event.currentTarget.getAttribute("href");
+    if (!href?.startsWith("#")) {
+      setOpen(false);
+      return;
+    }
+    event.preventDefault();
     setOpen(false);
+    window.history.pushState(null, "", href);
+    const target = document.getElementById(href.slice(1));
+    target?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+    });
+    window.requestAnimationFrame(() => triggerRef.current?.focus());
   };
   return (
     <>
@@ -59,7 +71,7 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
       </button>
       <nav id="mobile-site-menu" className="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
         <a ref={firstLinkRef} href="#home" onClick={navigateFromMenu}>Home</a>
-        {items.map((item) => <a key={item.href} href={item.href} onClick={closeMenu}>{item.label}</a>)}
+        {items.map((item) => <a key={item.href} href={item.href} onClick={navigateFromMenu}>{item.label}</a>)}
         <a className="mobile-nav-contact" href="#contact" onClick={closeMenu}>Let&apos;s build something <span aria-hidden="true">↗</span></a>
       </nav>
     </>
