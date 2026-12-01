@@ -1,0 +1,45 @@
+export const site = {
+  name: "Hotepo Setonyon",
+  title: "AI Solutions Builder & Digital Growth Strategist",
+  description:
+    "I build AI-powered products, digital experiences and growth systems, bringing together technology, communication and creative thinking.",
+  url: "https://hoteposetonyon.com",
+  email: "hoteposetonyon@gmail.com",
+  whatsapp: "https://wa.me/2349049380275",
+  social: {
+    linkedin:
+      "https://www.linkedin.com/in/hotepo-setonyon-07017a3a7/",
+    facebook: "https://www.facebook.com/share/1AXYa1QSA7/",
+    substack: "https://substack.com/@hoteposetonyon",
+  },
+};
+
+export const navigation = [
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Writing", href: "#writing" },
+  { label: "Services", href: "#services" },
+  { label: "Contact", href: "#contact" },
+];
+
+export const products = [
+  { name: "Aunty Ire AI", type: "Student learning assistant", status: "In development" },
+  { name: "Arinade AI", type: "AI product-building workspace", status: "In development" },
+  { name: "Vintage Automations", type: "Business automation concept", status: "In development" },
+  { name: "Pocket Ledger", type: "Student finance management concept", status: "Concept" },
+  { name: "Home Find", type: "Digital product concept", status: "Concept" },
+];
+
+export const engagements = [
+  { name: "Capital Sports", detail: "Professional engagement" },
+  { name: "Afretrade", detail: "PR contribution — Get in Afretrade campaign" },
+];
+
+export const services = [
+  "AI app, SaaS and MVP development",
+  "Business automation and AI assistants",
+  "Website design and development",
+  "Digital growth strategy",
+  "Social media and content strategy",
+  "Lead generation and email marketing",
+];
