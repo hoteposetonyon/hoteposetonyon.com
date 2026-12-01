@@ -21,6 +21,7 @@ export const metadata: Metadata = {
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hotepo Setonyon — AI Solutions Builder & Digital Growth Strategist" }],
   },
   twitter: { card: "summary_large_image", title: "Hotepo Setonyon | AI Solutions Builder & Digital Growth Strategist", description: site.description, images: ["/opengraph-image"] },
+  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   robots: { index: true, follow: true },
 };
 
