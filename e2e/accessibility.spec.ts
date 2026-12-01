@@ -72,9 +72,27 @@ test("responsive navigation has no horizontal overflow across phone, tablet and 
 });
 
 
-test("desktop hero renders a WebGL scene or its static fallback", async ({ page }) => {
+test("desktop hero renders WebGL or a visible static fallback", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  await expect(page.locator(".three-hero-scene, .three-hero-static").first()).toBeVisible();
+  const canvas = page.locator(".three-hero-scene canvas");
+  const fallback = page.locator(".three-hero-scene.three-hero-static");
+  await expect.poll(async () => (await canvas.count()) + (await fallback.count())).toBeGreaterThan(0);
+  if (await canvas.count()) await expect(canvas.first()).toBeVisible();
+  else await expect(fallback).toBeVisible();
+  await expect(page.locator(".hero-visual-motion")).toBeVisible();
+});
+
+test("desktop hero falls back cleanly when WebGL is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type: string, ...args: unknown[]) {
+      if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") return null;
+      return original.call(this, type as never, ...(args as []));
+    };
+  });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await expect(page.locator(".three-hero-scene.three-hero-static")).toBeVisible();
   await expect(page.locator(".hero-visual-motion")).toBeVisible();
 });
