@@ -47,6 +47,6 @@ jobs:
       - name: Record Mac and GPU hardware
         run: system_profiler SPHardwareDataType SPDisplaysDataType
       - name: Enable Safari WebDriver
-        run: safaridriver --enable
+        run: sudo safaridriver --enable
       - name: Test native Safari WebGL context loss and recovery
         run: npm run test:safari
