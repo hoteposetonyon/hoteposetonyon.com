@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { engagements, navigation, products, services, site } from "@/lib/site";
-import { HeroVisual, KineticMarquee, MagneticLink, MotionCard, Reveal, ScrollProgressBar } from "@/components/motion/PortfolioMotion";
+import { KineticMarquee, MagneticLink, MotionCard, Reveal, ScrollProgressBar } from "@/components/motion/PortfolioMotion";
+import HeroExperience from "@/components/motion/HeroExperience";
 
 export default function HomePage() {
   return (
@@ -32,16 +33,16 @@ export default function HomePage() {
               <span>Nigeria ↗ Worldwide</span>
             </div>
           </div>
-          <HeroVisual />
+          <HeroExperience />
         </section>
 
         <section className="section" id="about"><div className="container"><KineticMarquee text="TECHNOLOGY • CREATIVITY • DIGITAL PRODUCTS • STORYTELLING • " /></div>
           <div className="container">
             <Reveal><div className="section-kicker"><span>01</span> / A little about me</div></Reveal>
-            <div className="section-heading">
+            <Reveal className="section-heading">
               <h2>Technology meets <span className="gradient-text">communication.</span></h2>
               <p>I work across product building, digital growth and storytelling — connecting ideas to useful experiences.</p>
-            </div>
+            </Reveal>
             <div className="about-grid">
               <p className="about-statement">I enjoy building things that solve real problems and communicating ideas that move people.</p>
               <div>
@@ -58,7 +59,7 @@ export default function HomePage() {
             <div className="section-heading">
               <h2>Ideas taking <span className="gradient-text">shape.</span></h2>
               <p>A selection of product projects and concepts. Their development status is shown clearly.</p>
-            </div>
+            </Reveal>
             <div className="work-grid">
               {products.map((product, index) => (
                 <MotionCard className="work-card" key={product.name}>
@@ -77,7 +78,7 @@ export default function HomePage() {
             <div className="section-heading">
               <h2>Digital spaces with <span className="gradient-text">purpose.</span></h2>
               <p>A dedicated showcase for websites I have designed, developed or contributed to. Individual case studies will be added as project details are confirmed.</p>
-            </div>
+            </Reveal>
             <div className="writing-panel website-panel">
               <div><div className="section-kicker">Website portfolio / In progress</div><h3>Web experiences, from concept to launch.</h3></div>
               <a className="button button-secondary" href="#contact">Discuss a website project ↗</a>
@@ -91,7 +92,7 @@ export default function HomePage() {
             <div className="section-heading">
               <h2>Work beyond my <span className="gradient-text">own products.</span></h2>
               <p>Selected professional contributions and engagements.</p>
-            </div>
+            </Reveal>
             <div className="engagements">
               {engagements.map((item) => (
                 <MotionCard className="engagement" key={item.name}>
@@ -109,7 +110,7 @@ export default function HomePage() {
             <div className="section-heading">
               <h2>From first idea to <span className="gradient-text">digital growth.</span></h2>
               <p>Flexible support for founders, teams, businesses and creators.</p>
-            </div>
+            </Reveal>
             <div className="service-list">
               {services.map((service, index) => <div className="service-item motion-service-item" key={service}><span>0{index + 1}</span>{service}<b>↗</b></div>)}
             </div>
@@ -118,7 +119,7 @@ export default function HomePage() {
 
         <section className="section" id="writing">
           <div className="container">
-            <div className="section-kicker"><span>06</span> / Writing &amp; publications</div>
+            <div className="section-kicker"><span>06</span> / Writing &amp; publications</Reveal>
             <div className="writing-panel">
               <div><div className="section-kicker">Ideas, stories &amp; perspectives</div><h3>Words are another way I build<span className="accent-period">.</span></h3></div>
               <a className="button button-primary" href={site.social.substack} target="_blank" rel="noreferrer">Read my writing ↗</a>
@@ -129,7 +130,7 @@ export default function HomePage() {
         <section className="section contact-section" id="contact">
           <div className="container">
             <div className="section-kicker"><span>07</span> / Have something in mind?</div>
-            <div className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></div>
+            <div className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></Reveal>
             <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>
             <div className="hero-actions"><a className="button button-primary" href={site.whatsapp} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a><a className="button button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
           </div>
