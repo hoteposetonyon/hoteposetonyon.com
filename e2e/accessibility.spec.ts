@@ -5,7 +5,7 @@ type WebGLTestWindow = Window & { __webglLost?: boolean; __webglRestored?: boole
 
 test("desktop page has no automatically detected WCAG A/AA violations", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("main")).toBeVisible();
 
   const results = await new AxeBuilder({ page })
@@ -16,7 +16,7 @@ test("desktop page has no automatically detected WCAG A/AA violations", async ({
 
 test("mobile navigation works with keyboard and has no detected violations", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const skipLink = page.getByRole("link", { name: "Skip to content" });
   await page.keyboard.press("Tab");
@@ -52,7 +52,7 @@ test("mobile navigation works with keyboard and has no detected violations", asy
 test("reduced motion presents a static marquee and static 3D fallback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".kinetic-marquee-static")).toBeVisible();
   await expect(page.locator(".three-hero-static")).toBeVisible();
 });
@@ -76,7 +76,7 @@ test("responsive navigation has no horizontal overflow across phone, tablet and 
 
 test("desktop hero renders WebGL or a visible static fallback", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   const canvas = page.locator(".hero-experience .three-hero-scene canvas");
   const fallback = page.locator(".hero-experience .three-hero-scene.three-hero-static, .hero-experience .three-hero-fallback.three-hero-static");
   await expect.poll(async () => (await canvas.count()) + (await fallback.count())).toBeGreaterThan(0);
@@ -90,7 +90,7 @@ test("desktop hero falls back cleanly when WebGL is unavailable", async ({ page 
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".hero-experience .three-hero-scene.three-hero-static, .hero-experience .three-hero-fallback.three-hero-static")).toBeVisible();
   await expect(page.locator(".hero-visual-motion")).toBeVisible();
 });
@@ -99,7 +99,7 @@ test("desktop hero falls back cleanly when WebGL is unavailable", async ({ page 
 test("WebGL context loss and restoration toggle the fallback on a live WebGL context", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium", "The controlled WebGL lifecycle test runs in Chromium only");
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" });
   const canvas = page.locator(".three-hero-scene canvas");
   await expect(canvas).toBeVisible();
   const contextInfo = await canvas.evaluate((element) => {
