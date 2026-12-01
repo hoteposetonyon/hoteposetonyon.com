@@ -77,8 +77,8 @@ test("responsive navigation has no horizontal overflow across phone, tablet and 
 test("desktop hero renders WebGL or a visible static fallback", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  const canvas = page.locator(".three-hero-scene canvas");
-  const fallback = page.locator(".three-hero-scene.three-hero-static");
+  const canvas = page.locator(".hero-experience .three-hero-scene canvas");
+  const fallback = page.locator(".hero-experience .three-hero-scene.three-hero-static, .hero-experience .three-hero-fallback.three-hero-static");
   await expect.poll(async () => (await canvas.count()) + (await fallback.count())).toBeGreaterThan(0);
   if (await canvas.count()) await expect(canvas.first()).toBeVisible();
   else await expect(fallback).toBeVisible();
@@ -91,7 +91,7 @@ test("desktop hero falls back cleanly when WebGL is unavailable", async ({ page 
   });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
-  await expect(page.locator(".three-hero-scene.three-hero-static")).toBeVisible();
+  await expect(page.locator(".hero-experience .three-hero-scene.three-hero-static, .hero-experience .three-hero-fallback.three-hero-static")).toBeVisible();
   await expect(page.locator(".hero-visual-motion")).toBeVisible();
 });
 
@@ -119,14 +119,14 @@ test("WebGL context loss and restoration toggle the fallback on a live WebGL con
     const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
     gl!.getExtension("WEBGL_lose_context")!.loseContext();
   });
-  await page.waitForFunction(() => (window as any).__webglLost === true);
+  await page.waitForFunction(() => (window as WebGLTestWindow).__webglLost === true);
   await expect(page.locator(".three-hero-context-fallback")).toBeVisible();
   await canvas.evaluate((element) => {
     const htmlCanvas = element as HTMLCanvasElement;
     const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
     gl!.getExtension("WEBGL_lose_context")!.restoreContext();
   });
-  await page.waitForFunction(() => (window as any).__webglRestored === true, null, { timeout: 15000 });
+  await page.waitForFunction(() => (window as WebGLTestWindow).__webglRestored === true, null, { timeout: 15000 });
   await page.waitForFunction(() => {
     const canvasElement = document.querySelector(".three-hero-scene canvas") as HTMLCanvasElement | null;
     const gl = canvasElement?.getContext("webgl2") || canvasElement?.getContext("webgl");
