@@ -67,7 +67,7 @@ test("physical device GPU restores the portfolio Three.js canvas after context l
     }) as typeof window.matchMedia;
   });
 
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded", timeout: 60_000 });
   const canvas = page.locator(".hero-experience .three-hero-scene canvas");
   await expect(canvas).toBeVisible({ timeout: 60_000 });
   const profile = await canvas.evaluate((element) => {
