@@ -61,9 +61,11 @@ export default function HomePage() {
             <div className="work-grid">
               {products.map((product, index) => (
                 <MotionCard className="work-card" key={product.name}>
-                  <div className="card-top"><span>0{index + 1} / Product</span><span className="status">{product.status}</span></div>
-                  <div><h3>{product.name}</h3><div className="card-type">{product.type}</div></div>
-                  <span className="card-arrow" aria-hidden="true">↗</span>
+                  <Link className="work-card-link" href={`/projects/${product.slug}`} aria-label={`View ${product.name} project details`}>
+                    <div className="card-top"><span>0{index + 1} / Product</span><span className="status">{product.status}</span></div>
+                    <div><h3>{product.name}</h3><div className="card-type">{product.type}</div></div>
+                    <span className="card-arrow" aria-hidden="true">↗</span>
+                  </Link>
                 </MotionCard>
               ))}
             </div>
