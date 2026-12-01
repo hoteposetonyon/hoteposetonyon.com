@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "test:e2e": "playwright test",
-    "test:safari": "node scripts/test-native-safari.cjs"
+    "test:safari": "node scripts/test-native-safari.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
