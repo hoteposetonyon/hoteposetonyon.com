@@ -27,7 +27,10 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
     };
   }, [open]);
 
-  const closeMenu = () => setOpen(false);
+  const closeMenu = () => {
+    setOpen(false);
+    triggerRef.current?.focus();
+  };
   return (
     <>
       <nav className="nav-links" aria-label="Primary navigation">
