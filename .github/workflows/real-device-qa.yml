@@ -1,0 +1,41 @@
+name: Real Android and iPhone QA
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: real-device-qa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  physical-mobile:
+    name: Physical Android Chrome and iPhone Safari
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      BROWSERSTACK_USERNAME: ${{ secrets.BROWSERSTACK_USERNAME }}
+      BROWSERSTACK_ACCESS_KEY: ${{ secrets.BROWSERSTACK_ACCESS_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Require BrowserStack credentials
+        run: |
+          test -n "$BROWSERSTACK_USERNAME" || { echo "::error::Add BROWSERSTACK_USERNAME to repository Actions secrets."; exit 1; }
+          test -n "$BROWSERSTACK_ACCESS_KEY" || { echo "::error::Add BROWSERSTACK_ACCESS_KEY to repository Actions secrets."; exit 1; }
+      - name: Install dependencies
+        run: npm install
+      - name: Start the portfolio locally for the secure BrowserStack tunnel
+        run: |
+          npm run dev -- --hostname 0.0.0.0 > /tmp/portfolio-next.log 2>&1 &
+          for attempt in $(seq 1 90); do
+            if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/portfolio-next.log
+          exit 1
+      - name: Test on physical Google Pixel and iPhone devices
+        run: npx browserstack-node-sdk playwright test e2e/real-device.spec.ts --workers=1
