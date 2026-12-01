@@ -2,6 +2,8 @@ name: Real Android and iPhone QA
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 concurrency:
   group: real-device-qa-${{ github.ref }}
@@ -9,6 +11,7 @@ concurrency:
 
 jobs:
   physical-mobile:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-device-qa]')
     name: BrowserStack real Android Chrome and iPhone Safari
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -27,7 +30,7 @@ jobs:
           test -n "$BROWSERSTACK_USERNAME" || { echo "::error::Add BROWSERSTACK_USERNAME to repository Actions secrets."; exit 1; }
           test -n "$BROWSERSTACK_ACCESS_KEY" || { echo "::error::Add BROWSERSTACK_ACCESS_KEY to repository Actions secrets."; exit 1; }
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Inject BrowserStack credentials into the runtime config
         run: |
           node <<'NODE'
