@@ -11,11 +11,13 @@ export const metadata: Metadata = {
     description: "Essays, stories and perspectives by Hotepo Setonyon.",
     url: `${site.url}/writing`,
     type: "website",
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hotepo Setonyon — Writing and publications" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Writing & Publications | Hotepo Setonyon",
     description: "Essays, stories and perspectives by Hotepo Setonyon.",
+    images: ["/opengraph-image"],
   },
 };
 
