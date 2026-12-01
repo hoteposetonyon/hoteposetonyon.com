@@ -237,7 +237,7 @@ main:focus{outline:none}
 .work-card-link{display:flex;flex:1;flex-direction:column;justify-content:space-between;position:relative;z-index:1}
 .work-card-link:focus-visible{outline:3px solid #FF8A35;outline-offset:6px}
 .kinetic-marquee-static{white-space:normal;line-height:1.8;letter-spacing:.1em}
-@media(max-width:650px){
+@media(max-width:800px){
   .nav{position:relative;gap:10px}
   .nav-cta{display:none}
   .mobile-menu-toggle{display:inline-flex;margin-left:auto}
@@ -247,7 +247,7 @@ main:focus{outline:none}
   .writing-actions{margin-top:22px}
   .project-meta{grid-template-columns:1fr}
 }
-@media(min-width:651px){.mobile-menu-toggle,.mobile-nav{display:none!important}}
+@media(min-width:801px){.mobile-menu-toggle,.mobile-nav{display:none!important}}
 @media(prefers-reduced-motion:reduce){
   .skip-link{transition:none}
   .mobile-menu-toggle,.mobile-nav a{transition:none!important}
