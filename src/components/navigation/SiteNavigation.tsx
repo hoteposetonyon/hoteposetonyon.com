@@ -28,13 +28,6 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
     };
   }, [open]);
 
-  React.useEffect(() => {
-    if (!open && restoreTriggerFocus.current) {
-      triggerRef.current?.focus();
-      restoreTriggerFocus.current = false;
-    }
-  }, [open]);
-
   const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const href = event.currentTarget.getAttribute("href");
     if (!href?.startsWith("#")) {
@@ -44,8 +37,7 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
     event.preventDefault();
     setOpen(false);
     window.history.pushState(null, "", href);
-    const target = document.getElementById(href.slice(1));
-    target?.scrollIntoView({
+    document.getElementById(href.slice(1))?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
     });
@@ -72,7 +64,7 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
       <nav id="mobile-site-menu" className="mobile-nav" aria-label="Mobile navigation" hidden={!open}>
         <a ref={firstLinkRef} href="#home" onClick={navigateFromMenu}>Home</a>
         {items.map((item) => <a key={item.href} href={item.href} onClick={navigateFromMenu}>{item.label}</a>)}
-        <a className="mobile-nav-contact" href="#contact" onClick={closeMenu}>Let&apos;s build something <span aria-hidden="true">↗</span></a>
+        <a className="mobile-nav-contact" href="#contact" onClick={navigateFromMenu}>Let&apos;s build something <span aria-hidden="true">↗</span></a>
       </nav>
     </>
   );
