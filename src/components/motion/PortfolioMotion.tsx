@@ -175,13 +175,15 @@ export function KineticMarquee({ text = "BUILD • CREATE • EXPLORE • REPEAT
   const reduce = useReducedMotion();
   if (reduce) return <div className="kinetic-marquee kinetic-marquee-static">{text.replaceAll("•", "·")}</div>;
   return (
-    <div className="kinetic-marquee" aria-label={text.replaceAll("•", "")}>
+    <div className="kinetic-marquee">
+      <span className="sr-only">{text.replaceAll("•", "·")}</span>
       <motion.div
         className="kinetic-marquee-track"
+        aria-hidden="true"
         animate={{ x: ["0%", "-50%"] }}
         transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
       >
-        <span>{text}{text}</span><span aria-hidden="true">{text}{text}</span>
+        <span>{text}{text}</span><span>{text}{text}</span>
       </motion.div>
     </div>
   );
