@@ -1,6 +1,8 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+type WebGLTestWindow = Window & { __webglLost?: boolean; __webglRestored?: boolean };
+
 test("desktop page has no automatically detected WCAG A/AA violations", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
@@ -106,8 +108,8 @@ test("WebGL context loss and restoration toggle the fallback on a live WebGL con
     if (!gl) throw new Error("Chromium did not create a WebGL context");
     const extension = gl.getExtension("WEBGL_lose_context");
     if (!extension) throw new Error("WEBGL_lose_context extension is unavailable");
-    htmlCanvas.addEventListener("webglcontextlost", () => { (window as any).__webglLost = true; }, { once: true });
-    htmlCanvas.addEventListener("webglcontextrestored", () => { (window as any).__webglRestored = true; }, { once: true });
+    htmlCanvas.addEventListener("webglcontextlost", () => { (window as WebGLTestWindow).__webglLost = true; }, { once: true });
+    htmlCanvas.addEventListener("webglcontextrestored", () => { (window as WebGLTestWindow).__webglRestored = true; }, { once: true });
     return { version: gl.getParameter(gl.VERSION), renderer: gl.getParameter(gl.RENDERER), lost: gl.isContextLost() };
   });
   expect(contextInfo.version).toMatch(/WebGL/);
