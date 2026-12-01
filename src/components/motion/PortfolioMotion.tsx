@@ -7,7 +7,6 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
-  useTransform,
 } from "motion/react";
 
 export function ScrollProgressBar() {
