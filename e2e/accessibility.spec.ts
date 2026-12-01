@@ -36,6 +36,13 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await expect(trigger).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  await expect(menu).toBeVisible();
+  await menu.getByRole("link", { name: "About" }).click();
+  await expect(menu).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(page).toHaveURL(/#about$/);
 });
 
 test("reduced motion presents a static marquee and static 3D fallback", async ({ page }) => {
