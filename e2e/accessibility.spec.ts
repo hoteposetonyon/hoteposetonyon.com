@@ -85,11 +85,7 @@ test("desktop hero renders WebGL or a visible static fallback", async ({ page })
 
 test("desktop hero falls back cleanly when WebGL is unavailable", async ({ page }) => {
   await page.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (type: string, ...args: unknown[]) {
-      if (type === "webgl" || type === "webgl2" || type === "experimental-webgl") return null;
-      return original.call(this, type as never, ...(args as []));
-    };
+    HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
