@@ -9,7 +9,6 @@ platforms:
   - deviceName: iPhone 15 Pro Max
     osVersion: "17"
     browserName: safari
-    deviceOrientation: portrait
 browserstackLocal: true
 projectName: Hotepo Setonyon Portfolio
 buildName: Real Android and iPhone QA
