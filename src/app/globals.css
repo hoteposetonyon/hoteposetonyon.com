@@ -142,3 +142,19 @@ button,a { -webkit-tap-highlight-color: transparent; }
 .kinetic-marquee-track span { display: block; }
 @media (max-width: 900px) { .hero-visual-motion { min-height: 430px; width: min(100%,650px); margin-inline: auto; } }
 @media (max-width: 650px) { .hero-visual-motion { min-height: 350px; } }
+
+/* Three.js scene, cinematic entrance and immersive motion */
+.hero-experience { position: relative; min-height: 490px; display: grid; place-items: center; isolation: isolate; }
+.three-hero-scene { position: absolute; inset: 0; z-index: 0; }
+.three-hero-scene canvas { display: block; width: 100% !important; height: 100% !important; }
+.three-hero-fallback { position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle,rgba(23,107,255,.22),rgba(135,59,255,.13),transparent 70%); filter: blur(20px); }
+.hero-experience .hero-visual-motion { z-index: 1; width: 100%; background: radial-gradient(ellipse at center,rgba(9,13,28,.12),transparent 68%); }
+.cinematic-preloader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; overflow: hidden; background: #070A16; }
+.preloader-orb { width: 74px; height: 74px; border-radius: 28% 72% 62% 38% / 42% 36% 64% 58%; background: linear-gradient(135deg,#176BFF,#873BFF 58%,#FF465C); box-shadow: 0 0 70px rgba(23,107,255,.42),0 0 110px rgba(135,59,255,.2); }
+.preloader-name { color: var(--white); font: 10px var(--font-mono); font-weight: 500; }
+.preloader-line { width: 120px; height: 2px; transform-origin: left; background: linear-gradient(90deg,var(--blue),var(--violet),var(--pink)); }
+.motion-service-item { transition: color .25s ease,padding .25s ease; }
+.motion-service-item:hover { padding-left: 10px; color: var(--pink); }
+@media (max-width: 900px) { .hero-experience { min-height: 430px; width: min(100%,650px); margin-inline: auto; } }
+@media (max-width: 650px) { .hero-experience { min-height: 350px; } }
+@media (prefers-reduced-motion: reduce) { .cinematic-preloader { display: none; } }
