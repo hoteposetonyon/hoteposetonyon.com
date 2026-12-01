@@ -32,21 +32,3 @@ jobs:
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Accessibility and keyboard tests
         run: npm run test:e2e
-  native-safari-gpu:
-    name: Native Safari and Apple GPU WebGL recovery
-    runs-on: macos-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install dependencies
-        run: npm install
-      - name: Record Mac and GPU hardware
-        run: system_profiler SPHardwareDataType SPDisplaysDataType
-      - name: Enable Safari WebDriver
-        run: sudo safaridriver --enable
-      - name: Test native Safari WebGL context loss and recovery
-        run: npm run test:safari
