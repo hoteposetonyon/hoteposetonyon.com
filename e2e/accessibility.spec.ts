@@ -92,3 +92,28 @@ test("desktop hero falls back cleanly when WebGL is unavailable", async ({ page 
   await expect(page.locator(".three-hero-scene.three-hero-static")).toBeVisible();
   await expect(page.locator(".hero-visual-motion")).toBeVisible();
 });
+
+
+test("WebGL context loss shows fallback and restoration remounts the scene", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  const canvas = page.locator(".three-hero-scene canvas");
+  await expect(canvas).toBeVisible();
+  await canvas.evaluate((element) => {
+    element.dispatchEvent(new Event("webglcontextlost", { bubbles: true, cancelable: true }));
+  });
+  await expect(page.locator(".three-hero-scene .three-hero-static")).toBeVisible();
+  await expect(canvas).toBeVisible();
+  await canvas.evaluate((element) => {
+    element.dispatchEvent(new Event("webglcontextrestored", { bubbles: true }));
+  });
+  await expect(page.locator(".three-hero-scene .three-hero-static")).toHaveCount(0);
+  await expect(page.locator(".three-hero-scene canvas")).toBeVisible();
+});
+
+test("mobile Android-sized viewport renders the responsive page without horizontal overflow", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
+  const dimensions = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: window.innerWidth }));
+  expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+});
