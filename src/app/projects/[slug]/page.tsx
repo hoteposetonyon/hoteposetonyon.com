@@ -51,11 +51,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `${product.name} | ${site.name}`,
       description,
       url: `${site.url}/projects/${slug}`,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `${product.name} — ${site.name}` }],
     },
     twitter: {
       card: "summary_large_image",
       title: `${product.name} | ${site.name}`,
       description,
+      images: ["/opengraph-image"],
     },
   };
 }
