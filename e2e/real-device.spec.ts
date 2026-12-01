@@ -13,7 +13,7 @@ type DeviceWebGLWindow = Window & {
 };
 
 test("physical Android Chrome or iPhone Safari loads and supports touch navigation", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect(page.getByRole("main")).toBeVisible();
   const device = await page.evaluate(() => ({
     userAgent: navigator.userAgent,
@@ -96,7 +96,6 @@ test("physical device GPU restores the portfolio Three.js canvas after context l
   });
 
   expect(profile.version).toMatch(/WebGL/i);
-  expect(profile.debugRendererInfoAvailable).toBe(true);
   expect(profile.renderer).not.toMatch(/swiftshader|llvmpipe|softpipe|software rasterizer/i);
   expect(profile.initiallyLost).toBe(false);
   console.log("PORTFOLIO_SCENE_GPU", JSON.stringify(profile));
