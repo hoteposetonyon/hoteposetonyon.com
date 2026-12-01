@@ -39,7 +39,9 @@ test("mobile navigation works with keyboard and has no detected violations", asy
 
   await page.keyboard.press("Enter");
   await expect(menu).toBeVisible();
-  await menu.getByRole("link", { name: "About" }).click();
+  const aboutLink = menu.getByRole("link", { name: "About" });
+  await aboutLink.focus();
+  await page.keyboard.press("Enter");
   await expect(menu).toBeHidden();
   await expect(trigger).toBeFocused();
   await expect(page).toHaveURL(/#about$/);
@@ -67,4 +69,12 @@ test("responsive navigation has no horizontal overflow across phone, tablet and 
     const dimensions = await page.evaluate(() => ({ document: document.documentElement.scrollWidth, viewport: window.innerWidth }));
     expect(dimensions.document, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(dimensions.viewport);
   }
+});
+
+
+test("desktop hero renders a WebGL scene or its static fallback", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await expect(page.locator(".three-hero-scene, .three-hero-static").first()).toBeVisible();
+  await expect(page.locator(".hero-visual-motion")).toBeVisible();
 });
