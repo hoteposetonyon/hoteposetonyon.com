@@ -5,6 +5,7 @@ import {
   motion,
   useMotionValue,
   useReducedMotion,
+  useTransform,
   useScroll,
   useSpring,
 } from "motion/react";
@@ -140,13 +141,30 @@ export function MotionCard({
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  const ref = React.useRef<HTMLDivElement>(null);
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const rotateXRaw = useTransform(pointerY, [-0.5, 0.5], [5, -5]);
+  const rotateYRaw = useTransform(pointerX, [-0.5, 0.5], [-5, 5]);
+  const rotateX = useSpring(rotateXRaw, { stiffness: 180, damping: 22 });
+  const rotateY = useSpring(rotateYRaw, { stiffness: 180, damping: 22 });
+  function move(event: React.PointerEvent<HTMLDivElement>) {
+    if (reduce || event.pointerType !== "mouse" || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    pointerX.set((event.clientX - rect.left) / rect.width - 0.5);
+    pointerY.set((event.clientY - rect.top) / rect.height - 0.5);
+  }
+  function reset() { pointerX.set(0); pointerY.set(0); }
   return (
     <motion.div
+      ref={ref}
       className={className}
-      whileHover={reduce ? undefined : { y: -7, rotateX: 1.2, rotateY: -1.2 }}
+      onPointerMove={move}
+      onPointerLeave={reset}
+      whileHover={reduce ? undefined : { y: -7 }}
       whileTap={reduce ? undefined : { scale: 0.99 }}
       transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      style={{ transformPerspective: 900 }}
+      style={reduce ? undefined : { transformPerspective: 900, rotateX, rotateY }}
     >
       {children}
     </motion.div>
