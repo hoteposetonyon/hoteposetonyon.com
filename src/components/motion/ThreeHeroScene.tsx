@@ -196,7 +196,7 @@ export default function ThreeHeroScene() {
     };
   }, []);
 
-  const animate = active && !reducedMotion && !mobile;
+  const animate = active && !reducedMotion && !mobile && !contextLost;
   if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
   if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
