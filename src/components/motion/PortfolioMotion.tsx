@@ -173,11 +173,12 @@ export function MotionCard({
 
 export function KineticMarquee({ text = "BUILD • CREATE • EXPLORE • REPEAT • " }: { text?: string }) {
   const reduce = useReducedMotion();
+  if (reduce) return <div className="kinetic-marquee kinetic-marquee-static">{text.replaceAll("•", "·")}</div>;
   return (
     <div className="kinetic-marquee" aria-label={text.replaceAll("•", "")}>
       <motion.div
         className="kinetic-marquee-track"
-        animate={reduce ? undefined : { x: ["0%", "-50%"] }}
+        animate={{ x: ["0%", "-50%"] }}
         transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
       >
         <span>{text}{text}</span><span aria-hidden="true">{text}{text}</span>
