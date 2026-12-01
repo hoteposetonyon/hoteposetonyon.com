@@ -7,7 +7,6 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const firstLinkRef = React.useRef<HTMLAnchorElement>(null);
-  const restoreTriggerFocus = React.useRef(false);
 
   React.useEffect(() => {
     if (!open) return;
