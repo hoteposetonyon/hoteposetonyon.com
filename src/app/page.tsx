@@ -141,9 +141,23 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="section" id="booking">
+          <div className="container">
+            <div className="section-kicker"><span>08</span> / Book a meeting</div>
+            <Reveal className="section-heading">
+              <h2>Let&apos;s make time for a <span className="gradient-text">conversation.</span></h2>
+              <p>Choose a convenient time for a 30-minute online meeting.</p>
+            </Reveal>
+            <div className="writing-panel booking-home-panel">
+              <div><div className="section-kicker">Calendly scheduling</div><h3>Find a time that works for you.</h3></div>
+              <Link className="button button-primary" href="/book-meeting">Book a Meeting ↗</Link>
+            </div>
+          </div>
+        </section>
+
         <section className="section contact-section" id="contact">
           <div className="container">
-            <div className="section-kicker"><span>08</span> / Have something in mind?</div>
+            <div className="section-kicker"><span>09</span> / Have something in mind?</div>
             <Reveal className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></Reveal>
             <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>
             <div className="hero-actions"><a className="button button-primary" href={site.whatsapp} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a><a className="button button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
