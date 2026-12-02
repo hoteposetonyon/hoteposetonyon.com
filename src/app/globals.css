@@ -267,3 +267,16 @@ main:focus{outline:none}
 
 /* The compact menu replaces desktop links at every tablet and phone width. */
 @media(max-width:800px){.nav-links{display:none}}
+
+
+/* FAQ and review-session page */
+.faq-list{display:grid;gap:0;margin-top:24px}
+.faq-item{border-top:1px solid rgba(170,180,206,.22);padding:20px 0}
+.faq-item:last-child{border-bottom:1px solid rgba(170,180,206,.22)}
+.faq-item summary{position:relative;cursor:pointer;list-style:none;padding-right:36px;color:#F4F6FF;font-size:17px;font-weight:700;line-height:1.5}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:4px;top:0;color:#FF8A35;font-size:24px;font-weight:400;line-height:1}
+.faq-item[open] summary::after{content:"−"}
+.faq-item summary:focus-visible{outline:3px solid #FF8A35;outline-offset:5px;border-radius:4px}
+.faq-item p{max-width:720px;margin:14px 36px 0 0;color:#D0D8EA;line-height:1.8}
+@media(max-width:650px){.faq-item{padding:17px 0}.faq-item summary{font-size:15px}.detail-panel{padding:24px}}
