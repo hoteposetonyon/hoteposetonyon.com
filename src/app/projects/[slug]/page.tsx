@@ -185,7 +185,7 @@ export default async function ProjectPage({ params }: Props) {
         <section className="case-section" id="workflow">
           <p className="case-section-index">05 / Product experience and workflow</p><div className="case-section-heading"><h2>From fragmented activities to <em>connected experiences.</em></h2><p>Different student activities should complement one another, not compete for attention.</p></div>
           <div className="case-timeline">{workflow.map((step,i)=><article key={step.title}><span className="case-step-number">0{i+1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div>
-          <div className="case-vision case-workflow-note"><span>A CONNECTED PRODUCT EXPERIENCE</span><p>The larger ambition is to make these experiences work together. An academic announcement could eventually become a reminder, a research task could lead into the writing workspace, and a document could become part of a student's organised academic materials.</p><small>This interconnected approach distinguishes Aunty Ire from a collection of unrelated student applications.</small></div>
+          <div className="case-vision case-workflow-note"><span>A CONNECTED PRODUCT EXPERIENCE</span><p>The larger ambition is to make these experiences work together. An academic announcement could eventually become a reminder, a research task could lead into the writing workspace, and a document could become part of a student&apos;s organised academic materials.</p><small>This interconnected approach distinguishes Aunty Ire from a collection of unrelated student applications.</small></div>
         </section>
 
         <section className="case-section" id="challenges">
