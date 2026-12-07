@@ -2,16 +2,34 @@ import type { MetadataRoute } from "next";
 import { products, site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectRoutes = products.map((product) => ({
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: site.url,
+      changeFrequency: "monthly",
+      priority: 1,
+    },
+    {
+      url: `${site.url}/writing`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${site.url}/faq-review`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
+      url: `${site.url}/book-meeting`,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+  ];
+
+  const projectRoutes: MetadataRoute.Sitemap = products.map((product) => ({
     url: `${site.url}/projects/${product.slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
+    changeFrequency: "monthly",
     priority: 0.75,
   }));
 
-  return [
-    { url: site.url, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}/writing`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    ...projectRoutes,
-  ];
+  return [...staticRoutes, ...projectRoutes];
 }
