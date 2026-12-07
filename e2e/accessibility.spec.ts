@@ -49,6 +49,17 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await expect(page).toHaveURL(/#about$/);
 });
 
+test("enabling reduced motion dismisses an intro that is already running", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const preloader = page.locator(".cinematic-preloader");
+  await expect(preloader).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(preloader).toHaveCount(0);
+});
+
 test("reduced motion presents a static marquee and static 3D fallback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
