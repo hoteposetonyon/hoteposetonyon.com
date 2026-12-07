@@ -1,0 +1,23 @@
+.skillsSection { overflow: hidden; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card { min-width: 0; padding: 27px; border: 1px solid rgba(105,140,208,.22); border-radius: 17px; background: linear-gradient(145deg,rgba(23,31,53,.88),rgba(11,17,36,.92)); transition: transform .28s ease,border-color .28s ease,box-shadow .28s ease; }
+.card:hover { transform: translateY(-4px); border-color: rgba(135,59,255,.58); box-shadow: 0 18px 40px rgba(0,0,0,.18); }
+.cardTop { display: flex; align-items: center; justify-content: space-between; color: #FF8A35; font: 10px var(--font-mono); letter-spacing: .12em; }
+.cardMark { color: #B18CFF; font: 18px Arial,sans-serif; }
+.card h3 { margin: 30px 0 9px; font-size: clamp(21px,2.6vw,29px); letter-spacing: -.055em; }
+.description { min-height: 42px; margin: 0; color: #AAB4CE; font-size: 12px; line-height: 1.75; }
+.card ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.card li { padding: 8px 10px; border: 1px solid rgba(170,180,206,.18); border-radius: 999px; color: #D0D8EA; background: rgba(9,13,28,.35); font-size: 10px; line-height: 1.4; }
+.tools { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 30px; padding: 22px 0; border-top: 1px solid rgba(170,180,206,.18); border-bottom: 1px solid rgba(170,180,206,.18); }
+.toolsLabel { flex: 0 0 auto; color: #AAB4CE; font: 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.toolList { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.tool { padding: 8px 11px; border-radius: 7px; color: #F4F6FF; background: rgba(135,59,255,.12); font-size: 10px; }
+.note { margin: 14px 0 0; color: #8794B2; font-size: 10px; line-height: 1.7; }
+@media (max-width: 650px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: 23px; }
+  .description { min-height: 0; }
+  .tools { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .toolList { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
