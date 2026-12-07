@@ -294,11 +294,11 @@ main:focus{outline:none}
 @media(max-width:650px){.booking-panel{padding:16px}.booking-panel-heading{align-items:flex-start;flex-direction:column}.booking-panel iframe{height:820px}}
 
 
-/* Supplied, unaltered portrait used as the portfolio hero image. */
-.hero-portrait-motion{position:relative;min-height:490px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:visible}
-.hero-portrait-frame{position:relative;width:min(100%,470px);height:490px;overflow:hidden;border:1px solid rgba(177,140,255,.28);border-radius:48% 48% 18px 18px;background:#171F35;box-shadow:0 24px 80px rgba(0,0,0,.35),0 0 55px rgba(23,107,255,.12)}
-.hero-portrait-image{object-fit:cover;object-position:center 28%}
+/* Supplied, unaltered portrait used as the portfolio hero image. Keep the full photograph visible. */
+.hero-portrait-motion{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:visible}
+.hero-portrait-frame{position:relative;width:min(100%,470px);aspect-ratio:4/5;height:auto;overflow:hidden;border:1px solid rgba(177,140,255,.28);border-radius:46% 46% 18px 18px;background:#171F35;box-shadow:0 24px 80px rgba(0,0,0,.35),0 0 55px rgba(23,107,255,.12)}
+.hero-portrait-image{object-fit:contain;object-position:center center}
 .hero-portrait-caption{width:min(100%,470px);display:flex;justify-content:space-between;gap:12px;color:#AAB4CE;font:9px var(--font-mono);letter-spacing:.12em}
 .hero-portrait-caption span{color:#8794B2;text-align:right}
-@media(max-width:900px){.hero-portrait-motion{min-height:450px}.hero-portrait-frame{height:430px;width:min(82%,430px)}}
-@media(max-width:650px){.hero-portrait-motion{min-height:370px}.hero-portrait-frame{height:360px;width:min(82%,340px)}.hero-portrait-caption{font-size:8px}}
+@media(max-width:900px){.hero-portrait-motion{min-height:0}.hero-portrait-frame{width:min(82%,430px);height:auto;aspect-ratio:4/5}}
+@media(max-width:650px){.hero-portrait-motion{min-height:0}.hero-portrait-frame{width:min(82%,340px);height:auto;aspect-ratio:4/5}.hero-portrait-caption{font-size:8px}}
