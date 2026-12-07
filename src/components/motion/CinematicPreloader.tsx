@@ -7,7 +7,10 @@ export default function CinematicPreloader() {
   const [visible, setVisible] = React.useState(false);
   const reduce = useReducedMotion();
   React.useLayoutEffect(() => {
-    if (reduce) return;
+    if (reduce) {
+      setVisible(false);
+      return;
+    }
     try {
       if (sessionStorage.getItem("hotepo-intro-seen")) return;
       setVisible(true);
