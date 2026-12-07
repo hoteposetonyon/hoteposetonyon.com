@@ -22,6 +22,16 @@ test("project pages have unique titles and canonical URLs", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Arinade AI");
 });
 
+test("booking page exposes page-specific social metadata", async ({ page }) => {
+  await page.goto("/book-meeting");
+  await expect(page).toHaveTitle(/Book a Meeting/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://hoteposetonyon.com/book-meeting");
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", "Book a Meeting | Hotepo Setonyon");
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute("content", "Book a Meeting | Hotepo Setonyon");
+  await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute("content", "Choose a convenient time for a 30-minute conversation.");
+});
+
 test("writing hub identifies its author", async ({ page }) => {
   await page.goto("/writing");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Ideas, stories");

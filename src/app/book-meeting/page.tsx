@@ -12,6 +12,12 @@ export const metadata: Metadata = {
     url: `${site.url}/book-meeting`,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Book a Meeting | Hotepo Setonyon",
+    description: "Choose a convenient time for a 30-minute conversation.",
+    images: ["/opengraph-image"],
+  },
 };
 
 const bookingUrl = "https://calendly.com/hoteposetonyon/30min";
