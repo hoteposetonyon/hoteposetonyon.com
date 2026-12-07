@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import {
   motion,
   useMotionValue,
@@ -82,53 +83,26 @@ export function HeroVisual() {
   const py = useMotionValue(0);
   const x = useSpring(px, { stiffness: 90, damping: 22 });
   const y = useSpring(py, { stiffness: 90, damping: 22 });
-  const particles = React.useMemo(
-    () => Array.from({ length: 34 }, (_, i) => ({
-      id: i,
-      left: (i * 37 + 11) % 100,
-      top: (i * 61 + 7) % 100,
-      size: i % 5 === 0 ? 3 : 2,
-      drift: 8 + (i % 5) * 5,
-    })),
-    []
-  );
   function move(event: React.PointerEvent<HTMLDivElement>) {
     if (reduce || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    px.set((event.clientX - rect.left - rect.width / 2) * 0.055);
-    py.set((event.clientY - rect.top - rect.height / 2) * 0.055);
+    px.set((event.clientX - rect.left - rect.width / 2) * 0.025);
+    py.set((event.clientY - rect.top - rect.height / 2) * 0.025);
   }
   function reset() { px.set(0); py.set(0); }
   return (
-    <div ref={ref} className="hero-visual-motion" onPointerMove={move} onPointerLeave={reset}>
-      <motion.div className="hero-visual-parallax" style={{ x, y }}>
-        <div className="hero-visual-aura" />
-        <motion.div className="hero-orbit hero-orbit-a" animate={reduce ? undefined : { rotate: 360 }} transition={{ duration: 34, repeat: Infinity, ease: "linear" }}>
-          <i />
-        </motion.div>
-        <motion.div className="hero-orbit hero-orbit-b" animate={reduce ? undefined : { rotate: -360 }} transition={{ duration: 46, repeat: Infinity, ease: "linear" }}>
-          <i />
-        </motion.div>
-        <motion.div className="hero-core" animate={reduce ? undefined : { scale: [1, 1.035, 1], rotate: [0, 3, 0] }} transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}>
-          <span>HS</span>
-        </motion.div>
-        {particles.map((particle) => (
-          <motion.i
-            key={particle.id}
-            className="hero-particle"
-            style={{ left: particle.left + "%", top: particle.top + "%", width: particle.size, height: particle.size }}
-            animate={reduce ? undefined : { y: [0, -particle.drift, 0], opacity: [0.2, 0.9, 0.2], scale: [0.8, 1.4, 0.8] }}
-            transition={{ duration: 3.8 + particle.id % 5, delay: particle.id * 0.06, repeat: Infinity, ease: "easeInOut" }}
-          />
-        ))}
+    <div ref={ref} className="hero-visual-motion hero-portrait-motion" onPointerMove={move} onPointerLeave={reset}>
+      <motion.div className="hero-portrait-frame" style={{ x, y }}>
+        <Image
+          src="/images/hero-portrait.webp"
+          alt="Portrait of Eric Kosobameji wearing a black suit"
+          fill
+          priority
+          sizes="(max-width: 800px) 82vw, 42vw"
+          className="hero-portrait-image"
+        />
       </motion.div>
-      <motion.div className="floating-tag tag-ai" initial={reduce ? false : { opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, duration: 0.7 }}>
-        <span className="tag-icon">✳</span><span><b>AI PRODUCT BUILDING</b><small>Ideas → working products</small></span>
-      </motion.div>
-      <motion.div className="floating-tag tag-creative" initial={reduce ? false : { opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.8, duration: 0.7 }}>
-        <span className="tag-icon">✎</span><span><b>CREATIVE THINKING</b><small>Stories → experiences</small></span>
-      </motion.div>
-      <div className="art-caption">TECHNOLOGY WITH A HUMAN POINT OF VIEW <span>01 / 04</span></div>
+      <div className="hero-portrait-caption">ERIC KOSOBAMEJI <span>CREATOR · COMMUNICATOR · BUILDER</span></div>
     </div>
   );
 }
