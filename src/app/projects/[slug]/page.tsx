@@ -1,7 +1,32 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { products, site } from "@/lib/site";
+
+type CaseStudyImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+  className: string;
+};
+
+type ProjectDetail = {
+  overview: string;
+  focus: string;
+  statusNote: string;
+  arinade?: {
+    strapline: string;
+    challenge: string;
+    approach: string;
+    capabilities: string[];
+    workflow: { title: string; description: string }[];
+    role: string;
+    images: CaseStudyImage[];
+  };
+};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -11,12 +36,38 @@ const auntyIre = {
   statusNote: "Aunty Ire is in development. This case study presents the product vision, planned capabilities and design direction; it does not imply that every described feature is already released.",
 };
 
-const details: Record<string, { overview: string; focus: string; statusNote: string }> = {
+const details: Record<string, ProjectDetail> = {
   "aunty-ire-ai": auntyIre,
   "arinade-ai": {
     overview: "An AI product-building workspace concept designed to help developers and vibe coders move from an initial idea toward research, validation and an MVP.",
-    focus: "Idea exploration, research, product validation and MVP planning.",
-    statusNote: "This product is in development. It is separate from Aunty Ire.",
+    focus: "Idea exploration, research, product validation, workspace organisation and MVP planning.",
+    statusNote: "Arinade AI is in development. This case study documents the product direction and selected interface work; it does not imply that every capability shown is production-ready.",
+    arinade: {
+      strapline: "From an early idea to a clearer path towards building.",
+      challenge: "Turning an idea into a useful digital product involves more than writing code. Product builders need to explore the problem, organise requirements, make decisions about scope and keep the build process understandable as the project evolves.",
+      approach: "Arinade AI explores a connected workspace for that process. The product direction brings AI-assisted thinking and product-building activities into one environment, helping users move from an initial concept towards a more structured build plan.",
+      capabilities: [
+        "Explore and clarify an initial product idea",
+        "Organise research and early product thinking",
+        "Shape requirements and potential features",
+        "Support a more structured building workflow",
+        "Keep the product direction and working context connected",
+      ],
+      workflow: [
+        { title: "Start with the idea", description: "Describe the problem, audience or product concept that needs to be explored." },
+        { title: "Build understanding", description: "Use a more organised workspace to examine the idea and develop its direction." },
+        { title: "Shape the product", description: "Bring the emerging requirements and capabilities into a clearer product structure." },
+        { title: "Move towards an MVP", description: "Use the organised direction as a foundation for deciding what to build first." },
+      ],
+      role: "I shaped the product concept, experience direction and feature scope, exploring how AI-assisted product thinking could be brought into a practical building workspace.",
+      images: [
+        { src: "/images/projects/arinade-ai/01-workspace-overview.png", alt: "Arinade AI workspace overview showing the product's main working environment.", caption: "The workspace — the central environment for product-building activity.", width: 1199, height: 1312, className: "arinade-image-workspace" },
+        { src: "/images/projects/arinade-ai/02-product-interface.webp", alt: "Arinade AI product interface showing a view of the application's user experience.", caption: "The product interface — a closer look at the application experience.", width: 1536, height: 1024, className: "arinade-image-interface" },
+        { src: "/images/projects/arinade-ai/03-building-workflow.png", alt: "Arinade AI building workflow screen illustrating the process of moving a product forward.", caption: "The building workflow — organising the steps between idea and implementation.", width: 1199, height: 1312, className: "arinade-image-workflow" },
+        { src: "/images/projects/arinade-ai/04-capabilities.png", alt: "Arinade AI capabilities screen presenting areas of functionality within the product.", caption: "Product capabilities — the functions being explored within Arinade AI.", width: 1199, height: 1312, className: "arinade-image-capabilities" },
+        { src: "/images/projects/arinade-ai/05-product-experience.png", alt: "Arinade AI product experience screen showing another view of the application in use.", caption: "The product experience — bringing the workspace together into a coherent flow.", width: 1536, height: 1024, className: "arinade-image-experience" },
+      ],
+    },
   },
   "vintage-automations": {
     overview: "A business automation initiative exploring AI assistants, workflow triggers, CRM processes and connected business tools.",
@@ -97,6 +148,97 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function ArinadeCaseStudy({ product, detail }: { product: (typeof products)[number]; detail: ProjectDetail }) {
+  const study = detail.arinade;
+  const heroImage = study?.images[0];
+  if (!study || !heroImage) return null;
+  const galleryImages = study.images.slice(1);
+
+  return (
+    <main id="main-content" className="detail-page arinade-case-study">
+      <div className="container arinade-container">
+        <Link className="detail-back arinade-back" href="/#work">← Back to projects</Link>
+        <header className="arinade-hero">
+          <div className="arinade-hero-copy">
+            <p className="arinade-eyebrow"><span /> PRODUCT CASE STUDY / 02</p>
+            <h1>Arinade <span>AI.</span></h1>
+            <p className="arinade-strapline">{study.strapline}</p>
+            <p className="arinade-intro">{detail.overview}</p>
+            <div className="arinade-tags"><span>AI product workspace</span><span>Product building</span><span>In development</span></div>
+          </div>
+          <figure className="arinade-hero-visual">
+            <div className="arinade-image-frame">
+              <Image src={heroImage.src} alt={heroImage.alt} width={heroImage.width} height={heroImage.height} priority sizes="(max-width: 760px) 100vw, 48vw" className="arinade-screenshot" />
+            </div>
+            <figcaption><span>01 / 05</span>{heroImage.caption}</figcaption>
+          </figure>
+          <dl className="arinade-meta">
+            <div><dt>Category</dt><dd>{product.type}</dd></div>
+            <div><dt>Product focus</dt><dd>{detail.focus}</dd></div>
+            <div><dt>Current status</dt><dd>{product.status}</dd></div>
+          </dl>
+        </header>
+
+        <section className="arinade-section arinade-overview" aria-labelledby="arinade-overview-title">
+          <div className="arinade-section-label"><span>01</span> THE PRODUCT IDEA</div>
+          <div className="arinade-two-column">
+            <h2 id="arinade-overview-title">Building a product takes more than <em>building features.</em></h2>
+            <div><p>{study.challenge}</p><p>{study.approach}</p></div>
+          </div>
+        </section>
+
+        <section className="arinade-section" aria-labelledby="arinade-capabilities-title">
+          <div className="arinade-section-label"><span>02</span> PRODUCT DIRECTION</div>
+          <div className="arinade-section-heading">
+            <h2 id="arinade-capabilities-title">A more connected way to <em>move ideas forward.</em></h2>
+            <p>Capabilities being explored as part of the Arinade AI product direction.</p>
+          </div>
+          <ul className="arinade-capability-list">
+            {study.capabilities.map((capability, index) => <li key={capability}><span>0{index + 1}</span><p>{capability}</p><b aria-hidden="true">↗</b></li>)}
+          </ul>
+        </section>
+
+        <section className="arinade-gallery-section" aria-labelledby="arinade-gallery-title">
+          <div className="arinade-section-label"><span>03</span> SELECTED PRODUCT SCREENS</div>
+          <div className="arinade-section-heading">
+            <h2 id="arinade-gallery-title">Inside the <em>Arinade experience.</em></h2>
+            <p>Five selected screens, presented at different scales to give the interface room to breathe.</p>
+          </div>
+          <div className="arinade-editorial-gallery">
+            {galleryImages.map((item, index) => (
+              <figure className={`arinade-gallery-item ${item.className}`} key={item.src}>
+                <div className="arinade-image-frame">
+                  <Image src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" sizes={index === 0 || index === 2 ? "(max-width: 760px) 100vw, 68vw" : "(max-width: 760px) 100vw, 48vw"} className="arinade-screenshot" />
+                </div>
+                <figcaption><span>0{index + 2} / 05</span>{item.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="arinade-section" aria-labelledby="arinade-workflow-title">
+          <div className="arinade-section-label"><span>04</span> PRODUCT WORKFLOW</div>
+          <div className="arinade-section-heading">
+            <h2 id="arinade-workflow-title">From first thought to <em>first build.</em></h2>
+            <p>A proposed flow for turning an early product idea into a more actionable direction.</p>
+          </div>
+          <div className="arinade-workflow">
+            {study.workflow.map((step, index) => <article key={step.title}><span>0{index + 1}</span><div><h3>{step.title}</h3><p>{step.description}</p></div></article>)}
+          </div>
+        </section>
+
+        <section className="arinade-conclusion">
+          <p className="arinade-section-label"><span>05</span> ROLE &amp; STATUS</p>
+          <h2>Making the journey from idea to product <em>more intentional.</em></h2>
+          <p>{study.role}</p>
+          <div className="arinade-status-note"><span>DEVELOPMENT STATUS</span><p>{detail.statusNote}</p></div>
+          <div className="arinade-footer"><span>ARINADE AI / PRODUCT CASE STUDY</span><Link href="/#work">Explore other projects ↗</Link></div>
+        </section>
+      </div>
+    </main>
+  );
+}
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const product = products.find((item) => item.slug === slug);
@@ -111,6 +253,10 @@ export default async function ProjectPage({ params }: Props) {
     creator: { "@type": "Person", name: site.name, url: site.url },
     url: `${site.url}/projects/${slug}`,
   };
+
+  if (slug === "arinade-ai") {
+    return <ArinadeCaseStudy product={product} detail={detail} />;
+  }
 
   if (slug !== "aunty-ire-ai") {
     return (
