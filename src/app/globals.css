@@ -382,3 +382,13 @@ main:focus{outline:none}
 .case-conclusion-footer{display:flex;justify-content:space-between;gap:18px;margin-top:75px;padding-top:20px;border-top:1px solid var(--case-line)}.case-conclusion-footer a{color:#6575AD;font:700 11px Arial,sans-serif;letter-spacing:0}
 @media(max-width:760px){.case-hero-grid,.case-prose-grid,.case-problem-solution,.case-feature-grid,.case-ui-grid,.case-visual-language,.case-tech-panel,.case-tech-copy{grid-template-columns:1fr}.case-hero{padding-top:35px}.case-hero-art{min-height:310px}.case-section{padding:65px 0}.case-section-heading{display:block}.case-section-heading>p{margin-top:15px}.case-cover-meta{grid-template-columns:1fr;gap:15px}.case-tech-stack ul{columns:1}.case-visual-language{gap:22px}.case-conclusion{padding-top:70px}}
 @media(prefers-reduced-motion:reduce){.case-study-progress{display:none}.case-core{transform:none}}
+
+ 
+/* Supplied, unaltered portrait used as the portfolio hero image. Keep the full photograph visible. */
+.hero-portrait-motion{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:visible}
+.hero-portrait-frame{position:relative;width:min(100%,470px);aspect-ratio:4/5;height:auto;overflow:hidden;border:1px solid rgba(177,140,255,.28);border-radius:46% 46% 18px 18px;background:#171F35;box-shadow:0 24px 80px rgba(0,0,0,.35),0 0 55px rgba(23,107,255,.12)}
+.hero-portrait-image{object-fit:contain;object-position:center center}
+.hero-portrait-caption{width:min(100%,470px);display:flex;justify-content:space-between;gap:12px;color:#AAB4CE;font:9px var(--font-mono);letter-spacing:.12em}
+.hero-portrait-caption span{color:#8794B2;text-align:right}
+@media(max-width:900px){.hero-portrait-motion{min-height:0}.hero-portrait-frame{width:min(82%,430px);height:auto;aspect-ratio:4/5}}
+@media(max-width:650px){.hero-portrait-motion{min-height:0}.hero-portrait-frame{width:min(82%,340px);height:auto;aspect-ratio:4/5}.hero-portrait-caption{font-size:8px}}

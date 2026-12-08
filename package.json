@@ -42,6 +42,7 @@
       "minimatch": "11.0.10"
     },
     "rimraf": "6.1.4",
-    "ws": "^8.23.0"
+    "ws": "^8.23.0",
+    "@typescript-eslint/visitor-keys": "8.74.0"
   }
 }
