@@ -2,6 +2,7 @@ import Link from "next/link";
 import { engagements, navigation, products, services, site } from "@/lib/site";
 import { KineticMarquee, MagneticLink, MotionCard, Reveal, ScrollProgressBar } from "@/components/motion/PortfolioMotion";
 import HeroExperience from "@/components/motion/HeroExperience";
+import PortfolioMotionController from "@/components/motion/PortfolioMotionController";
 import SiteNavigation from "@/components/navigation/SiteNavigation";
 import SkillsSection from "@/components/sections/SkillsSection";
 
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <>
       <ScrollProgressBar />
+      <PortfolioMotionController />
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/"><span className="brand-mark">H</span>{site.name}<span className="brand-dot">.</span></Link>
@@ -18,8 +20,8 @@ export default function HomePage() {
       </header>
 
       <main id="main-content" tabIndex={-1}>
-        <section className="container hero" id="home">
-          <div className="hero-copy-wrap">
+        <section className="container hero" id="home" data-gsap-hero>
+          <div className="hero-copy-wrap" data-gsap-hero-copy>
             <div className="eyebrow"><span className="eyebrow-pulse" /> Tech × products × creativity</div>
             <h1>Building ideas into <span className="gradient-text">digital products</span> &amp; creative experiences<span className="accent-period">.</span></h1>
             <p className="hero-copy">{site.description}</p>
@@ -42,7 +44,7 @@ export default function HomePage() {
               <h2>Technology meets <span className="gradient-text">communication.</span></h2>
               <p>I work across product building, digital growth and storytelling — connecting ideas to useful experiences.</p>
             </Reveal>
-            <div className="about-grid">
+            <div className="about-grid" data-gsap-reveal>
               <p className="about-statement">I enjoy building things that solve real problems and communicating ideas that move people.</p>
               <div>
                 <p className="body-copy">My work brings together AI-powered applications, digital products, websites, marketing systems and creative communication. I am continuously learning, experimenting and developing projects that turn practical ideas into digital solutions.</p>
@@ -61,7 +63,7 @@ export default function HomePage() {
               <h2>Ideas taking <span className="gradient-text">shape.</span></h2>
               <p>A selection of product projects and concepts. Their development status is shown clearly.</p>
             </Reveal>
-            <div className="work-grid">
+            <div className="work-grid" data-gsap-reveal>
               {products.map((product, index) => (
                 <MotionCard className="work-card" key={product.name}>
                   <Link className="work-card-link" href={`/projects/${product.slug}`} aria-label={`View ${product.name} project details`}>
@@ -82,7 +84,7 @@ export default function HomePage() {
               <h2>Digital spaces with <span className="gradient-text">purpose.</span></h2>
               <p>A dedicated showcase for websites I have designed, developed or contributed to. Individual case studies will be added as project details are confirmed.</p>
             </Reveal>
-            <div className="writing-panel website-panel">
+            <div className="writing-panel website-panel" data-gsap-reveal>
               <div><div className="section-kicker">Website portfolio / In progress</div><h3>Web experiences, from concept to launch.</h3></div>
               <a className="button button-secondary" href="#contact">Discuss a website project ↗</a>
             </div>
@@ -96,7 +98,7 @@ export default function HomePage() {
               <h2>Work beyond my <span className="gradient-text">own products.</span></h2>
               <p>Selected professional contributions and engagements.</p>
             </Reveal>
-            <div className="engagements">
+            <div className="engagements" data-gsap-reveal>
               {engagements.map((item) => (
                 <MotionCard className="engagement" key={item.name}>
                   <div className="section-kicker">Professional engagement</div>
@@ -114,7 +116,7 @@ export default function HomePage() {
               <h2>From first idea to <span className="gradient-text">digital growth.</span></h2>
               <p>Flexible support for founders, teams, businesses and creators.</p>
             </Reveal>
-            <div className="service-list">
+            <div className="service-list" data-gsap-reveal>
               {services.map((service, index) => <div className="service-item motion-service-item" key={service}><span>0{index + 1}</span>{service}<b>↗</b></div>)}
             </div>
           </div>
@@ -123,7 +125,7 @@ export default function HomePage() {
         <section className="section" id="writing">
           <div className="container">
             <div className="section-kicker"><span>07</span> / Writing &amp; publications</div>
-            <div className="writing-panel">
+            <div className="writing-panel" data-gsap-reveal>
               <div><div className="section-kicker">Ideas, stories &amp; perspectives</div><h3>Words are another way I build<span className="accent-period">.</span></h3></div>
               <div className="writing-actions"><Link className="button button-secondary" href="/writing">Explore publications ↗</Link><a className="button button-primary" href={site.social.substack} target="_blank" rel="noreferrer">Read on Substack ↗</a></div>
             </div>

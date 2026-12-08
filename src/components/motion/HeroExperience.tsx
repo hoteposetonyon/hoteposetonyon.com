@@ -30,6 +30,9 @@ export default function HeroExperience() {
     <>
       <CinematicPreloader />
       <div className="hero-experience">
+        <div className="hero-film-light hero-film-light-one" aria-hidden="true" />
+        <div className="hero-film-light hero-film-light-two" aria-hidden="true" />
+        <div className="hero-film-grain" aria-hidden="true" />
         {enable3D
           ? <ThreeHeroScene />
           : <div className="three-hero-fallback three-hero-static" aria-hidden="true"><span /></div>}

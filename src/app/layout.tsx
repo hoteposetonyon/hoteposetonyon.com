@@ -1,8 +1,13 @@
 import type { Metadata, Viewport } from "next";
+import { Sora, Manrope, DM_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import CursorAtmosphere from "@/components/motion/CursorAtmosphere";
 import StructuredData from "@/components/seo/StructuredData";
+
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-dm-mono", display: "swap" });
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -33,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${sora.variable} ${manrope.variable} ${dmMono.variable}`}>
       <body><a className="skip-link" href="#main-content">Skip to content</a><CursorAtmosphere /><StructuredData />{children}</body>
     </html>
   );
