@@ -4,6 +4,9 @@ import AxeBuilder from "@axe-core/playwright";
 type WebGLTestWindow = Window & { __webglLost?: boolean; __webglRestored?: boolean; __restoreWebGL?: () => void };
 
 test("desktop page has no automatically detected WCAG A/AA violations", async ({ page }) => {
+  // Scan a settled, non-animated render so transient GSAP opacity/gradient interpolation
+  // is not misreported as a text-contrast failure.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("main")).toBeVisible();
