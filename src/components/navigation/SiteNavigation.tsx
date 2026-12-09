@@ -17,7 +17,7 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
         triggerRef.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 901px)");
+    const desktop = window.matchMedia("(min-width: 1101px)");
     const onBreakpoint = () => { if (desktop.matches) setOpen(false); };
     window.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onBreakpoint);
