@@ -80,7 +80,7 @@ test("responsive navigation has no horizontal overflow across phone, tablet and 
   await page.goto("/", { waitUntil: "domcontentloaded" });
   for (const width of [320, 360, 390, 430, 650, 768, 800, 820, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    if (width <= 900) {
+    if (width <= 1100) {
       await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
       await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeHidden();
     } else {
