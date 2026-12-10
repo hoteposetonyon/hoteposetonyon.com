@@ -31,5 +31,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  return [...staticRoutes, ...projectRoutes, ...["afretrade", "capital-sports"].map((slug) => ({ url: `${site.url}/engagements/${slug}`, changeFrequency: "monthly" as const, priority: 0.6 }))];
 }
