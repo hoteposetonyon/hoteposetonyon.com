@@ -31,12 +31,12 @@ export const products = [
   { slug: "arinade-ai", name: "Arinade AI", type: "AI product-building workspace", status: "In development" },
   { slug: "vintage-automations", name: "Vintage Automations", type: "Business automation concept", status: "In development" },
   { slug: "pocket-ledger", name: "Pocket Ledger", type: "Student finance management concept", status: "Concept" },
-  { slug: "home-find", name: "Home Find", type: "Digital product concept", status: "Concept" },
+  { slug: "home-find", name: "Home Find", type: "Digital product concept", status: "In production" },
 ];
 
 export const engagements = [
-  { name: "Capital Sports", detail: "Professional engagement" },
-  { name: "Afretrade", detail: "PR contribution — Get in Afretrade campaign" },
+  { slug: "capital-sports", name: "Capital Sports", detail: "Professional engagement" },
+  { slug: "afretrade", name: "Afretrade", detail: "PR contribution — Get in Afretrade campaign" },
 ];
 
 export const services = [
