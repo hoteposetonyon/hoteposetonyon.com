@@ -1,20 +1,22 @@
 "use client";
 import * as React from "react";
+import { useRouter } from "next/navigation";
 
 type NavigationItem = { label: string; href: string };
 
 export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   const [open, setOpen] = React.useState(false);
+  const router = useRouter();
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const firstLinkRef = React.useRef<HTMLAnchorElement>(null);
 
   React.useEffect(() => {
     if (!open) return;
-    firstLinkRef.current?.focus();
+    firstLinkRef.current?.focus({ preventScroll: true });
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        triggerRef.current?.focus();
+        triggerRef.current?.focus({ preventScroll: true });
       }
     };
     const desktop = window.matchMedia("(min-width: 1101px)");
@@ -29,19 +31,27 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
 
   const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const href = event.currentTarget.getAttribute("href");
-    if (!href?.startsWith("#")) {
-      setOpen(false);
+    if (!href) return;
+    setOpen(false);
+
+    if (href.startsWith("#")) {
+      event.preventDefault();
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      window.history.pushState(null, "", href);
+      target.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start",
+      });
       return;
     }
-    event.preventDefault();
-    setOpen(false);
-    window.history.pushState(null, "", href);
-    document.getElementById(href.slice(1))?.scrollIntoView({
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
-    });
-    window.requestAnimationFrame(() => triggerRef.current?.focus());
+
+    if (href.startsWith("/")) {
+      event.preventDefault();
+      router.push(href);
+    }
   };
+
   return (
     <>
       <nav className="nav-links" aria-label="Primary navigation">
