@@ -95,15 +95,14 @@ export function HeroVisual() {
       <motion.div className="hero-portrait-aura" aria-hidden="true" animate={reduce ? undefined : { scale: [0.92, 1.08, 0.92], opacity: [0.42, 0.78, 0.42], rotate: [0, 12, 0] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }} />
       <motion.div className="hero-portrait-frame" style={{ x, y }} initial={reduce ? false : { opacity: 0, y: 28, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.05, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}>
         <Image
-          src="/images/hero-portrait.webp"
-          alt="Portrait of Eric Kosobameji wearing a black suit"
+          src="/images/hero-portrait-new.webp"
+          alt="Portrait of Hotepo Setonyon in a burgundy hoodie against a warm neutral background"
           fill
           priority
           sizes="(max-width: 800px) 82vw, 42vw"
           className="hero-portrait-image"
         />
       </motion.div>
-      <div className="hero-portrait-caption">ERIC KOSOBAMEJI <span>CREATOR · COMMUNICATOR · BUILDER</span></div>
     </div>
   );
 }
