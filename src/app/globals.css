@@ -444,3 +444,77 @@ h1,h2,h3,.brand,.work-card h3,.section-heading h2,.writing-panel h3{font-family:
   .hero-copy-wrap { min-width: 0; }
   .hero-experience { min-height: 430px; width: min(100%,650px); margin-inline: auto; }
 }
+
+
+/* Mobile readability, portrait recovery and navigation rhythm */
+html { scroll-padding-top: 104px; }
+section[id], main[id] { scroll-margin-top: 104px; }
+.site-header { isolation: isolate; }
+.nav { position: relative; }
+.mobile-menu-toggle { display: none; }
+.mobile-nav:not([hidden]) {
+  position: absolute; top: calc(100% + 1px); left: 0; right: 0; z-index: 80;
+  display: flex; flex-direction: column; gap: 0; padding: 12px 22px 20px;
+  max-height: min(76vh, 680px); overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid rgba(170,180,206,.22); border-top: 0;
+  border-radius: 0 0 20px 20px; background: rgba(8,12,27,.985);
+  box-shadow: 0 22px 50px rgba(0,0,0,.48);
+}
+.mobile-nav a {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: 56px; padding: 13px 3px; color: #F4F6FF;
+  font: 600 16px/1.35 var(--font-manrope),sans-serif;
+  letter-spacing: -.02em; border-bottom: 1px solid rgba(170,180,206,.14);
+}
+.mobile-nav a:active { color: #FF8A35; }
+.mobile-nav .mobile-nav-contact { margin-top: 10px; border-bottom: 0; color: #FF8A35; }
+@media (max-width: 1100px) {
+  .nav { min-height: 76px; gap: 12px; }
+  .brand { font-size: clamp(15px,2.8vw,21px); gap: 9px; }
+  .brand-mark { width: 42px; height: 42px; border-radius: 13px; font-size: 23px; }
+  .mobile-menu-toggle { display: inline-flex !important; min-height: 50px; min-width: 118px; padding: 11px 17px; font: 700 15px var(--font-manrope),sans-serif; }
+  .mobile-menu-icon i { width: 20px; height: 2px; }
+  .nav-links,.nav-cta { display: none !important; }
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 52px; overflow: visible; }
+  .hero-copy-wrap { min-width: 0; }
+  .hero-experience { width: 100%; min-height: 0; margin: 0 auto; }
+  .hero-portrait-motion { width: 100%; }
+  .hero-portrait-frame { width: min(88%, 520px); aspect-ratio: 4/5; }
+  .hero-portrait-caption { width: min(88%,520px); font-size: 10px; }
+}
+@media (max-width: 650px) {
+  .container { width: calc(100% - 36px); }
+  .nav { min-height: 76px; }
+  .brand { font-size: clamp(15px,4.2vw,19px); }
+  .brand-mark { width: 42px; height: 42px; }
+  .mobile-menu-toggle { min-width: 108px; min-height: 48px; font-size: 14px; }
+  .hero { min-height: 0; padding-block: 42px 52px; gap: 24px; }
+  .hero h1 { max-width: 15ch; margin: 22px 0 18px; font-size: clamp(42px,10.8vw,58px); line-height: 1.02; letter-spacing: -.06em; }
+  .hero-copy { font-size: 17px; line-height: 1.75; }
+  .eyebrow,.section-kicker,.hero-foot { font-size: 11px; letter-spacing: .105em; line-height: 1.65; }
+  .hero-foot { margin-top: 30px; gap: 10px; }
+  .hero-portrait-frame { width: min(92%, 420px); aspect-ratio: 4/5; }
+  .hero-portrait-caption { width: min(92%,420px); gap: 8px; font-size: 9px; line-height: 1.6; }
+  .section { padding: 78px 0; }
+  .section-heading { margin: 18px 0 30px; }
+  .section-heading h2 { font-size: clamp(35px,9vw,48px); line-height: 1.06; }
+  .section-heading p,.body-copy,.detail-intro { font-size: 16px; line-height: 1.8; }
+  .about-statement { font-size: clamp(26px,7vw,34px); }
+  .work-card { min-height: 205px; padding: 24px; }
+  .work-card h3 { font-size: 28px; }
+  .card-type { font-size: 14px; }
+  .service-item { min-height: 70px; font-size: 16px; line-height: 1.5; }
+  .detail-page { padding: 42px 0 76px; }
+  .detail-page h1 { font-size: clamp(40px,10vw,56px); }
+  .detail-intro { font-size: 17px; }
+  .detail-panel { padding: 23px; margin-top: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-portrait-aura { animation: portrait-aura-breathe 9s ease-in-out infinite; }
+  .hero-portrait-frame { animation: portrait-frame-rise .95s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes portrait-aura-breathe { 0%,100% { transform: scale(.94) rotate(-4deg); opacity:.48 } 50% { transform: scale(1.06) rotate(5deg); opacity:.9 } }
+  @keyframes portrait-frame-rise { from { opacity:0; transform:translate3d(0,30px,0) scale(.975) } to { opacity:1; transform:translate3d(0,0,0) scale(1) } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-portrait-frame,.hero-portrait-aura { animation:none !important; }
+}
