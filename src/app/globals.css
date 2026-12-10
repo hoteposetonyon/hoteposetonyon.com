@@ -604,3 +604,44 @@ section[id], main[id] { scroll-margin-top: 104px; }
 @media(max-width:760px){.review-experience{grid-template-columns:1fr}.engagement-detail-section{grid-template-columns:40px 1fr}.contact-social{width:58px;height:58px}}@media(max-width:520px){.review-form{grid-template-columns:1fr}.review-form .review-message,.review-status{grid-column:auto}.faq-item summary{font-size:15px}.faq-item>p{margin-left:27px}.engagement-detail-section{gap:12px}}
 
 .review-honeypot{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;clip-path:inset(50%)!important}
+
+
+/* Writing portfolio collection and reader presentation */
+.writing-container { padding-bottom: 100px; }
+.writing-author-panel { display:flex; align-items:center; justify-content:space-between; gap:28px; margin:52px 0 78px; padding:32px; border:1px solid rgba(255,70,92,.28); border-radius:18px; background:radial-gradient(ellipse at 90% 10%,rgba(23,107,255,.18),transparent 45%),linear-gradient(120deg,#121B34,#0D1429); }
+.writing-author-panel h2 { margin:12px 0 8px; font-size:clamp(25px,3vw,36px); letter-spacing:-.055em; }
+.writing-author-panel p:not(.section-kicker) { max-width:580px; margin:0; color:var(--muted); font-size:13px; line-height:1.8; }
+.writing-collection-heading { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:24px; }
+.writing-collection-heading h2 { margin:12px 0 0; font-size:clamp(28px,4vw,44px); letter-spacing:-.06em; }
+.writing-collection-heading > p { max-width:300px; margin:0; color:var(--muted); font-size:12px; line-height:1.8; }
+.writing-collection { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.writing-sample { min-height:270px; display:flex; flex-direction:column; padding:26px; border:1px solid rgba(105,140,208,.22); border-radius:16px; background:linear-gradient(145deg,rgba(23,31,53,.9),rgba(11,17,36,.92)); transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+.writing-sample:hover { transform:translateY(-4px); border-color:rgba(255,70,92,.55); box-shadow:0 18px 45px rgba(0,0,0,.18); }
+.writing-sample-top,.writing-sample-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; color:#8491B0; font:9px var(--font-mono); letter-spacing:.06em; text-transform:uppercase; }
+.writing-sample-top span:last-child { color:var(--pink); text-align:right; }
+.writing-sample h3 { margin:30px 0 12px; font-size:clamp(20px,2.5vw,27px); line-height:1.2; letter-spacing:-.045em; }
+.writing-sample > p { margin:0 0 24px; color:var(--muted); font-size:12px; line-height:1.85; }
+.writing-sample-bottom { margin-top:auto; padding-top:18px; border-top:1px solid var(--line); color:#9BA8C5; }
+.writing-sample-mark { color:var(--pink); font-size:18px; }
+@media (max-width:700px) {
+  .writing-author-panel,.writing-collection-heading { align-items:flex-start; flex-direction:column; }
+  .writing-author-panel { padding:24px; }
+  .writing-collection { grid-template-columns:1fr; }
+  .writing-sample { min-height:230px; padding:22px; }
+}
+
+
+/* Individual literary work reading pages */
+.writing-reader-container{max-width:900px;padding-bottom:100px}
+.writing-reader-header{padding:48px 0 32px;border-bottom:1px solid var(--line)}
+.writing-reader-header h1{max-width:850px;margin:18px 0;font-size:clamp(36px,6vw,68px);line-height:1.04;letter-spacing:-.065em}
+.writing-reader-deck{max-width:700px;color:var(--muted);font-size:15px;line-height:1.85}
+.writing-reader-meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:28px;color:#9BA8C5;font:10px var(--font-mono);letter-spacing:.06em}
+.writing-reader-body{max-width:760px;margin:48px auto 0;color:#E2E7F2;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.95}
+.writing-reader-body p{margin:0 0 1.45em;white-space:pre-line}
+.writing-reader-body .writing-reader-subheading{margin:2.2em 0 .9em;color:#FFFFFF;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:800;line-height:1.5;letter-spacing:.1em}
+.writing-reader-footer{display:flex;justify-content:space-between;gap:16px;margin:56px auto 0;padding-top:24px;border-top:1px solid var(--line)}
+.writing-sample-link{display:flex;flex-direction:column;flex:1;color:inherit;text-decoration:none}
+.writing-sample-link:focus-visible{outline:3px solid #FF8A35;outline-offset:6px;border-radius:14px}
+.writing-sample-link .writing-sample{height:100%}
+@media(max-width:650px){.writing-reader-header{padding-top:32px}.writing-reader-body{margin-top:34px;font-size:17px;line-height:1.85}.writing-reader-footer{flex-direction:column}.writing-reader-footer .button{width:100%;justify-content:center}}
