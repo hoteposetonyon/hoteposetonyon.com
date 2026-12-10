@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
@@ -31,9 +30,6 @@ export default function AboutPage() {
             <p className="detail-intro">I&apos;m Hotepo Setonyon — a Mass Communication student, writer and digital product builder based in Nigeria. I&apos;m interested in how people communicate, how ideas travel and how useful digital experiences are made.</p>
             <div className="about-hero-meta"><span>NIGERIA</span><span>WRITING · DIGITAL PRODUCTS · COMMUNICATION</span></div>
           </div>
-          <figure className="about-portrait">
-            <Image src="/images/hero-portrait-new.webp" alt="Hotepo Setonyon wearing a burgundy hoodie" fill priority sizes="(max-width: 800px) 86vw, 38vw" />
-          </figure>
         </header>
 
         <section className="about-report-section">
