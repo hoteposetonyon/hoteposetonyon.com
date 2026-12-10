@@ -4,6 +4,9 @@ import AxeBuilder from "@axe-core/playwright";
 type WebGLTestWindow = Window & { __webglLost?: boolean; __webglRestored?: boolean; __restoreWebGL?: () => void };
 
 test("desktop page has no automatically detected WCAG A/AA violations", async ({ page }) => {
+  // Scan a settled, non-animated render so transient GSAP opacity/gradient interpolation
+  // is not misreported as a text-contrast failure.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("main")).toBeVisible();
@@ -78,9 +81,9 @@ test("reduced motion presents a static marquee and static 3D fallback", async ({
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  for (const width of [320, 360, 390, 430, 650, 768, 800, 820, 1024, 1280, 1440]) {
+  for (const width of [320, 360, 390, 430, 650, 768, 800, 820, 900, 901, 1024, 1100, 1101, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    if (width <= 900) {
+    if (width <= 1100) {
       await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
       await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeHidden();
     } else {

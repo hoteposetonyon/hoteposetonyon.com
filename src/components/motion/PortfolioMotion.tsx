@@ -30,10 +30,10 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 28, filter: "blur(7px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      initial={reduce ? false : { opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.72, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.82, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -92,17 +92,17 @@ export function HeroVisual() {
   function reset() { px.set(0); py.set(0); }
   return (
     <div ref={ref} className="hero-visual-motion hero-portrait-motion" onPointerMove={move} onPointerLeave={reset}>
-      <motion.div className="hero-portrait-frame" style={{ x, y }}>
+      <motion.div className="hero-portrait-aura" aria-hidden="true" animate={reduce ? undefined : { scale: [0.92, 1.08, 0.92], opacity: [0.42, 0.78, 0.42], rotate: [0, 12, 0] }} transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }} />
+      <motion.div className="hero-portrait-frame" style={{ x, y }} initial={reduce ? false : { opacity: 0, y: 28, scale: 0.97 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1.05, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}>
         <Image
-          src="/images/hero-portrait.webp"
-          alt="Portrait of Eric Kosobameji wearing a black suit"
+          src="/images/hero-portrait-new.webp"
+          alt="Portrait of Hotepo Setonyon in a burgundy hoodie against a warm neutral background"
           fill
           priority
           sizes="(max-width: 800px) 82vw, 42vw"
           className="hero-portrait-image"
         />
       </motion.div>
-      <div className="hero-portrait-caption">ERIC KOSOBAMEJI <span>CREATOR · COMMUNICATOR · BUILDER</span></div>
     </div>
   );
 }

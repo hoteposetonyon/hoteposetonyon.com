@@ -224,8 +224,8 @@ export default function ThreeHeroScene() {
           }}>
           <React.Suspense fallback={null}><SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} /></React.Suspense>
         </Canvas>
-        {contextLost && <div className="three-hero-static three-hero-context-fallback" aria-hidden="true"><span /></div>}
       </SceneErrorBoundary>
+      {contextLost && <div className="three-hero-static three-hero-context-fallback" aria-hidden="true"><span /></div>}
     </div>
   );
 }
