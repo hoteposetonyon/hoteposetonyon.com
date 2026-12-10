@@ -31,8 +31,7 @@
     "typescript": "^5.0.0",
     "@eslint/eslintrc": "^3.3.1",
     "@playwright/test": "^1.56.1",
-    "@axe-core/playwright": "^4.10.2",
-    "browserstack-node-sdk": "^1.80.3"
+    "@axe-core/playwright": "^4.10.2"
   },
   "overrides": {
     "postcss": "^8.5.23",
