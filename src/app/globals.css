@@ -388,7 +388,7 @@ main:focus{outline:none}
 /* Supplied, unaltered portrait used as the portfolio hero image. Keep the full photograph visible. */
 .hero-portrait-motion{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:visible}
 .hero-portrait-frame{position:relative;width:min(100%,470px);aspect-ratio:4/5;height:auto;overflow:hidden;border:1px solid rgba(177,140,255,.28);border-radius:46% 46% 18px 18px;background:#171F35;box-shadow:0 24px 80px rgba(0,0,0,.35),0 0 55px rgba(23,107,255,.12)}
-.hero-portrait-image{object-fit:contain;object-position:center center}
+.hero-portrait-image{object-fit:cover!important;object-position:center 24%!important}
 .hero-portrait-caption{width:min(100%,470px);display:flex;justify-content:space-between;gap:12px;color:#AAB4CE;font:9px var(--font-mono);letter-spacing:.12em}
 .hero-portrait-caption span{color:#8794B2;text-align:right}
 @media(max-width:900px){.hero-portrait-motion{min-height:0}.hero-portrait-frame{width:min(82%,430px);height:auto;aspect-ratio:4/5}}
@@ -579,3 +579,10 @@ section[id], main[id] { scroll-margin-top: 104px; }
  .about-principles { grid-template-columns:1fr; }
  .about-actions { flex-direction:column; align-items:stretch; }
 }
+
+/* Final hero portrait crop: image fills the entire frame with no caption strip. */
+.hero-portrait-frame { aspect-ratio: 4 / 5; }
+.hero-portrait-image { object-fit: cover !important; object-position: center 24% !important; }
+.hero-portrait-caption { display: none !important; }
+@media (max-width: 900px) { .hero-portrait-frame { width: min(92%, 520px); aspect-ratio: 4 / 5; } }
+@media (max-width: 650px) { .hero-portrait-frame { width: min(92%, 430px); aspect-ratio: 4 / 5; } }
