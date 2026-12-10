@@ -19,7 +19,7 @@ export default function HomePage() {
 
       <main id="main-content" tabIndex={-1}>
         <section className="container hero" id="home">
-          <div className="hero-copy-wrap">
+          <Reveal className="hero-copy-wrap" delay={0.08}>
             <div className="eyebrow"><span className="eyebrow-pulse" /> Tech × products × creativity</div>
             <h1>Building ideas into <span className="gradient-text">digital products</span> &amp; creative experiences<span className="accent-period">.</span></h1>
             <p className="hero-copy">{site.description}</p>
@@ -31,7 +31,7 @@ export default function HomePage() {
               <span>AI products · Digital growth · Storytelling</span>
               <span>Nigeria ↗ Worldwide</span>
             </div>
-          </div>
+          </Reveal>
           <HeroExperience />
         </section>
 
@@ -61,7 +61,7 @@ export default function HomePage() {
               <h2>Ideas taking <span className="gradient-text">shape.</span></h2>
               <p>A selection of product projects and concepts. Their development status is shown clearly.</p>
             </Reveal>
-            <div className="work-grid">
+            <Reveal className="work-grid" delay={0.08}>
               {products.map((product, index) => (
                 <MotionCard className="work-card" key={product.name}>
                   <Link className="work-card-link" href={`/projects/${product.slug}`} aria-label={`View ${product.name} project details`}>
@@ -71,7 +71,7 @@ export default function HomePage() {
                   </Link>
                 </MotionCard>
               ))}
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -96,14 +96,14 @@ export default function HomePage() {
               <h2>Work beyond my <span className="gradient-text">own products.</span></h2>
               <p>Selected professional contributions and engagements.</p>
             </Reveal>
-            <div className="engagements">
+            <Reveal className="engagements" delay={0.08}>
               {engagements.map((item) => (
                 <MotionCard className="engagement" key={item.name}>
                   <div className="section-kicker">Professional engagement</div>
                   <h3>{item.name}</h3><p>{item.detail}</p><span className="engagement-arrow">↗</span>
                 </MotionCard>
               ))}
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -114,9 +114,9 @@ export default function HomePage() {
               <h2>From first idea to <span className="gradient-text">digital growth.</span></h2>
               <p>Flexible support for founders, teams, businesses and creators.</p>
             </Reveal>
-            <div className="service-list">
+            <Reveal className="service-list" delay={0.08}>
               {services.map((service, index) => <div className="service-item motion-service-item" key={service}><span>0{index + 1}</span>{service}<b>↗</b></div>)}
-            </div>
+            </Reveal>
           </div>
         </section>
 
