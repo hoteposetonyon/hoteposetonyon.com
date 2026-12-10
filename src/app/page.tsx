@@ -27,7 +27,7 @@ export default function HomePage() {
             <p className="hero-copy">{site.description}</p>
             <div className="hero-actions">
               <MagneticLink className="button button-primary" href="#work">Explore my work <span>↗</span></MagneticLink>
-              <MagneticLink className="button button-secondary" href="#about">Discover my story <span>↓</span></MagneticLink>
+              <MagneticLink className="button button-secondary" href="/about">Discover my story <span>↗</span></MagneticLink>
             </div>
             <div className="hero-foot">
               <span>AI products · Digital growth · Storytelling</span>
@@ -37,18 +37,18 @@ export default function HomePage() {
           <HeroExperience />
         </section>
 
-        <section className="section" id="about"><div className="container"><KineticMarquee text="TECHNOLOGY • CREATIVITY • DIGITAL PRODUCTS • STORYTELLING • " /></div>
+        <section className="section" id="about">
           <div className="container">
-            <Reveal><div className="section-kicker"><span>01</span> / A little about me</div></Reveal>
+            <Reveal><div className="section-kicker"><span>01</span> / About</div></Reveal>
             <Reveal className="section-heading">
-              <h2>Technology meets <span className="gradient-text">communication.</span></h2>
-              <p>I work across product building, digital growth and storytelling — connecting ideas to useful experiences.</p>
+              <h2>Communication, curiosity <span className="gradient-text">&amp; building.</span></h2>
+              <p>I&apos;m a Mass Communication student, writer and digital product builder exploring how ideas become useful experiences.</p>
             </Reveal>
             <div className="about-grid" data-gsap-reveal>
-              <p className="about-statement">I enjoy building things that solve real problems and communicating ideas that move people.</p>
+              <p className="about-statement">My interests sit where communication, technology and creativity meet.</p>
               <div>
-                <p className="body-copy">My work brings together AI-powered applications, digital products, websites, marketing systems and creative communication. I am continuously learning, experimenting and developing projects that turn practical ideas into digital solutions.</p>
-                <a className="text-link" href={site.social.linkedin} target="_blank" rel="noreferrer">More about my professional journey ↗</a>
+                <p className="body-copy">I write, explore digital products and learn by turning ideas into practical projects. My work is still evolving, and I value thoughtful research, clear communication and honest representation of what has been built.</p>
+                <Link className="text-link" href="/about">Read my full story and background ↗</Link>
               </div>
             </div>
           </div>
