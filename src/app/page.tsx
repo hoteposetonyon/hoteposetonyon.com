@@ -101,8 +101,10 @@ export default function HomePage() {
             <div className="engagements" data-gsap-reveal>
               {engagements.map((item) => (
                 <MotionCard className="engagement" key={item.name}>
-                  <div className="section-kicker">Professional engagement</div>
-                  <h3>{item.name}</h3><p>{item.detail}</p><span className="engagement-arrow">↗</span>
+                  <Link className="engagement-link" href={`/engagements/${item.slug}`} aria-label={`Read about my work with ${item.name}`}>
+                    <div className="section-kicker">Professional engagement</div>
+                    <h3>{item.name}</h3><p>{item.detail}</p><span className="engagement-arrow" aria-hidden="true">↗</span>
+                  </Link>
                 </MotionCard>
               ))}
             </div>
@@ -164,8 +166,17 @@ export default function HomePage() {
           <div className="container">
             <div className="section-kicker"><span>10</span> / Have something in mind?</div>
             <Reveal className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></Reveal>
-            <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>
-            <div className="hero-actions"><a className="button button-primary" href={site.whatsapp} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a><a className="button button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
+            <div className="contact-socials" aria-label="Contact links">
+              <a className="contact-social" href={site.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8.7 8.2c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .4-.1.6l-.5.6c-.2.2-.2.4 0 .6.5.9 1.3 1.6 2.2 2 .2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5 0 .5-.3 1.2-.8 1.5-.5.4-1.1.6-1.8.5-1-.1-2.4-.7-3.8-1.9-1.1-.9-1.9-2.1-2.2-3.1-.3-.9-.1-1.7.2-2.2Z"/></svg>
+              </a>
+              <a className="contact-social" href={site.social.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"/></svg>
+              </a>
+              <a className="contact-social" href={`mailto:${site.email}`} aria-label="Email" title="Email">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              </a>
+            </div>
           </div>
         </section>
       </main>
