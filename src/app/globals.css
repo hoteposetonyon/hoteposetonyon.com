@@ -537,7 +537,7 @@ section[id], main[id] { scroll-margin-top: 104px; }
 }
 /* Dedicated About page */
 .about-container { max-width: 1120px; }
-.about-hero { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(260px,.75fr); align-items:center; gap:clamp(30px,6vw,76px); padding:44px 0 76px; }
+.about-hero { display:grid; grid-template-columns:minmax(0,1fr); align-items:center; gap:clamp(30px,6vw,76px); padding:44px 0 76px; }
 .about-hero h1 { max-width:760px; margin:22px 0; font:700 clamp(42px,6.2vw,76px)/1.02 var(--font-sora),sans-serif; letter-spacing:-.065em; }
 .about-hero .detail-intro { max-width:650px; font-size:clamp(16px,1.5vw,19px); line-height:1.85; }
 .about-hero-meta { display:flex; flex-wrap:wrap; gap:18px; margin-top:30px; color:#9BA8C5; font:11px var(--font-mono); letter-spacing:.12em; }
@@ -586,3 +586,7 @@ section[id], main[id] { scroll-margin-top: 104px; }
 .hero-portrait-caption { display: none !important; }
 @media (max-width: 900px) { .hero-portrait-frame { width: min(92%, 520px); aspect-ratio: 4 / 5; } }
 @media (max-width: 650px) { .hero-portrait-frame { width: min(92%, 430px); aspect-ratio: 4 / 5; } }
+
+/* About is an editorial text report; no empty portrait column. */
+.about-hero { grid-template-columns: minmax(0, 1fr) !important; }
+.about-hero-copy { max-width: 900px; }
