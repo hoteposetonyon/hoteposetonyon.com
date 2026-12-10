@@ -92,7 +92,7 @@ export function HeroVisual() {
   function reset() { px.set(0); py.set(0); }
   return (
     <div ref={ref} className="hero-visual-motion hero-portrait-motion" onPointerMove={move} onPointerLeave={reset}>
-      <motion.div className="hero-portrait-frame" style={{ x, y }}>
+      <motion.div className="hero-portrait-frame" style={{ x, y }} initial={reduce ? false : { opacity: 0, y: 38, scale: 0.92, clipPath: "ellipse(0% 0% at 50% 50%)" }} animate={{ opacity: 1, y: 0, scale: 1, clipPath: "ellipse(100% 100% at 50% 50%)" }} transition={{ duration: 1.15, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}>
         <Image
           src="/images/hero-portrait.webp"
           alt="Portrait of Eric Kosobameji wearing a black suit"
@@ -102,7 +102,7 @@ export function HeroVisual() {
           className="hero-portrait-image"
         />
       </motion.div>
-      <div className="hero-portrait-caption">ERIC KOSOBAMEJI <span>CREATOR · COMMUNICATOR · BUILDER</span></div>
+      <motion.div className="hero-portrait-caption" initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.05, duration: 0.65 }}>ERIC KOSOBAMEJI <span>CREATOR · COMMUNICATOR · BUILDER</span></motion.div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { Reveal } from "@/components/motion/PortfolioMotion";
 
 export const metadata: Metadata = {
   title: "Writing & Publications",
@@ -89,7 +90,7 @@ export default function WritingPage() {
           <p>Six selected pieces across academic, opinion and creative writing.</p>
         </div>
 
-        <section className="writing-collection" aria-label="Selected writing samples">
+        <Reveal className="writing-collection" delay={0.06}>
           {writingSamples.map((work) => (
             <article className="writing-sample" key={work.number}>
               <div className="writing-sample-top"><span>{work.number} / 06</span><span>{work.category}</span></div>
@@ -98,7 +99,7 @@ export default function WritingPage() {
               <div className="writing-sample-bottom"><span>{work.focus}</span><span className="writing-sample-mark" aria-hidden="true">✳</span></div>
             </article>
           ))}
-        </section>
+        </Reveal>
 
         <p className="detail-note">This collection presents the selected works and their subjects. Full-text reading pages can be added as a separate publishing step after the final presentation and proofreading of each manuscript.</p>
       </div>
