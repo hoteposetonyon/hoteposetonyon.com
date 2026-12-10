@@ -1,77 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import ReviewForm from "@/components/reviews/ReviewForm";
 
-export const metadata: Metadata = {
-  title: "FAQ & Review Session",
-  description: "Answers about Hotepo Setonyon's work, projects and review sessions.",
-  alternates: { canonical: `${site.url}/faq-review` },
-  openGraph: {
-    title: "FAQ & Review Session | Hotepo Setonyon",
-    description: "Answers about my work, projects and review sessions.",
-    url: `${site.url}/faq-review`,
-    type: "website",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Hotepo Setonyon — FAQ and Review Session" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "FAQ & Review Session | Hotepo Setonyon",
-    description: "Answers about my work, projects and review sessions.",
-    images: ["/opengraph-image"],
-  },
-};
-
+export const metadata: Metadata = { title: "FAQ & Reviews", description: "Answers about Hotepo Setonyon's work and a place to share feedback.", alternates: { canonical: `${site.url}/faq-review` } };
 const questions = [
-  {
-    question: "What kind of work do you focus on?",
-    answer: "My work spans AI-powered applications, digital products, websites, business automation, digital growth and creative communication.",
-  },
-  {
-    question: "Are all the products shown in the portfolio launched?",
-    answer: "No. Each project is labelled with its current status. Some are in development and others are concepts. A project page describes its intended scope and does not imply that every feature is live.",
-  },
-  {
-    question: "Where can I read your writing?",
-    answer: "The Writing & Publications section links to selected writing and my Substack publication.",
-  },
-  {
-    question: "How can I discuss a project or collaboration?",
-    answer: "Use the contact links on this website to reach me by email, WhatsApp or LinkedIn with a short description of what you have in mind.",
-  },
+{question:"What kind of work do you focus on?",answer:"My work spans AI-powered applications, digital products, websites, business automation, digital growth and creative communication. I am also developing my writing practice across poetry, spoken word, articles and other formats."},
+{question:"Are all the products shown in the portfolio launched?",answer:"No. Each project is labelled with its current status. Some are in production, some are in development and others remain concepts. A case-study page explains the work and intended scope without implying that every planned feature is live."},
+{question:"What is your role in the projects shown here?",answer:"My involvement varies by project. I aim to describe my contribution accurately on each project or engagement page and distinguish my own work from wider team or organisational work."},
+{question:"Can I discuss a project, collaboration or opportunity?",answer:"Yes. You can reach me through the WhatsApp, LinkedIn or email links on this website. A short note about the project or opportunity is a useful starting point."},
+{question:"Are you available for writing and communication work?",answer:"I am interested in writing, PR, advertising, content strategy and related communication opportunities. Please share the context, expected deliverables and timeline when you get in touch."},
+{question:"Can I leave feedback about this portfolio?",answer:"Absolutely. Use the review form below. Submissions are moderated before they appear publicly."}
 ];
-
-export default function FaqReviewPage() {
-  const reviewMailto = `mailto:${site.email}?subject=${encodeURIComponent("Review session enquiry")}`;
-
-  return (
-    <main id="main-content" className="detail-page">
-      <div className="container detail-container">
-        <Link className="detail-back" href="/">← Back to portfolio</Link>
-        <p className="section-kicker">FAQ / Review Session</p>
-        <h1>Questions, clarity <span className="gradient-text">&amp; thoughtful review.</span></h1>
-        <p className="detail-intro">A dedicated place for answers about my work and information about review sessions.</p>
-
-        <section className="detail-panel" aria-labelledby="faq-heading">
-          <p className="section-kicker">Frequently asked questions</p>
-          <h2 id="faq-heading">A few useful answers.</h2>
-          <div className="faq-list">
-            {questions.map((item) => (
-              <details className="faq-item" key={item.question}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
-        <section className="detail-panel" aria-labelledby="review-heading">
-          <p className="section-kicker">Review Session</p>
-          <h2 id="review-heading">Let&apos;s review something together.</h2>
-          <p>This section is reserved for review-session information. If you would like to discuss a possible session, send an enquiry and describe what you would like reviewed. The format, scope and availability can be agreed directly.</p>
-          <a className="button button-primary" href={reviewMailto}>Enquire about a review session ↗</a>
-        </section>
-        <p className="detail-note">Review-session details will be expanded when the exact format, scope and any supporting materials are confirmed.</p>
-      </div>
-    </main>
-  );
-}
+export default function FaqReviewPage(){return <main id="main-content" className="detail-page faq-review-page"><div className="container detail-container"><Link className="detail-back" href="/">← Back to portfolio</Link><p className="section-kicker">FAQ / COMMUNITY FEEDBACK</p><h1>Questions, clarity <span className="gradient-text">&amp; your perspective.</span></h1><p className="detail-intro">A little more context about my work, followed by a space where you can share your experience or feedback directly on this website.</p><section className="detail-panel faq-panel" aria-labelledby="faq-heading"><p className="section-kicker">01 / FREQUENTLY ASKED QUESTIONS</p><h2 id="faq-heading">Good questions deserve clear answers.</h2><div className="faq-list">{questions.map((item,index)=><details className="faq-item" key={item.question} open={index===0}><summary><span>{String(index+1).padStart(2,"0")}</span>{item.question}<b aria-hidden="true">+</b></summary><p>{item.answer}</p></details>)}</div></section><section className="detail-panel review-panel" aria-labelledby="review-heading"><p className="section-kicker">02 / YOUR REVIEW</p><h2 id="review-heading">Your perspective matters.</h2><p>Have you explored my work, collaborated with me or simply have feedback about this portfolio? Leave a short review below. Reviews are checked before publication to keep this space useful and respectful.</p><ReviewForm /></section></div></main>}
