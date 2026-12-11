@@ -67,7 +67,7 @@ export default function AboutPage() {
         <section className="about-hero container">
           <div className="about-hero-copy">
             <div className="eyebrow"><span className="eyebrow-pulse" /> The person behind the projects</div>
-            <p className="about-overline">ABOUT / HOTЕPO SETONYON</p>
+            <p className="about-overline">ABOUT / HOTEPO SETONYON</p>
             <h1>Curious by nature.<br />A <span className="gradient-text">builder of ideas.</span></h1>
             <p className="about-lead">
               I am Hotepo Setonyon — a Mass Communication student, writer and digital product builder interested in how communication, technology and business can work together to solve meaningful problems.
