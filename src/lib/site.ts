@@ -35,8 +35,16 @@ export const products = [
 ];
 
 export const engagements = [
-  { name: "Capital Sports", detail: "Professional engagement" },
-  { name: "Afretrade", detail: "PR contribution — Get in Afretrade campaign" },
+  {
+    slug: "capital-sports",
+    name: "Capital Sports",
+    detail: "Sports journalism · Published articles",
+  },
+  {
+    slug: "afretrade",
+    name: "Afretrade",
+    detail: "Public relations · Get In campaign",
+  },
 ];
 
 export const services = [
