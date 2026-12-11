@@ -578,3 +578,11 @@ body,p,li,input,textarea,select,button {
   .about-page .section { padding-block: 64px; }
   .kinetic-marquee { padding-block: 12px; }
 }
+
+/* Tighten the homepage transition into the About section: one divider, no oversized dead space. */
+.home-about-section { padding-top: 30px; padding-bottom: 88px; }
+.home-about-section .kinetic-marquee { border-top: 0; margin-bottom: 30px; }
+@media(max-width:650px) {
+  .home-about-section { padding-top: 22px; padding-bottom: 68px; }
+  .home-about-section .kinetic-marquee { margin-bottom: 24px; }
+}
