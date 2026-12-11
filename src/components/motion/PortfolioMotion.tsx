@@ -94,8 +94,8 @@ export function HeroVisual() {
     <div ref={ref} className="hero-visual-motion hero-portrait-motion" onPointerMove={move} onPointerLeave={reset}>
       <motion.div className="hero-portrait-frame" style={{ x, y }}>
         <Image
-          src="/images/hero-portrait.webp"
-          alt="Portrait of Eric Kosobameji wearing a black suit"
+          src="/images/hero-portrait.jpg"
+          alt="Portrait of Eric Kosobameji wearing a burgundy hoodie"
           fill
           priority
           sizes="(max-width: 800px) 82vw, 42vw"
