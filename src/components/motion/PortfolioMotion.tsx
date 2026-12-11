@@ -95,14 +95,13 @@ export function HeroVisual() {
       <motion.div className="hero-portrait-frame" style={{ x, y }}>
         <Image
           src="/images/hero-portrait.jpg"
-          alt="Portrait of Eric Kosobameji wearing a burgundy hoodie"
+          alt="Portrait of Hotepo Setonyon wearing a burgundy hoodie"
           fill
           priority
           sizes="(max-width: 800px) 82vw, 42vw"
           className="hero-portrait-image"
         />
       </motion.div>
-      <div className="hero-portrait-caption">ERIC KOSOBAMEJI <span>CREATOR · COMMUNICATOR · BUILDER</span></div>
     </div>
   );
 }
