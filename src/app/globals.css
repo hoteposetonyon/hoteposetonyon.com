@@ -432,3 +432,25 @@ main:focus{outline:none}
 .writing-sample-link:focus-visible{outline:3px solid #FF8A35;outline-offset:6px;border-radius:14px}
 .writing-sample-link .writing-sample{height:100%}
 @media(max-width:650px){.writing-reader-header{padding-top:32px}.writing-reader-body{margin-top:34px;font-size:17px;line-height:1.85}.writing-reader-footer{flex-direction:column}.writing-reader-footer .button{width:100%;justify-content:center}}
+
+
+/* Visitor reviews and private moderation dashboard */
+.review-form{display:grid;gap:11px;margin-top:24px;max-width:720px}
+.review-form label{color:#DCE4F7;font-size:13px;font-weight:650}
+.review-form input,.review-form select,.review-form textarea,.review-admin-toolbar select{width:100%;min-height:48px;padding:13px 15px;border:1px solid rgba(137,158,207,.3);border-radius:10px;background:#101A32;color:#F4F6FC;font:inherit;font-size:14px}
+.review-form textarea{resize:vertical;line-height:1.7}
+.review-form input:focus-visible,.review-form select:focus-visible,.review-form textarea:focus-visible,.review-admin-toolbar select:focus-visible{outline:2px solid #A78BFA;outline-offset:3px}
+.review-form button{justify-self:start;margin-top:8px}
+.review-notice{margin-top:16px;color:#C8D5F4;font-size:14px;line-height:1.7}
+.published-reviews{display:grid;gap:18px;margin-top:48px}
+.published-review{padding:22px 0;border-top:1px solid var(--line)}
+.published-review h3{margin:8px 0;font-size:17px}
+.published-review>p{color:#DCE4F7;line-height:1.8}
+.review-stars{color:#FFC66D!important;letter-spacing:.12em}
+.review-author{font-size:13px;font-weight:700}
+.review-admin-toolbar,.review-admin-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.review-admin-toolbar{justify-content:space-between;margin-bottom:24px}
+.review-admin-toolbar select{width:auto;min-width:140px}
+.review-admin-actions{margin-top:16px}
+.review-panel{margin-top:32px}
+@media(max-width:650px){.review-form button{width:100%;justify-content:center}.review-admin-toolbar{align-items:stretch;flex-direction:column}.review-admin-toolbar select{width:100%}.review-admin-actions .button{flex:1;justify-content:center}}
