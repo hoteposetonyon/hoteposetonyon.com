@@ -42,8 +42,6 @@ const questions = [
 ];
 
 export default function FaqReviewPage() {
-  const reviewMailto = `mailto:${site.email}?subject=${encodeURIComponent("Review session enquiry")}`;
-
   return (
     <main id="main-content" className="detail-page">
       <div className="container detail-container">
