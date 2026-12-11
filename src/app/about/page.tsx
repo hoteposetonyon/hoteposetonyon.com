@@ -83,7 +83,7 @@ export default function AboutPage() {
           <div className="container">
             <div className="section-kicker"><span>01</span> / The story so far</div>
             <div className="about-story-grid">
-              <Reveal><h2>It started with <span className="gradient-text">words.</span> Then came new ways to create.</h2></Reveal>
+              <Reveal><h2>From storytelling to digital creation: <span className="gradient-text">the journey so far.</span></h2></Reveal>
               <div className="about-prose">
                 <p>
                   My starting point is communication. I study Mass Communication at the University of Lagos, where I continue to develop my understanding of media, audiences, writing and the role communication plays in society.
