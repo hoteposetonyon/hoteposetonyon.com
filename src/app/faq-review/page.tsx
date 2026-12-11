@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { site } from "@/lib/site";
+import ReviewSection from "@/components/sections/ReviewSection";
 
 export const metadata: Metadata = {
   title: "FAQ & Review Session",
@@ -64,12 +65,7 @@ export default function FaqReviewPage() {
           </div>
         </section>
 
-        <section className="detail-panel" aria-labelledby="review-heading">
-          <p className="section-kicker">Review Session</p>
-          <h2 id="review-heading">Let&apos;s review something together.</h2>
-          <p>This section is reserved for review-session information. If you would like to discuss a possible session, send an enquiry and describe what you would like reviewed. The format, scope and availability can be agreed directly.</p>
-          <a className="button button-primary" href={reviewMailto}>Enquire about a review session ↗</a>
-        </section>
+        <ReviewSection />
         <p className="detail-note">Review-session details will be expanded when the exact format, scope and any supporting materials are confirmed.</p>
       </div>
     </main>
