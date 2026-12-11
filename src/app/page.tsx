@@ -98,9 +98,12 @@ export default function HomePage() {
             </Reveal>
             <div className="engagements">
               {engagements.map((item) => (
-                <MotionCard className="engagement" key={item.name}>
-                  <div className="section-kicker">Professional engagement</div>
-                  <h3>{item.name}</h3><p>{item.detail}</p><span className="engagement-arrow">↗</span>
+                <MotionCard className="engagement" key={item.slug}>
+                  <Link className="engagement-link" href={`/experience/${item.slug}`} aria-label={`Explore my contributions to ${item.name}`}>
+                    <div className="section-kicker">Experience / Contribution</div>
+                    <h3>{item.name}</h3><p>{item.detail}</p><span className="engagement-arrow" aria-hidden="true">↗</span>
+                    <span className="engagement-more">Explore contribution</span>
+                  </Link>
                 </MotionCard>
               ))}
             </div>
