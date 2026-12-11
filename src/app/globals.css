@@ -1,4 +1,7 @@
-@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=clash-display@500,600,700&display=swap");\n@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap");\n\n:root {
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=clash-display@500,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap");
+
+:root {
   color-scheme: dark;
   --ink: #090D1C;
   --navy: #171F35;
