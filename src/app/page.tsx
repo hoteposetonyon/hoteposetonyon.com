@@ -25,7 +25,7 @@ export default function HomePage() {
             <p className="hero-copy">{site.description}</p>
             <div className="hero-actions">
               <MagneticLink className="button button-primary" href="#work">Explore my work <span>↗</span></MagneticLink>
-              <MagneticLink className="button button-secondary" href="#about">Discover my story <span>↓</span></MagneticLink>
+              <MagneticLink className="button button-secondary" href="/about">Discover my story <span>↗</span></MagneticLink>
             </div>
             <div className="hero-foot">
               <span>AI products · Digital growth · Storytelling</span>
@@ -46,7 +46,7 @@ export default function HomePage() {
               <p className="about-statement">I enjoy building things that solve real problems and communicating ideas that move people.</p>
               <div>
                 <p className="body-copy">My work brings together AI-powered applications, digital products, websites, marketing systems and creative communication. I am continuously learning, experimenting and developing projects that turn practical ideas into digital solutions.</p>
-                <a className="text-link" href={site.social.linkedin} target="_blank" rel="noreferrer">More about my professional journey ↗</a>
+                <Link className="text-link" href="/about">Read my full story ↗</Link>
               </div>
             </div>
           </div>
