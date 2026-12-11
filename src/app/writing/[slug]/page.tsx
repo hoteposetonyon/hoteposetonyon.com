@@ -59,30 +59,59 @@ export default async function WritingReaderPage({ params }: PageProps) {
   }
 
   const paragraphs = manuscript.trim().split(/\r?\n\s*\r?\n/).filter(Boolean);
+  const wordCount = manuscript.trim().split(/\s+/).filter(Boolean).length;
+  const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
+  const workIndex = writingWorks.findIndex((item) => item.slug === slug);
+  const nextWork = writingWorks[(workIndex + 1) % writingWorks.length];
+  const isFiction = work.category.toLowerCase().includes("fiction") || work.category.toLowerCase().includes("story");
 
   return (
-    <main id="main-content" className="detail-page writing-reader-page">
+    <main id="main-content" className={`detail-page writing-reader-page${isFiction ? " writing-reader-fiction" : ""}`}>
       <div className="container detail-container writing-reader-container">
-        <Link className="detail-back" href="/writing">← Back to all writing</Link>
+        <div className="writing-reader-topline">
+          <Link className="detail-back" href="/writing">← Writing collection</Link>
+          <span>WORK {work.number} / {String(writingWorks.length).padStart(2, "0")}</span>
+        </div>
+
         <header className="writing-reader-header">
-          <p className="section-kicker">{work.number} / {work.category}</p>
+          <p className="section-kicker">{work.category}</p>
           <h1>{work.title}</h1>
           <p className="writing-reader-deck">{work.description}</p>
-          <div className="writing-reader-meta"><span>{work.focus}</span><span>By {site.name}</span></div>
+          <div className="writing-reader-meta">
+            <span>BY {site.name.toUpperCase()}</span>
+            <span>{work.focus}</span>
+            <span>{readingMinutes} MIN READ</span>
+          </div>
         </header>
-        <article className="writing-reader-body" aria-label={work.title}>
-          {paragraphs.map((paragraph, index) => (
-            <p
-              key={index}
-              className={isSubheading(paragraph) ? "writing-reader-subheading" : undefined}
-            >
-              {paragraph}
-            </p>
-          ))}
-        </article>
+
+        <div className="writing-reader-layout">
+          <aside className="writing-reader-aside" aria-label="Publication details">
+            <span className="writing-aside-number">{work.number}</span>
+            <span className="writing-aside-rule" />
+            <span className="writing-aside-label">SELECTED<br />WRITING</span>
+            <span className="writing-aside-count">{String(wordCount).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} WORDS</span>
+          </aside>
+          <article className="writing-reader-body" aria-label={work.title}>
+            {paragraphs.map((paragraph, index) => (
+              <p
+                key={index}
+                className={isSubheading(paragraph) ? "writing-reader-subheading" : undefined}
+              >
+                {paragraph}
+              </p>
+            ))}
+          </article>
+        </div>
+
         <nav className="writing-reader-footer" aria-label="Writing navigation">
-          <Link className="button button-secondary" href="/writing">← All literary works</Link>
-          <Link className="button button-primary" href={`/writing/${writingWorks[(writingWorks.findIndex((item) => item.slug === slug) + 1) % writingWorks.length].slug}`}>Next work ↗</Link>
+          <Link className="writing-next-collection" href="/writing">
+            <span>BACK TO THE COLLECTION</span>
+            <strong>All selected works ↗</strong>
+          </Link>
+          <Link className="writing-next-work" href={`/writing/${nextWork.slug}`}>
+            <span>NEXT PIECE · {nextWork.number}</span>
+            <strong>{nextWork.title} <span aria-hidden="true">↗</span></strong>
+          </Link>
         </nav>
       </div>
     </main>
