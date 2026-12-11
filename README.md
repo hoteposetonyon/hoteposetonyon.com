@@ -2,8 +2,8 @@
 
 A personal portfolio built with Next.js, React, TypeScript, Motion, and Three.js. It presents AI products, digital projects, professional engagements, writing, services, and ways to get in touch.
 
-**Live portfolio:** https://hotepo-portfolio.vercel.app  
-**Latest release:** https://hotepo-portfolio-lotb4qncr-eric-e4f7.vercel.app  
+**Current production portfolio:** https://hoteposetonyon.com  
+**Current deployment:** https://hotepo-portfolio-7rg4vkbyq-eric-e4f7.vercel.app  
 **Hosting:** Vercel
 
 ## What's included
@@ -47,7 +47,7 @@ Open http://localhost:3000.
 
 ## Deployment
 
-The current live portfolio is hosted on Vercel at https://hotepo-portfolio.vercel.app. The latest release-specific URL is listed above.
+The current production release is deployed on Vercel. The production URL and deployment-specific URL are listed above.
 
 ## Content
 
