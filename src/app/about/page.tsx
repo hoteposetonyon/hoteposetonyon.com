@@ -68,19 +68,14 @@ export default function AboutPage() {
           <div className="about-hero-copy">
             <div className="eyebrow"><span className="eyebrow-pulse" /> The person behind the projects</div>
             <p className="about-overline">ABOUT / HOTEPO SETONYON</p>
-            <h1>Curious by nature.<br />A <span className="gradient-text">builder of ideas.</span></h1>
+            <h1>Where technology meets <span className="gradient-text">storytelling and creativity.</span></h1>
             <p className="about-lead">
-              I am Hotepo Setonyon — a Mass Communication student, writer and digital product builder interested in how communication, technology and business can work together to solve meaningful problems.
+              I am Hotepo Setonyon — a Mass Communication student, writer and digital product builder. My work brings together the power of words, creative thinking and technology to explore ideas and build solutions to strategic problems.
             </p>
             <div className="hero-actions">
               <Link className="button button-primary" href="/#work">Explore my work <span>↗</span></Link>
               <a className="button button-secondary" href="#my-story">Read my story <span>↓</span></a>
             </div>
-          </div>
-          <div className="about-hero-aside" aria-label="Areas of interest">
-            <div className="about-orbit"><span>COMMUNICATION</span><b>×</b><span>TECHNOLOGY</span><b>×</b><span>CREATIVITY</span></div>
-            <p>Different disciplines. One curiosity: how can an idea become something useful?</p>
-            <div className="about-aside-index"><span>BASED IN</span><strong>NIGERIA</strong><span>OPEN TO IDEAS &amp; COLLABORATION</span></div>
           </div>
         </section>
 
@@ -94,13 +89,13 @@ export default function AboutPage() {
                   My starting point is communication. I study Mass Communication at the University of Lagos, where I continue to develop my understanding of media, audiences, writing and the role communication plays in society.
                 </p>
                 <p>
-                  Writing has always been an important part of how I think and express ideas. I work across different forms, including articles, stories, poetry, spoken word and communication-focused content. I enjoy finding the right way to explain a thought, shape a narrative or make a message connect with people.
+                  My relationship with writing began while preparing for my BECE examinations. The poems we studied inspired me, and I started writing poetry before moving into spoken-word scripts, captions, essays and articles. Over time, I discovered that storytelling with words was one of the ways I naturally make sense of the world.
                 </p>
                 <p>
-                  Along the way, my curiosity about technology grew. I began exploring artificial intelligence and digital creation tools, not simply as things to experiment with, but as ways to turn ideas into working products and experiences. That curiosity has led me into application building, website development, automation and digital strategy.
+                  I later became interested in branding and social media management. Attending Socialthon at UNILAG and taking part in the TBJ Media Training in conjunction with the Lagos State Ministry of Health introduced me to practical work in social media management, branding and graphic design.
                 </p>
                 <p>
-                  These interests are connected. Communication helps me understand people and express ideas; technology gives me new ways to create; and business thinking helps me consider the problems those creations should solve.
+                  My move into technology came through a training opportunity at Elegance Hub. There, I learned vibe coding, explored UI/UX design and email marketing, and further developed my graphic design and social media skills. I now use AI-assisted workflows to build apps and websites, while learning that good results still depend on understanding the foundations: clear prompting, debugging and knowing what you are building.
                 </p>
               </div>
             </div>
@@ -167,14 +162,14 @@ export default function AboutPage() {
 
         <section className="section about-direction-section">
           <div className="container">
-            <div className="section-kicker"><span>05</span> / What I am working towards</div>
+            <div className="section-kicker"><span>05</span> / The direction ahead</div>
             <div className="about-direction-panel">
               <div>
-                <p className="eyebrow">ALWAYS LEARNING / ALWAYS BUILDING</p>
-                <h2>Creating useful things. Communicating them <span className="gradient-text">with purpose.</span></h2>
+                <p className="eyebrow">STILL EVOLVING / STILL EXPLORING</p>
+                <h2>One practice. <span className="gradient-text">Many ways to make an impact.</span></h2>
               </div>
               <p>
-                I am focused on growing at the intersection of communication, AI, digital products and business. I want to keep developing the ability to research thoughtfully, write clearly, build useful solutions and contribute to projects that make a real difference.
+                I am building towards a practice that brings communication, creative thinking and technology together. I want to keep sharpening my writing, research and problem-solving skills, develop stronger digital products, document what I learn, share the projects I create and collaborate with people who care about creativity, technology and innovation.
               </p>
             </div>
           </div>
