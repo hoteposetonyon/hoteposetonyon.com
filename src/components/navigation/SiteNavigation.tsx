@@ -12,10 +12,15 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   }, [open]);
 
   const closeMenu = React.useCallback(() => {
-    // Move focus before hiding the currently focused navigation link.
-    triggerRef.current?.focus();
     setOpen(false);
   }, []);
+
+  // Restore focus after React has committed the closed state. Focusing the
+  // trigger before the menu is hidden can leave focus on the menu link when
+  // browser focus processing and React's DOM update occur in the same event.
+  React.useLayoutEffect(() => {
+    if (!open) triggerRef.current?.focus();
+  }, [open]);
 
   React.useEffect(() => {
     if (!open) return;
