@@ -94,7 +94,7 @@ export function HeroVisual() {
     <div ref={ref} className="hero-visual-motion hero-portrait-motion" onPointerMove={move} onPointerLeave={reset}>
       <motion.div className="hero-portrait-frame" style={{ x, y }}>
         <Image
-          src="/images/hero-portrait.jpg"
+          src="/images/hero-upload/file_000000001e9481f4b0074a3a7f0a5ba2.png"
           alt="Portrait of Hotepo Setonyon wearing a burgundy hoodie"
           fill
           priority
