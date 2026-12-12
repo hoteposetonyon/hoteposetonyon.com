@@ -1,0 +1,14 @@
+
+/* Native React port of the 22-study Framer Motion Lab. */
+.motion-lab { padding-top: clamp(64px, 9vw, 112px); padding-bottom: 110px; }
+.motion-lab-heading { max-width: 760px; margin-bottom: 52px; }
+.motion-lab-heading h1 { margin: 18px 0; font-size: clamp(48px, 8vw, 88px); line-height: .98; letter-spacing: -.07em; }
+.motion-lab-heading>p:last-child { max-width: 600px; color: var(--muted); line-height: 1.85; }
+.motion-lab-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.motion-lab-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 20px; background: rgba(15,22,42,.7); }
+.motion-lab-preview { min-width: 0; overflow: hidden; border-radius: 16px; }
+.motion-lab-preview>div { min-height: 220px; }
+.motion-lab-card-meta { display: flex; align-items: center; gap: 14px; padding: 17px 4px 4px; }
+.motion-lab-card-meta>span { color: var(--pink); font: 10px var(--font-mono); }
+.motion-lab-card-meta h2 { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+@media(max-width:650px) { .motion-lab-grid { grid-template-columns: 1fr; gap: 13px; } .motion-lab { padding-bottom: 76px; } .motion-lab-card { padding: 10px; } }

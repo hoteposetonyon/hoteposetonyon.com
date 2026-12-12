@@ -19,6 +19,7 @@ export const navigation = [
   { label: "Skills", href: "#skills" },
   { label: "Products", href: "#work" },
   { label: "Websites", href: "#websites" },
+  { label: "Motion Lab", href: "/motion-lab" },
   { label: "Writing", href: "/writing" },
   { label: "FAQ & Reviews", href: "/faq-review" },
   { label: "Book a Meeting", href: "/book-meeting" },
