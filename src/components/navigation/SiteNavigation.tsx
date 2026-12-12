@@ -8,16 +8,22 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const firstLinkRef = React.useRef<HTMLAnchorElement>(null);
 
+  const wasOpenRef = React.useRef(false);
+
   React.useEffect(() => {
-    if (!open) return;
-    firstLinkRef.current?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
+    if (!open) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
         triggerRef.current?.focus();
       }
+      return;
+    }
+    wasOpenRef.current = true;
+    firstLinkRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
     };
-    const desktop = window.matchMedia("(min-width: 901px)");
+    const desktop = window.matchMedia("(min-width: 1101px)");
     const onBreakpoint = () => { if (desktop.matches) setOpen(false); };
     window.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onBreakpoint);
@@ -40,7 +46,6 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
     });
-    window.requestAnimationFrame(() => triggerRef.current?.focus());
   };
   return (
     <>
