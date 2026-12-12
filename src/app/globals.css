@@ -276,7 +276,7 @@ main:focus{outline:none}
 @media(max-width:650px){.three-hero-static span{animation:none}}
 
 /* The compact menu replaces desktop links at every tablet and phone width. */
-/* Keep the compact navigation through tablet widths; desktop links fit above 900px. */
+/* Keep the compact navigation through tablet widths; desktop links begin above 1100px. */
 @media(max-width:1100px){.nav-links{display:none}.mobile-menu-toggle{display:inline-flex;margin-left:auto}}
 @media(min-width:1101px){.mobile-menu-toggle,.mobile-nav{display:none!important}}
 
@@ -394,7 +394,7 @@ main:focus{outline:none}
 .hero-portrait-image{object-fit:cover;object-position:center 36%}
 .hero-portrait-caption{width:min(100%,470px);display:flex;justify-content:space-between;gap:12px;color:#AAB4CE;font:9px var(--font-mono);letter-spacing:.12em}
 .hero-portrait-caption span{color:#8794B2;text-align:right}
-@media(max-width:1100px){.hero-portrait-motion{min-height:0}.hero-portrait-frame{width:min(82%,430px);height:auto;aspect-ratio:4/5}}
+@media(max-width:900px){.hero-portrait-motion{min-height:0}.hero-portrait-frame{width:min(82%,430px);height:auto;aspect-ratio:4/5}}
 @media(max-width:650px){.hero-portrait-motion{min-height:0}.hero-portrait-frame{width:min(82%,340px);height:auto;aspect-ratio:4/5}.hero-portrait-caption{font-size:8px}}
 
 /* Selected writing collection */
