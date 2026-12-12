@@ -7,29 +7,21 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const firstLinkRef = React.useRef<HTMLAnchorElement>(null);
-  const wasOpenRef = React.useRef(false);
-
   React.useLayoutEffect(() => {
-    if (open) {
-      wasOpenRef.current = true;
-      firstLinkRef.current?.focus();
-      return;
-    }
-
-    if (wasOpenRef.current) {
-      wasOpenRef.current = false;
-      // The nav is hidden in the same commit; focus after the browser applies hidden.
-      window.requestAnimationFrame(() => {
-        if (!open) triggerRef.current?.focus();
-      });
-    }
+    if (open) firstLinkRef.current?.focus();
   }, [open]);
+
+  const closeMenu = () => {
+    // Move focus before hiding the currently focused navigation link.
+    triggerRef.current?.focus();
+    setOpen(false);
+  };
 
   React.useEffect(() => {
     if (!open) return;
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") closeMenu();
     };
     const desktop = window.matchMedia("(min-width: 1101px)");
     const onBreakpoint = () => {
@@ -46,12 +38,12 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const href = event.currentTarget.getAttribute("href");
     if (!href?.startsWith("#")) {
-      setOpen(false);
+      closeMenu();
       return;
     }
 
     event.preventDefault();
-    setOpen(false);
+    closeMenu();
     window.history.pushState(null, "", href);
     document.getElementById(href.slice(1))?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
