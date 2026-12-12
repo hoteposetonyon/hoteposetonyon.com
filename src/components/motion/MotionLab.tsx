@@ -5,7 +5,6 @@ import {
   motion,
   AnimatePresence,
   useInView,
-  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
