@@ -11,11 +11,11 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
     if (open) firstLinkRef.current?.focus();
   }, [open]);
 
-  const closeMenu = () => {
+  const closeMenu = React.useCallback(() => {
     // Move focus before hiding the currently focused navigation link.
     triggerRef.current?.focus();
     setOpen(false);
-  };
+  }, []);
 
   React.useEffect(() => {
     if (!open) return;
@@ -33,7 +33,7 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
       window.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", onBreakpoint);
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const href = event.currentTarget.getAttribute("href");
