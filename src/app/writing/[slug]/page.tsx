@@ -37,9 +37,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function isSubheading(text: string) {
   const compact = text.trim();
+  const knownHeading = [
+    "introduction",
+    "conclusion",
+    "references",
+    "citations",
+    "acknowledgements",
+  ].includes(compact.replace(/\.$/, "").toLowerCase());
+
   return compact.length < 100 && (
-    compact === compact.toUpperCase() ||
-    /^(Introduction|Conclusion|References|Citations|Acknowledgements)\.?$/i.test(compact)
+    compact === compact.toUpperCase() || knownHeading
   );
 }
 
