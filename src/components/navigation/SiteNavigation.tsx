@@ -12,19 +12,24 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
 
   React.useEffect(() => {
     if (!open) {
-      if (wasOpenRef.current) {
-        wasOpenRef.current = false;
-        triggerRef.current?.focus();
-      }
+      wasOpenRef.current = false;
       return;
     }
     wasOpenRef.current = true;
     firstLinkRef.current?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        triggerRef.current?.focus();
+        setOpen(false);
+      }
     };
     const desktop = window.matchMedia("(min-width: 1101px)");
-    const onBreakpoint = () => { if (desktop.matches) setOpen(false); };
+    const onBreakpoint = () => {
+      if (desktop.matches) {
+        triggerRef.current?.focus();
+        setOpen(false);
+      }
+    };
     window.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onBreakpoint);
     return () => {
@@ -35,12 +40,11 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
 
   const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const href = event.currentTarget.getAttribute("href");
-    if (!href?.startsWith("#")) {
-      setOpen(false);
-      return;
-    }
-    event.preventDefault();
+    triggerRef.current?.focus();
     setOpen(false);
+    if (!href?.startsWith("#")) return;
+
+    event.preventDefault();
     window.history.pushState(null, "", href);
     document.getElementById(href.slice(1))?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
