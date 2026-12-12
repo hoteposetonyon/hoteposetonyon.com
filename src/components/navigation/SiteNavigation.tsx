@@ -18,7 +18,10 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
 
     if (wasOpenRef.current) {
       wasOpenRef.current = false;
-      triggerRef.current?.focus();
+      // The nav is hidden in the same commit; focus after the browser applies hidden.
+      window.requestAnimationFrame(() => {
+        if (!open) triggerRef.current?.focus();
+      });
     }
   }, [open]);
 
