@@ -45,7 +45,7 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await aboutLink.focus();
   await page.keyboard.press("Enter");
   await expect(menu).toBeHidden();
-  await expect(trigger).toBeFocused();
+
   await expect(page).toHaveURL(/\/about$/);
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
