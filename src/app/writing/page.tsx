@@ -46,7 +46,7 @@ export default function WritingPage() {
         {featured && (
           <section className="writing-featured-section" aria-labelledby="writing-featured-title">
             <div className="writing-section-label">
-              <span>01 / EDITOR'S PICK</span>
+              <span>01 / EDITOR&apos;S PICK</span>
               <span>{featured.category}</span>
             </div>
             <Link className="writing-featured" href={`/writing/${featured.slug}`}>
