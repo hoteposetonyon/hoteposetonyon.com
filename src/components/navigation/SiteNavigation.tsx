@@ -7,41 +7,50 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   const [open, setOpen] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const firstLinkRef = React.useRef<HTMLAnchorElement>(null);
+  React.useLayoutEffect(() => {
+    if (open) firstLinkRef.current?.focus();
+  }, [open]);
+
+  const closeMenu = React.useCallback(() => {
+    // Move focus before hiding the currently focused navigation link.
+    triggerRef.current?.focus();
+    setOpen(false);
+  }, []);
 
   React.useEffect(() => {
     if (!open) return;
-    firstLinkRef.current?.focus();
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        triggerRef.current?.focus();
-      }
+      if (event.key === "Escape") closeMenu();
     };
-    const desktop = window.matchMedia("(min-width: 901px)");
-    const onBreakpoint = () => { if (desktop.matches) setOpen(false); };
+    const desktop = window.matchMedia("(min-width: 1101px)");
+    const onBreakpoint = () => {
+      if (desktop.matches) setOpen(false);
+    };
     window.addEventListener("keydown", onKeyDown);
     desktop.addEventListener("change", onBreakpoint);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", onBreakpoint);
     };
-  }, [open]);
+  }, [open, closeMenu]);
 
   const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const href = event.currentTarget.getAttribute("href");
     if (!href?.startsWith("#")) {
-      setOpen(false);
+      closeMenu();
       return;
     }
+
     event.preventDefault();
-    setOpen(false);
+    closeMenu();
     window.history.pushState(null, "", href);
     document.getElementById(href.slice(1))?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
     });
-    window.requestAnimationFrame(() => triggerRef.current?.focus());
   };
+
   return (
     <>
       <nav className="nav-links" aria-label="Primary navigation">
