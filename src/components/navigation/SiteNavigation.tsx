@@ -18,7 +18,8 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
 
     if (wasOpenRef.current) {
       wasOpenRef.current = false;
-      triggerRef.current?.focus();
+      // The trigger remains mounted; defer focus until the hidden menu is committed.
+      window.requestAnimationFrame(() => triggerRef.current?.focus());
     }
   }, [open]);
 
