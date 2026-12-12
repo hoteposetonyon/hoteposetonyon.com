@@ -46,9 +46,9 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await page.keyboard.press("Enter");
   await expect(menu).toBeHidden();
   await expect(trigger).toBeFocused();
-  await expect(page).toHaveURL(/#about$/);
+  await expect(page).toHaveURL(/\/about$/);
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Home", exact: true }).first()).toBeFocused();
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 });
 
 test("reduced motion prevents the cinematic preloader on initial load", async ({ page }) => {
