@@ -15,11 +15,13 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
     setOpen(false);
   }, []);
 
-  // Restore focus after React has committed the closed state. Focusing the
-  // trigger before the menu is hidden can leave focus on the menu link when
-  // browser focus processing and React's DOM update occur in the same event.
+  // Restore focus only when the menu transitions from open to closed.
+  // Running this on the initial closed render steals the first Tab press
+  // from the page's skip link.
+  const wasOpenRef = React.useRef(false);
   React.useLayoutEffect(() => {
-    if (!open) triggerRef.current?.focus();
+    if (wasOpenRef.current && !open) triggerRef.current?.focus();
+    wasOpenRef.current = open;
   }, [open]);
 
   React.useEffect(() => {
