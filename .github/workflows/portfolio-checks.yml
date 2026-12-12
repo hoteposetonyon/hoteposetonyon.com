@@ -26,6 +26,8 @@ jobs:
         run: npm audit --audit-level=moderate
       - name: Lint
         run: npm run lint
+      - name: TypeScript
+        run: npx tsc --noEmit
       - name: Build
         run: npm run build
       - name: Install Playwright browser
