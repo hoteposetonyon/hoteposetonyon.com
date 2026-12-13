@@ -45,8 +45,10 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await aboutLink.focus();
   await page.keyboard.press("Enter");
   await expect(menu).toBeHidden();
-  await expect(trigger).toBeFocused();
-  await expect(page).toHaveURL(/#about$/);
+
+  await expect(page).toHaveURL(/\/about$/);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 });
 
 test("reduced motion prevents the cinematic preloader on initial load", async ({ page }) => {
@@ -54,7 +56,7 @@ test("reduced motion prevents the cinematic preloader on initial load", async ({
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  await expect(page.locator(".cinematic-preloader")).toHaveCount(0);
+  await expect(page.locator(".cinematic-opening")).toHaveCount(0);
 });
 
 test("enabling reduced motion dismisses an intro that is already running", async ({ page }) => {
@@ -62,25 +64,28 @@ test("enabling reduced motion dismisses an intro that is already running", async
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  const preloader = page.locator(".cinematic-preloader");
-  await expect(preloader).toBeVisible();
+  const intro = page.locator(".cinematic-opening");
+  await expect(intro).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(preloader).toHaveCount(0);
+  await expect(intro).toHaveCount(0);
 });
 
-test("reduced motion presents a static marquee and static 3D fallback", async ({ page }) => {
+test("reduced motion keeps the current transition static and uses the static 3D fallback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".kinetic-marquee-static")).toBeVisible();
-  await expect(page.locator(".three-hero-static")).toBeVisible();
+
+  // The old kinetic marquee was removed; the current elliptical transition remains present without scroll animation.
+  await expect(page.locator(".elliptical-wipe-plane")).toBeVisible();
+  await expect(page.locator(".hero-experience .three-hero-fallback.three-hero-static")).toBeVisible();
+  await expect(page.locator(".hero-experience .three-hero-scene canvas")).toHaveCount(0);
 });
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   for (const width of [320, 360, 390, 430, 650, 768, 800, 820, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    if (width <= 900) {
+    if (width <= 1100) {
       await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeVisible();
       await expect(page.getByRole("navigation", { name: "Primary navigation" })).toBeHidden();
     } else {

@@ -146,13 +146,12 @@ export default function ThreeHeroScene() {
 
   React.useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mobileQuery = window.matchMedia("(max-width: 650px), (pointer: coarse)");
+    const mobileQuery = window.matchMedia("(max-width: 900px), (pointer: coarse)");
     const updateMotion = () => setReducedMotion(motionQuery.matches);
     const updateMobile = () => {
       const isMobile = mobileQuery.matches;
       setMobile(isMobile);
-      if (isMobile || motionQuery.matches) setWebglAvailable(false);
-      else setWebglAvailable(true);
+      if (motionQuery.matches) setWebglAvailable(false);
     };
     updateMotion(); updateMobile();
     motionQuery.addEventListener("change", updateMotion);
@@ -177,12 +176,12 @@ export default function ThreeHeroScene() {
     updateScroll();
 
     try {
-      if (mobileQuery.matches || motionQuery.matches) {
+      if (motionQuery.matches) {
         setWebglAvailable(false);
       } else {
-      const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-      setWebglAvailable(Boolean(gl));
+        const canvas = document.createElement("canvas");
+        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+        setWebglAvailable(Boolean(gl));
       }
     } catch { setWebglAvailable(false); }
 
@@ -195,7 +194,7 @@ export default function ThreeHeroScene() {
     };
   }, []);
 
-  const animate = active && !reducedMotion && !mobile && !contextLost;
+  const animate = active && !reducedMotion && !contextLost;
   if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
   if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
@@ -207,6 +206,7 @@ export default function ThreeHeroScene() {
       }}
       onPointerLeave={() => pointer.current.set(0, 0)}>
       <SceneErrorBoundary onError={() => setWebglAvailable(false)}>
+        {contextLost && <div className="three-hero-static three-hero-context-fallback" aria-hidden="true"><span /></div>}
         <Canvas
           frameloop={animate ? "always" : "demand"}
           camera={{ position: [0, 0, 7.2], fov: 42 }}
@@ -224,7 +224,6 @@ export default function ThreeHeroScene() {
           }}>
           <React.Suspense fallback={null}><SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} /></React.Suspense>
         </Canvas>
-        {contextLost && <div className="three-hero-static three-hero-context-fallback" aria-hidden="true"><span /></div>}
       </SceneErrorBoundary>
     </div>
   );

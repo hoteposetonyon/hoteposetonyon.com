@@ -26,9 +26,11 @@ jobs:
         run: npm audit --audit-level=moderate
       - name: Lint
         run: npm run lint
+      - name: TypeScript
+        run: ./node_modules/.bin/tsc --noEmit
       - name: Build
         run: npm run build
       - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Accessibility and keyboard tests
         run: npm run test:e2e

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import dynamic from "next/dynamic";
-import CinematicPreloader from "./CinematicPreloader";
+import CinematicOpening from "./CinematicOpening";
 import { HeroVisual } from "./PortfolioMotion";
 
 const ThreeHeroScene = dynamic(() => import("./ThreeHeroScene"), {
@@ -14,21 +14,16 @@ export default function HeroExperience() {
   const [enable3D, setEnable3D] = React.useState(false);
 
   React.useEffect(() => {
-    const mobileQuery = window.matchMedia("(max-width: 800px), (pointer: coarse)");
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setEnable3D(!mobileQuery.matches && !motionQuery.matches);
+    const update = () => setEnable3D(!motionQuery.matches);
     update();
-    mobileQuery.addEventListener("change", update);
     motionQuery.addEventListener("change", update);
-    return () => {
-      mobileQuery.removeEventListener("change", update);
-      motionQuery.removeEventListener("change", update);
-    };
+    return () => motionQuery.removeEventListener("change", update);
   }, []);
 
   return (
     <>
-      <CinematicPreloader />
+      <CinematicOpening />
       <div className="hero-experience">
         {enable3D
           ? <ThreeHeroScene />
