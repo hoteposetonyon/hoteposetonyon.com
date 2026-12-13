@@ -35,3 +35,15 @@ test("homepage project cards respond to pointer movement", async ({ page }) => {
 test("homepage project cards respect the reduced-motion preference", async ({ page }) => {
   await verifyProjectCardPointerMotion(page, true);
 });
+
+
+test("homepage project cards reveal on scroll on phone, tablet and desktop", async ({ page }) => {
+  for (const width of [390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const card = page.locator(".work-card").first();
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toBeVisible();
+    await expect(card).toHaveCSS("opacity", "1");
+  }
+});
