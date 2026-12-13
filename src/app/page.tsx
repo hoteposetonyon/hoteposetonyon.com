@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { engagements, navigation, products, services, site } from "@/lib/site";
-import { KineticMarquee, MagneticLink, MotionCard, Reveal, ScrollProgressBar } from "@/components/motion/PortfolioMotion";
+import { MagneticLink, MotionCard, Reveal, ScrollProgressBar } from "@/components/motion/PortfolioMotion";
 import HeroExperience from "@/components/motion/HeroExperience";
 import EllipticalWipe from "@/components/motion/EllipticalWipe";
 import HeroEntrance from "@/components/motion/HeroEntrance";
@@ -37,7 +37,7 @@ export default function HomePage() {
           <HeroExperience />
         </section>
 
-        <section className="section home-about-section" id="about"><EllipticalWipe /><div className="container"><KineticMarquee text="TECHNOLOGY • CREATIVITY • DIGITAL PRODUCTS • STORYTELLING • " /></div>
+        <section className="section home-about-section" id="about"><EllipticalWipe />
           <div className="container">
             <Reveal><div className="section-kicker"><span>01</span> / A little about me</div></Reveal>
             <Reveal className="section-heading">
