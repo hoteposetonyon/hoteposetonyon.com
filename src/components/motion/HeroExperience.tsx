@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import dynamic from "next/dynamic";
-import CinematicPreloader from "./CinematicPreloader";
+import CinematicOpening from "./CinematicOpening";
 import { HeroVisual } from "./PortfolioMotion";
 
 const ThreeHeroScene = dynamic(() => import("./ThreeHeroScene"), {
@@ -28,7 +28,7 @@ export default function HeroExperience() {
 
   return (
     <>
-      <CinematicPreloader />
+      <CinematicOpening />
       <div className="hero-experience">
         {enable3D
           ? <ThreeHeroScene />
