@@ -49,6 +49,7 @@ export default function HomePage() {
               <div>
                 <p className="body-copy">My work brings together AI-powered applications, digital products, websites, marketing systems and creative communication. I am continuously learning, experimenting and developing projects that turn practical ideas into digital solutions.</p>
                 <Link className="text-link" href="/about">Read my full story ↗</Link>
+              </div>
             </Reveal>
           </div>
         </section>
