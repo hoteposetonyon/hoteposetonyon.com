@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 const particles = Array.from({ length: 36 }, (_, index) => ({
   id: index,
@@ -30,16 +30,18 @@ export default function CinematicOpening() {
     }
   }, [reduce]);
 
-  if (!visible || reduce) return null;
+  if (reduce) return null;
 
   return (
-    <motion.div
+    <AnimatePresence>
+    {visible && <motion.div
       className="cinematic-opening"
       role="status"
       aria-label="Introducing Hotepo Setonyon"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
     >
       <div className="cinematic-opening-tunnel" aria-hidden="true">
         {particles.map((particle) => (
@@ -85,6 +87,7 @@ export default function CinematicOpening() {
           IDEAS INTO EXPERIENCES
         </motion.small>
       </div>
-    </motion.div>
+    </motion.div>}
+    </AnimatePresence>
   );
 }
