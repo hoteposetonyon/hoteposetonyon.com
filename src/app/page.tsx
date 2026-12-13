@@ -28,11 +28,11 @@ export default function HomePage() {
             <HeroEntrance className="hero-actions" delay={0.64}>
               <MagneticLink className="button button-primary" href="#work">Explore my work <span>↗</span></MagneticLink>
               <MagneticLink className="button button-secondary" href="/about">Discover my story <span>↗</span></MagneticLink>
-            </div>
+            </HeroEntrance>
             <HeroEntrance className="hero-foot" delay={0.82}>
               <span>AI products · Digital growth · Storytelling</span>
               <span>Nigeria ↗ Worldwide</span>
-            </div>
+            </HeroEntrance>
           </div>
           <HeroExperience />
         </section>
