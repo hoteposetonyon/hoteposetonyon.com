@@ -40,11 +40,12 @@ test("Motion Lab is reachable from desktop and mobile navigation", async ({ page
 
 test("homepage project cards respond to pointer movement with Framer Motion", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/", { waitUntil: "networkidle" });
 
   const card = page.locator(".work-card").first();
-  await card.scrollIntoViewIfNeeded();
+  await expect(card).toBeAttached();
   await expect(card).toBeVisible();
+  await card.scrollIntoViewIfNeeded();
 
   const initialTransform = await card.evaluate((element) => getComputedStyle(element).transform);
   const bounds = await card.boundingBox();
@@ -61,11 +62,12 @@ test("homepage project cards respond to pointer movement with Framer Motion", as
 test("homepage project cards respect the reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("/", { waitUntil: "networkidle" });
 
   const card = page.locator(".work-card").first();
-  await card.scrollIntoViewIfNeeded();
+  await expect(card).toBeAttached();
   await expect(card).toBeVisible();
+  await card.scrollIntoViewIfNeeded();
 
   const initialTransform = await card.evaluate((element) => getComputedStyle(element).transform);
   const bounds = await card.boundingBox();
