@@ -151,8 +151,7 @@ export default function ThreeHeroScene() {
     const updateMobile = () => {
       const isMobile = mobileQuery.matches;
       setMobile(isMobile);
-      if (isMobile || motionQuery.matches) setWebglAvailable(false);
-      else setWebglAvailable(true);
+      if (motionQuery.matches) setWebglAvailable(false);
     };
     updateMotion(); updateMobile();
     motionQuery.addEventListener("change", updateMotion);
@@ -177,12 +176,12 @@ export default function ThreeHeroScene() {
     updateScroll();
 
     try {
-      if (mobileQuery.matches || motionQuery.matches) {
+      if (motionQuery.matches) {
         setWebglAvailable(false);
       } else {
-      const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-      setWebglAvailable(Boolean(gl));
+        const canvas = document.createElement("canvas");
+        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+        setWebglAvailable(Boolean(gl));
       }
     } catch { setWebglAvailable(false); }
 
@@ -195,7 +194,7 @@ export default function ThreeHeroScene() {
     };
   }, []);
 
-  const animate = active && !reducedMotion && !mobile && !contextLost;
+  const animate = active && !reducedMotion && !contextLost;
   if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
   if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
