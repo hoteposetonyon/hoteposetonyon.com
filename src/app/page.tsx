@@ -2,6 +2,8 @@ import Link from "next/link";
 import { engagements, navigation, products, services, site } from "@/lib/site";
 import { KineticMarquee, MagneticLink, MotionCard, Reveal, ScrollProgressBar } from "@/components/motion/PortfolioMotion";
 import HeroExperience from "@/components/motion/HeroExperience";
+import EllipticalWipe from "@/components/motion/EllipticalWipe";
+import HeroEntrance from "@/components/motion/HeroEntrance";
 import SiteNavigation from "@/components/navigation/SiteNavigation";
 import SkillsSection from "@/components/sections/SkillsSection";
 
@@ -20,14 +22,14 @@ export default function HomePage() {
       <main id="main-content" tabIndex={-1}>
         <section className="container hero" id="home">
           <div className="hero-copy-wrap">
-            <div className="eyebrow"><span className="eyebrow-pulse" /> Tech × products × creativity</div>
-            <h1>Building ideas into <span className="gradient-text">digital products</span> &amp; creative experiences<span className="accent-period">.</span></h1>
-            <p className="hero-copy">{site.description}</p>
+            <HeroEntrance delay={0.12}><div className="eyebrow"><span className="eyebrow-pulse" /> Tech × products × creativity</div></HeroEntrance>
+            <HeroEntrance delay={0.28}><h1>Building ideas into <span className="gradient-text">digital products</span> &amp; creative experiences<span className="accent-period">.</span></h1></HeroEntrance>
+            <HeroEntrance delay={0.48}><p className="hero-copy">{site.description}</p></HeroEntrance>
             <div className="hero-actions">
               <MagneticLink className="button button-primary" href="#work">Explore my work <span>↗</span></MagneticLink>
               <MagneticLink className="button button-secondary" href="/about">Discover my story <span>↗</span></MagneticLink>
             </div>
-            <div className="hero-foot">
+            <HeroEntrance className="hero-foot" delay={0.82}>
               <span>AI products · Digital growth · Storytelling</span>
               <span>Nigeria ↗ Worldwide</span>
             </div>
@@ -35,7 +37,7 @@ export default function HomePage() {
           <HeroExperience />
         </section>
 
-        <section className="section home-about-section" id="about"><div className="container"><KineticMarquee text="TECHNOLOGY • CREATIVITY • DIGITAL PRODUCTS • STORYTELLING • " /></div>
+        <section className="section home-about-section" id="about"><EllipticalWipe /><div className="container"><KineticMarquee text="TECHNOLOGY • CREATIVITY • DIGITAL PRODUCTS • STORYTELLING • " /></div>
           <div className="container">
             <Reveal><div className="section-kicker"><span>01</span> / A little about me</div></Reveal>
             <Reveal className="section-heading">
