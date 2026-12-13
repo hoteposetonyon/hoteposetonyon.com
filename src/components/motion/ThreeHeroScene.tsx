@@ -207,6 +207,7 @@ export default function ThreeHeroScene() {
       }}
       onPointerLeave={() => pointer.current.set(0, 0)}>
       <SceneErrorBoundary onError={() => setWebglAvailable(false)}>
+        {contextLost && <div className="three-hero-static three-hero-context-fallback" aria-hidden="true"><span /></div>}
         <Canvas
           frameloop={animate ? "always" : "demand"}
           camera={{ position: [0, 0, 7.2], fov: 42 }}
@@ -224,7 +225,6 @@ export default function ThreeHeroScene() {
           }}>
           <React.Suspense fallback={null}><SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} /></React.Suspense>
         </Canvas>
-        {contextLost && <div className="three-hero-static three-hero-context-fallback" aria-hidden="true"><span /></div>}
       </SceneErrorBoundary>
     </div>
   );
