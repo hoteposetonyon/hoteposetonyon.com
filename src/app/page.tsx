@@ -25,7 +25,7 @@ export default function HomePage() {
             <HeroEntrance delay={0.12}><div className="eyebrow"><span className="eyebrow-pulse" /> Tech × products × creativity</div></HeroEntrance>
             <HeroEntrance delay={0.28}><h1>Building ideas into <span className="gradient-text">digital products</span> &amp; creative experiences<span className="accent-period">.</span></h1></HeroEntrance>
             <HeroEntrance delay={0.48}><p className="hero-copy">{site.description}</p></HeroEntrance>
-            <div className="hero-actions">
+            <HeroEntrance className="hero-actions" delay={0.64}>
               <MagneticLink className="button button-primary" href="#work">Explore my work <span>↗</span></MagneticLink>
               <MagneticLink className="button button-secondary" href="/about">Discover my story <span>↗</span></MagneticLink>
             </div>
