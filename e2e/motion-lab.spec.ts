@@ -65,7 +65,7 @@ test("Motion Lab is reachable from desktop and mobile navigation", async ({ page
   const mobileMotionLink = page.locator("#mobile-site-menu").getByRole("link", { name: "Motion Lab" });
   await expect(mobileMotionLink).toBeVisible();
   await mobileMotionLink.click();
-  await expect(page).toHaveURL(new RegExp("/motion-lab$")););
+  await expect(page).toHaveURL(new RegExp("/motion-lab$"));
   await expect(page.getByRole("heading", { name: /Motion, made tangible/i })).toBeVisible();
 });
 
