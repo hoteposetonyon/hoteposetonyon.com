@@ -56,7 +56,7 @@ test("reduced motion prevents the cinematic preloader on initial load", async ({
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  await expect(page.locator(".cinematic-preloader")).toHaveCount(0);
+  await expect(page.locator(".cinematic-opening")).toHaveCount(0);
 });
 
 test("enabling reduced motion dismisses an intro that is already running", async ({ page }) => {
@@ -64,18 +64,21 @@ test("enabling reduced motion dismisses an intro that is already running", async
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  const preloader = page.locator(".cinematic-preloader");
-  await expect(preloader).toBeVisible();
+  const intro = page.locator(".cinematic-opening");
+  await expect(intro).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(preloader).toHaveCount(0);
+  await expect(intro).toHaveCount(0);
 });
 
-test("reduced motion presents a static marquee and static 3D fallback", async ({ page }) => {
+test("reduced motion keeps the current transition static and uses the static 3D fallback", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".kinetic-marquee-static")).toBeVisible();
-  await expect(page.locator(".three-hero-static")).toBeVisible();
+
+  // The old kinetic marquee was removed; the current elliptical transition remains present without scroll animation.
+  await expect(page.locator(".elliptical-wipe-plane")).toBeVisible();
+  await expect(page.locator(".hero-experience .three-hero-fallback.three-hero-static")).toBeVisible();
+  await expect(page.locator(".hero-experience .three-hero-scene canvas")).toHaveCount(0);
 });
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
