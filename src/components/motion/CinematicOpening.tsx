@@ -12,11 +12,21 @@ const particles = Array.from({ length: 36 }, (_, index) => ({
 
 /** Full-screen first-visit opening: a radial particle tunnel and elliptical iris reveal. */
 export default function CinematicOpening() {
-  const reduce = useReducedMotion();
+  const initialReducedMotion = useReducedMotion();
+  const [reduce, setReduce] = React.useState(initialReducedMotion);
   const [visible, setVisible] = React.useState(false);
 
+  // Subscribe directly so a preference change while the page is open dismisses the intro immediately.
   React.useEffect(() => {
-    if (reduce) return;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduce(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  React.useEffect(() => {
+    if (reduce || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try {
       if (sessionStorage.getItem("hotepo-cinematic-opening")) return;
       setVisible(true);
