@@ -77,7 +77,7 @@ export default function HomePage() {
 
         <section className="section" id="websites">
           <div className="container">
-            <div className="section-kicker"><span>04</span> / Websites</div>
+            <Reveal><div className="section-kicker"><span>04</span> / Websites</div></Reveal>
             <Reveal className="section-heading">
               <h2>Digital spaces with <span className="gradient-text">purpose.</span></h2>
               <p>A dedicated showcase for websites I have designed, developed or contributed to. Individual case studies will be added as project details are confirmed.</p>
@@ -91,7 +91,7 @@ export default function HomePage() {
 
         <section className="section" id="engagements">
           <div className="container">
-            <div className="section-kicker"><span>05</span> / Professional engagements</div>
+            <Reveal><div className="section-kicker"><span>05</span> / Professional engagements</div></Reveal>
             <Reveal className="section-heading">
               <h2>Work beyond my <span className="gradient-text">own products.</span></h2>
               <p>Selected professional contributions and engagements.</p>
@@ -112,20 +112,20 @@ export default function HomePage() {
 
         <section className="section" id="services">
           <div className="container">
-            <div className="section-kicker"><span>06</span> / What I can help with</div>
+            <Reveal><div className="section-kicker"><span>06</span> / What I can help with</div></Reveal>
             <Reveal className="section-heading">
               <h2>From first idea to <span className="gradient-text">digital growth.</span></h2>
               <p>Flexible support for founders, teams, businesses and creators.</p>
             </Reveal>
             <div className="service-list">
-              {services.map((service, index) => <div className="service-item motion-service-item" key={service}><span>0{index + 1}</span>{service}<b>↗</b></div>)}
+              {services.map((service, index) => <MotionCard className="service-item motion-service-item" key={service}><span>0{index + 1}</span>{service}<b>↗</b></MotionCard>)}
             </div>
           </div>
         </section>
 
         <section className="section" id="writing">
           <div className="container">
-            <div className="section-kicker"><span>07</span> / Writing &amp; publications</div>
+            <Reveal><div className="section-kicker"><span>07</span> / Writing &amp; publications</div></Reveal>
             <div className="writing-panel">
               <div><div className="section-kicker">Ideas, stories &amp; perspectives</div><h3>Words are another way I build<span className="accent-period">.</span></h3></div>
               <div className="writing-actions"><Link className="button button-secondary" href="/writing">Explore publications ↗</Link><a className="button button-primary" href={site.social.substack} target="_blank" rel="noreferrer">Read on Substack ↗</a></div>
@@ -135,7 +135,7 @@ export default function HomePage() {
 
         <section className="section" id="faq-review">
           <div className="container">
-            <div className="section-kicker"><span>08</span> / FAQ &amp; Review Session</div>
+            <Reveal><div className="section-kicker"><span>08</span> / FAQ &amp; Review Session</div></Reveal>
             <Reveal className="section-heading">
               <h2>Questions, clarity <span className="gradient-text">&amp; thoughtful review.</span></h2>
               <p>A dedicated space for frequently asked questions and review-session information.</p>
@@ -149,7 +149,7 @@ export default function HomePage() {
 
         <section className="section" id="booking">
           <div className="container">
-            <div className="section-kicker"><span>09</span> / Book a meeting</div>
+            <Reveal><div className="section-kicker"><span>09</span> / Book a meeting</div></Reveal>
             <Reveal className="section-heading">
               <h2>Let&apos;s make time for a <span className="gradient-text">conversation.</span></h2>
               <p>Choose a convenient time for a 30-minute online meeting.</p>
@@ -163,7 +163,7 @@ export default function HomePage() {
 
         <section className="section contact-section" id="contact">
           <div className="container">
-            <div className="section-kicker"><span>10</span> / Have something in mind?</div>
+            <Reveal><div className="section-kicker"><span>10</span> / Have something in mind?</div></Reveal>
             <Reveal className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></Reveal>
             <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>
             <div className="hero-actions"><a className="button button-primary" href={site.whatsapp} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a><a className="button button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
