@@ -39,7 +39,6 @@ export default function CinematicOpening() {
       role="status"
       aria-label="Introducing Hotepo Setonyon"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.76, 0, 0.24, 1] } }}
     >
