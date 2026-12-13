@@ -146,7 +146,7 @@ export default function ThreeHeroScene() {
 
   React.useEffect(() => {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mobileQuery = window.matchMedia("(max-width: 650px), (pointer: coarse)");
+    const mobileQuery = window.matchMedia("(max-width: 900px), (pointer: coarse)");
     const updateMotion = () => setReducedMotion(motionQuery.matches);
     const updateMobile = () => {
       const isMobile = mobileQuery.matches;
