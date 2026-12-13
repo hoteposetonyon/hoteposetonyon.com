@@ -132,6 +132,9 @@ export function MotionCard({
     <motion.div
       ref={ref}
       className={className}
+      initial={reduce ? false : { opacity: 0, y: 22 }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
       onPointerMove={move}
       onPointerLeave={reset}
       whileHover={reduce ? undefined : { y: -7 }}
