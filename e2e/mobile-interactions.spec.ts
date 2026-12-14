@@ -1,0 +1,106 @@
+import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+test.describe("mobile touch journeys", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("mobile navigation toggles by touch and completes in-page and route navigation", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const trigger = page.getByRole("button", { name: "Open navigation menu" });
+    const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+
+    await trigger.tap();
+    await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    await expect(menu).toBeVisible();
+
+    await menu.getByRole("link", { name: "Products" }).tap();
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(/#work$/);
+    await expect(page.locator("#work")).toBeVisible();
+
+    await trigger.tap();
+    await expect(menu).toBeVisible();
+    await menu.getByRole("link", { name: "FAQ & Reviews" }).tap();
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(/\/faq-review$/);
+    await expect(page.getByRole("heading", { name: /Questions, clarity/ })).toBeVisible();
+  });
+
+  test("touch navigation opens project details and returns without a hover dependency", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const project = page.locator(".work-card-link").first();
+    await project.scrollIntoViewIfNeeded();
+    await project.tap();
+    await expect(page).toHaveURL(/\/projects\/aunty-ire-ai$/);
+    await expect(page.getByRole("main")).toBeVisible();
+    await page.getByRole("link", { name: /Back to portfolio/i }).tap();
+    await expect(page).toHaveURL("/");
+    await expect(page.getByRole("heading", { name: /Building ideas into/ })).toBeVisible();
+  });
+
+  test("writing collection and an individual work are usable by touch", async ({ page }) => {
+    await page.goto("/writing", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { name: /Thoughts in words/ })).toBeVisible();
+    const featured = page.locator("a.writing-featured");
+    await featured.tap();
+    await expect(page).toHaveURL(/\/writing\//);
+    await expect(page.locator(".writing-reader-body")).toBeVisible();
+    await page.getByRole("link", { name: /Writing collection/i }).tap();
+    await expect(page).toHaveURL(/\/writing$/);
+  });
+
+  test("FAQ disclosure and review form remain operable on touch screens", async ({ page }) => {
+    await page.goto("/faq-review", { waitUntil: "domcontentloaded" });
+    const question = page.locator(".faq-item summary").first();
+    const answer = page.locator(".faq-item").first();
+    await question.tap();
+    await expect(answer).toHaveAttribute("open", "");
+    await question.tap();
+    await expect(answer).not.toHaveAttribute("open", "");
+
+    const name = page.getByLabel("Your name");
+    const message = page.getByLabel("Your review");
+    await name.tap();
+    await name.fill("Mobile visitor");
+    await page.getByLabel("Your rating").selectOption("4");
+    await message.fill("The portfolio is clear and easy to navigate on a phone.");
+    await expect(page.getByRole("button", { name: "Submit review" })).toBeEnabled();
+    await expect(name).toHaveValue("Mobile visitor");
+    await expect(message).toHaveValue("The portfolio is clear and easy to navigate on a phone.");
+  });
+
+  test("mobile contact and booking actions expose usable touch targets", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.locator("#contact").scrollIntoViewIfNeeded();
+    const socialLinks = page.locator(".contact-socials a");
+    await expect(socialLinks).toHaveCount(3);
+    for (const link of await socialLinks.all()) {
+      const box = await link.boundingBox();
+      expect(box, "social link should have a measurable touch target").not.toBeNull();
+      expect(box!.width).toBeGreaterThanOrEqual(44);
+      expect(box!.height).toBeGreaterThanOrEqual(44);
+    }
+
+    await page.goto("/book-meeting", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("link", { name: /Open Calendly booking/i })).toBeVisible();
+    const bookingAction = await page.getByRole("link", { name: /Open Calendly booking/i }).boundingBox();
+    expect(bookingAction?.height ?? 0).toBeGreaterThanOrEqual(44);
+  });
+
+  test("key portfolio pages have no horizontal overflow and pass automated accessibility checks", async ({ page }) => {
+    for (const path of ["/", "/about", "/writing", "/faq-review", "/book-meeting"]) {
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      await expect(page.getByRole("main")).toBeVisible();
+      const dimensions = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        document: document.documentElement.scrollWidth,
+      }));
+      expect(dimensions.document, `horizontal overflow on ${path}`).toBeLessThanOrEqual(dimensions.viewport);
+
+      const audit = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(audit.violations, `accessibility violations on ${path}`).toEqual([]);
+    }
+  });
+});
