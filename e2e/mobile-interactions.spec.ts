@@ -59,7 +59,7 @@ test.describe("mobile touch journeys", () => {
     await expect(page).toHaveURL(/\/projects\/aunty-ire-ai$/);
     await expect(page.getByRole("main")).toBeVisible();
     await page.locator(".detail-back").first().tap();
-    await expect(page).toHaveURL(/\\/#work$/);
+    await expect(page).toHaveURL(/\/#work$/);
     await expect(page.getByRole("heading", { name: /Building ideas into/ })).toBeVisible();
   });
 
