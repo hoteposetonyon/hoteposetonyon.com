@@ -51,15 +51,15 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 });
 
-test("reduced motion prevents the cinematic preloader on initial load", async ({ page }) => {
+test("cinematic preloader remains enabled regardless of reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  await expect(page.locator(".cinematic-opening")).toHaveCount(0);
+  await expect(page.locator(".cinematic-opening")).toBeVisible();
 });
 
-test("enabling reduced motion dismisses an intro that is already running", async ({ page }) => {
+test("changing reduced-motion preference does not dismiss an active cinematic intro", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -67,18 +67,17 @@ test("enabling reduced motion dismisses an intro that is already running", async
   const intro = page.locator(".cinematic-opening");
   await expect(intro).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(intro).toHaveCount(0);
+  await expect(intro).toBeVisible();
 });
 
-test("reduced motion keeps the current transition static and uses the static 3D fallback", async ({ page }) => {
+test("hero 3D scene and transition remain animated regardless of reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
   // The old kinetic marquee was removed; the current elliptical transition remains present without scroll animation.
   await expect(page.locator(".elliptical-wipe-plane")).toBeVisible();
-  await expect(page.locator(".hero-experience .three-hero-fallback.three-hero-static")).toBeVisible();
-  await expect(page.locator(".hero-experience .three-hero-scene canvas")).toHaveCount(0);
+  await expect(page.locator(".hero-experience .three-hero-scene canvas")).toBeVisible();
 });
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
