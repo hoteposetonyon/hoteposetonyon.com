@@ -115,10 +115,13 @@ test.describe("mobile touch journeys", () => {
       }
     }
 
-    await page.goto("/faq-review", { waitUntil: "domcontentloaded" });
-    const audit = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    expect(audit.violations).toEqual([]);
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const path of ["/", "/about", "/writing", "/faq-review", "/book-meeting"]) {
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      const audit = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(audit.violations, `accessibility violations on ${path}`).toEqual([]);
+    }
   });
 });
