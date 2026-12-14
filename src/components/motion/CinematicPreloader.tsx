@@ -1,16 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 export default function CinematicPreloader() {
   const [visible, setVisible] = React.useState(false);
-  const reduce = useReducedMotion();
   React.useLayoutEffect(() => {
-    if (reduce) {
-      setVisible(false);
-      return;
-    }
     try {
       if (sessionStorage.getItem("hotepo-intro-seen")) return;
       setVisible(true);
@@ -22,7 +17,7 @@ export default function CinematicPreloader() {
     } catch {
       return;
     }
-  }, [reduce]);
+  }, []);
 
   return (
     <AnimatePresence>
