@@ -5,7 +5,6 @@ import Image from "next/image";
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
   useScroll,
   useSpring,
@@ -27,7 +26,6 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.12, margin: "0px 0px -6% 0px" });
   const visible = { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" };
@@ -38,8 +36,8 @@ export function Reveal({
       className={className}
       data-motion-reveal="true"
       initial={hidden}
-      animate={reduce || isInView ? visible : hidden}
-      transition={{ duration: 0.86, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      animate={isInView ? visible : hidden}
+      transition={{ duration: 0.86, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -61,7 +59,7 @@ export function MagneticLink({
   const sx = useSpring(x, { stiffness: 260, damping: 18 });
   const sy = useSpring(y, { stiffness: 260, damping: 18 });
   function move(event: React.PointerEvent<HTMLAnchorElement>) {
-    if (reduce) return;
+    
     const rect = event.currentTarget.getBoundingClientRect();
     x.set((event.clientX - rect.left - rect.width / 2) * 0.13);
     y.set((event.clientY - rect.top - rect.height / 2) * 0.18);
@@ -75,7 +73,7 @@ export function MagneticLink({
       onPointerMove={move}
       onPointerLeave={reset}
       onFocus={reset}
-      whileTap={reduce ? undefined : { scale: 0.97 }}
+      whileTap={{ scale: 0.97 }}
     >
       {children}
     </motion.a>
@@ -90,7 +88,7 @@ export function HeroVisual() {
   const x = useSpring(px, { stiffness: 90, damping: 22 });
   const y = useSpring(py, { stiffness: 90, damping: 22 });
   function move(event: React.PointerEvent<HTMLDivElement>) {
-    if (reduce || !ref.current) return;
+    if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     px.set((event.clientX - rect.left - rect.width / 2) * 0.025);
     py.set((event.clientY - rect.top - rect.height / 2) * 0.025);
@@ -131,7 +129,7 @@ export function MotionCard({
   const rotateX = useSpring(rotateXRaw, { stiffness: 180, damping: 22 });
   const rotateY = useSpring(rotateYRaw, { stiffness: 180, damping: 22 });
   function move(event: React.PointerEvent<HTMLDivElement>) {
-    if (reduce || event.pointerType !== "mouse" || !ref.current) return;
+    if (!ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     pointerX.set((event.clientX - rect.left) / rect.width - 0.5);
     pointerY.set((event.clientY - rect.top) / rect.height - 0.5);
@@ -146,10 +144,10 @@ export function MotionCard({
       animate={reduce || isInView ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : { opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
       onPointerMove={move}
       onPointerLeave={reset}
-      whileHover={reduce ? undefined : { y: -7 }}
-      whileTap={reduce ? undefined : { scale: 0.975, y: -2 }}
-      transition={{ duration: 0.82, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1], scale: { type: "spring", stiffness: 260, damping: 22 } }}
-      style={reduce ? undefined : { transformPerspective: 900, rotateX, rotateY }}
+      whileHover={{ y: -7 }}
+      whileTap={{ scale: 0.975, y: -2 }}
+      transition={{ duration: 0.82, delay, ease: [0.22, 1, 0.36, 1], scale: { type: "spring", stiffness: 260, damping: 22 } }}
+      style={{ transformPerspective: 900, rotateX, rotateY }}
     >
       {children}
     </motion.div>
