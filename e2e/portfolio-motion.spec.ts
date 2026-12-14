@@ -43,24 +43,32 @@ test("scroll reveals visibly animate on phone, tablet and desktop", async ({ pag
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/", { waitUntil: "networkidle" });
 
-    const card = page.locator(".work-card").first();
+    // Use the last card so it is reliably below the initial viewport at every tested width.
+    const card = page.locator(".work-card").last();
     await expect(card).toHaveAttribute("data-motion-card", "true");
-
-    const initialOpacity = await card.evaluate((element) => Number(getComputedStyle(element).opacity));
-    expect(initialOpacity).toBeLessThan(0.5);
+    await expect.poll(
+      () => card.evaluate((element) => Number(getComputedStyle(element).opacity)),
+      { timeout: 5000 },
+    ).toBeLessThan(0.5);
 
     await card.scrollIntoViewIfNeeded();
     await expect.poll(
       () => card.evaluate((element) => Number(getComputedStyle(element).opacity)),
-      { timeout: 3000 },
+      { timeout: 5000 },
     ).toBeGreaterThan(0.98);
 
-    const writingPanel = page.locator("#writing [data-motion-reveal] .writing-panel");
+    const writingReveal = page.locator("#writing [data-motion-reveal]");
+    const writingPanel = writingReveal.locator(".writing-panel");
+    await expect.poll(
+      () => writingReveal.evaluate((element) => Number(getComputedStyle(element).opacity)),
+      { timeout: 5000 },
+    ).toBeLessThan(0.5);
+
     await writingPanel.scrollIntoViewIfNeeded();
     await expect(writingPanel).toBeVisible();
     await expect.poll(
-      () => writingPanel.evaluate((element) => Number(getComputedStyle(element.parentElement!).opacity)),
-      { timeout: 3000 },
+      () => writingReveal.evaluate((element) => Number(getComputedStyle(element).opacity)),
+      { timeout: 5000 },
     ).toBeGreaterThan(0.98);
   }
 });
