@@ -65,8 +65,9 @@ test("scroll reveals visibly animate on phone, tablet and desktop", async ({ bro
         { timeout: 5000 },
       ).toBeGreaterThan(0.98);
 
-      const writingReveal = page.locator("#writing [data-motion-reveal]");
-      const writingPanel = writingReveal.locator(".writing-panel");
+      const writingPanel = page.locator("#writing .writing-panel");
+      const writingReveal = writingPanel.locator("xpath=..");
+      await expect(writingReveal).toHaveAttribute("data-motion-reveal", "true");
       await expect.poll(
         () => writingReveal.evaluate((element) => Number(getComputedStyle(element).opacity)),
         { timeout: 5000 },
