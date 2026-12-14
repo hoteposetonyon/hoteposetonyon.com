@@ -716,7 +716,7 @@ body,p,li,input,textarea,select,button {
 @media(max-width:650px){.cinematic-opening-lockup>span{font-size:11px}.elliptical-wipe-track{top:-70px;height:140px}}
 
 .contact-socials{display:flex;align-items:center;gap:12px;margin-top:24px}
-.contact-socials a{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;color:#fff;transition:transform .2s ease,filter .2s ease}
+.contact-socials a{display:grid;place-items:center;flex:0 0 48px;width:48px;min-width:48px;height:48px;min-height:48px;box-sizing:border-box;border:0;border-radius:50%;color:#fff;transition:transform .2s ease,filter .2s ease}
 .contact-socials a:nth-child(1){background:#0A66C2}
 .contact-socials a:nth-child(2){background:#1877F2}
 .contact-socials a:nth-child(3){background:#FF6719}
@@ -724,7 +724,7 @@ body,p,li,input,textarea,select,button {
 .contact-socials svg{width:19px;height:19px;fill:currentColor}
 .booking-direct-action{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:22px 0;padding:18px 20px;border:1px solid rgba(255,70,92,.3);border-radius:14px;background:rgba(23,31,53,.55)}
 .booking-direct-action p{margin:0;color:var(--muted);font-size:13px}
-@media(max-width:650px){.booking-direct-action{align-items:flex-start;flex-direction:column}.contact-socials a{width:44px;height:44px}}
+@media(max-width:650px){.booking-direct-action{align-items:flex-start;flex-direction:column}.contact-socials a{flex-basis:48px;width:48px;min-width:48px;height:48px;min-height:48px}}
 
 
 /* Touch-first interaction refinements: preserve stable tap targets and avoid hover-only motion. */
@@ -735,7 +735,7 @@ body,p,li,input,textarea,select,button {
   }
   .mobile-menu-toggle { min-width: 96px; }
   .mobile-nav a { min-height: 48px; padding-block: 12px; }
-  .contact-socials a { min-width: 44px; min-height: 44px; }
+  .contact-socials a { flex: 0 0 48px; width: 48px; min-width: 48px; height: 48px; min-height: 48px; }
   :where(button, a, input, select, textarea) { scroll-margin-block: 16px; }
   :where(input, select, textarea) { min-height: 44px; }
   textarea { min-height: 120px; }
