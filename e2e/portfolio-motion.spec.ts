@@ -36,39 +36,50 @@ test("homepage project cards respect the reduced-motion preference", async ({ pa
   await verifyProjectCardPointerMotion(page, true);
 });
 
-test("scroll reveals visibly animate on phone, tablet and desktop", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-
+test("scroll reveals visibly animate on phone, tablet and desktop", async ({ browser }) => {
   for (const width of [390, 768, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/", { waitUntil: "networkidle" });
+    // A fresh page per viewport prevents browser scroll restoration from triggering
+    // whileInView before the test captures the element's initial state.
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "no-preference" });
+    try {
+      await page.goto("/", { waitUntil: "networkidle" });
+      await page.evaluate(() => window.scrollTo(0, 0));
+      expect(await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(false);
 
-    // Use the last card so it is reliably below the initial viewport at every tested width.
-    const card = page.locator(".work-card").last();
-    await expect(card).toHaveAttribute("data-motion-card", "true");
-    await expect.poll(
-      () => card.evaluate((element) => Number(getComputedStyle(element).opacity)),
-      { timeout: 5000 },
-    ).toBeLessThan(0.5);
+      const card = page.locator(".work-card").last();
+      await expect(card).toHaveAttribute("data-motion-card", "true");
+      const cardPosition = await card.evaluate((element) => ({
+        top: element.getBoundingClientRect().top,
+        viewport: window.innerHeight,
+      }));
+      expect(cardPosition.top, `last project card should start below the fold at ${width}px`).toBeGreaterThan(cardPosition.viewport);
 
-    await card.scrollIntoViewIfNeeded();
-    await expect.poll(
-      () => card.evaluate((element) => Number(getComputedStyle(element).opacity)),
-      { timeout: 5000 },
-    ).toBeGreaterThan(0.98);
+      await expect.poll(
+        () => card.evaluate((element) => Number(getComputedStyle(element).opacity)),
+        { timeout: 5000 },
+      ).toBeLessThan(0.5);
 
-    const writingReveal = page.locator("#writing [data-motion-reveal]");
-    const writingPanel = writingReveal.locator(".writing-panel");
-    await expect.poll(
-      () => writingReveal.evaluate((element) => Number(getComputedStyle(element).opacity)),
-      { timeout: 5000 },
-    ).toBeLessThan(0.5);
+      await card.scrollIntoViewIfNeeded();
+      await expect.poll(
+        () => card.evaluate((element) => Number(getComputedStyle(element).opacity)),
+        { timeout: 5000 },
+      ).toBeGreaterThan(0.98);
 
-    await writingPanel.scrollIntoViewIfNeeded();
-    await expect(writingPanel).toBeVisible();
-    await expect.poll(
-      () => writingReveal.evaluate((element) => Number(getComputedStyle(element).opacity)),
-      { timeout: 5000 },
-    ).toBeGreaterThan(0.98);
+      const writingReveal = page.locator("#writing [data-motion-reveal]");
+      const writingPanel = writingReveal.locator(".writing-panel");
+      await expect.poll(
+        () => writingReveal.evaluate((element) => Number(getComputedStyle(element).opacity)),
+        { timeout: 5000 },
+      ).toBeLessThan(0.5);
+
+      await writingPanel.scrollIntoViewIfNeeded();
+      await expect(writingPanel).toBeVisible();
+      await expect.poll(
+        () => writingReveal.evaluate((element) => Number(getComputedStyle(element).opacity)),
+        { timeout: 5000 },
+      ).toBeGreaterThan(0.98);
+    } finally {
+      await page.close();
+    }
   }
 });
