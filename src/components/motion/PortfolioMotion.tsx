@@ -9,6 +9,7 @@ import {
   useTransform,
   useScroll,
   useSpring,
+  useInView,
 } from "motion/react";
 
 export function ScrollProgressBar() {
@@ -27,13 +28,17 @@ export function Reveal({
   delay?: number;
 }) {
   const reduce = useReducedMotion();
+  const ref = React.useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.12, margin: "0px 0px -6% 0px" });
+  const visible = { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" };
+  const hidden = { opacity: 0, y: 46, scale: 0.98, filter: "blur(8px)" };
   return (
     <motion.div
+      ref={ref}
       className={className}
       data-motion-reveal="true"
-      initial={reduce ? false : { opacity: 0, y: 46, scale: 0.98, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.12, margin: "0px 0px -6% 0px" }}
+      initial={hidden}
+      animate={reduce || isInView ? visible : hidden}
       transition={{ duration: 0.86, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
@@ -118,6 +123,7 @@ export function MotionCard({
 }) {
   const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.1, margin: "0px 0px -5% 0px" });
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const rotateXRaw = useTransform(pointerY, [-0.5, 0.5], [5, -5]);
@@ -136,9 +142,8 @@ export function MotionCard({
       ref={ref}
       className={className}
       data-motion-card="true"
-      initial={reduce ? false : { opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.1, margin: "0px 0px -5% 0px" }}
+      initial={{ opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
+      animate={reduce || isInView ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : { opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
       onPointerMove={move}
       onPointerLeave={reset}
       whileHover={reduce ? undefined : { y: -7 }}
