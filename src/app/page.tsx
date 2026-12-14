@@ -44,13 +44,13 @@ export default function HomePage() {
               <h2>Technology meets <span className="gradient-text">communication.</span></h2>
               <p>I work across product building, digital growth and storytelling — connecting ideas to useful experiences.</p>
             </Reveal>
-            <div className="about-grid">
+            <Reveal className="about-grid">
               <p className="about-statement">I enjoy building things that solve real problems and communicating ideas that move people.</p>
               <div>
                 <p className="body-copy">My work brings together AI-powered applications, digital products, websites, marketing systems and creative communication. I am continuously learning, experimenting and developing projects that turn practical ideas into digital solutions.</p>
                 <Link className="text-link" href="/about">Read my full story ↗</Link>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -65,7 +65,7 @@ export default function HomePage() {
             </Reveal>
             <div className="work-grid">
               {products.map((product, index) => (
-                <MotionCard className="work-card" key={product.name}>
+                <MotionCard className="work-card" key={product.name} delay={index * 0.09}>
                   <Link className="work-card-link" href={`/projects/${product.slug}`} aria-label={`View ${product.name} project details`}>
                     <div className="card-top"><span>0{index + 1} / Product</span><span className="status">{product.status}</span></div>
                     <div><h3>{product.name}</h3><div className="card-type">{product.type}</div></div>
@@ -84,10 +84,12 @@ export default function HomePage() {
               <h2>Digital spaces with <span className="gradient-text">purpose.</span></h2>
               <p>A dedicated showcase for websites I have designed, developed or contributed to. Individual case studies will be added as project details are confirmed.</p>
             </Reveal>
-            <div className="writing-panel website-panel">
-              <div><div className="section-kicker">Website portfolio / In progress</div><h3>Web experiences, from concept to launch.</h3></div>
-              <a className="button button-secondary" href="#contact">Discuss a website project ↗</a>
-            </div>
+            <Reveal>
+              <div className="writing-panel website-panel">
+                <div><div className="section-kicker">Website portfolio / In progress</div><h3>Web experiences, from concept to launch.</h3></div>
+                <a className="button button-secondary" href="#contact">Discuss a website project ↗</a>
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -99,8 +101,8 @@ export default function HomePage() {
               <p>Selected professional contributions and engagements.</p>
             </Reveal>
             <div className="engagements">
-              {engagements.map((item) => (
-                <MotionCard className="engagement" key={item.slug}>
+              {engagements.map((item, index) => (
+                <MotionCard className="engagement" key={item.slug} delay={index * 0.1}>
                   <Link className="engagement-link" href={`/experience/${item.slug}`} aria-label={`Explore my contributions to ${item.name}`}>
                     <div className="section-kicker">Experience / Contribution</div>
                     <h3>{item.name}</h3><p>{item.detail}</p><span className="engagement-arrow" aria-hidden="true">↗</span>
@@ -120,7 +122,7 @@ export default function HomePage() {
               <p>Flexible support for founders, teams, businesses and creators.</p>
             </Reveal>
             <div className="service-list">
-              {services.map((service, index) => <MotionCard className="service-item motion-service-item" key={service}><span>0{index + 1}</span>{service}<b>↗</b></MotionCard>)}
+              {services.map((service, index) => <MotionCard className="service-item motion-service-item" key={service} delay={index * 0.07}><span>0{index + 1}</span>{service}<b>↗</b></MotionCard>)}
             </div>
           </div>
         </section>
@@ -128,10 +130,12 @@ export default function HomePage() {
         <section className="section" id="writing">
           <div className="container">
             <Reveal><div className="section-kicker"><span>07</span> / Writing &amp; publications</div></Reveal>
-            <div className="writing-panel">
-              <div><div className="section-kicker">Ideas, stories &amp; perspectives</div><h3>Words are another way I build<span className="accent-period">.</span></h3></div>
-              <div className="writing-actions"><Link className="button button-secondary" href="/writing">Explore publications ↗</Link><a className="button button-primary" href={site.social.substack} target="_blank" rel="noreferrer">Read on Substack ↗</a></div>
-            </div>
+            <Reveal>
+              <div className="writing-panel">
+                <div><div className="section-kicker">Ideas, stories &amp; perspectives</div><h3>Words are another way I build<span className="accent-period">.</span></h3></div>
+                <div className="writing-actions"><Link className="button button-secondary" href="/writing">Explore publications ↗</Link><a className="button button-primary" href={site.social.substack} target="_blank" rel="noreferrer">Read on Substack ↗</a></div>
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -142,10 +146,12 @@ export default function HomePage() {
               <h2>Questions, clarity <span className="gradient-text">&amp; thoughtful review.</span></h2>
               <p>A dedicated space for frequently asked questions and review-session information.</p>
             </Reveal>
-            <div className="writing-panel">
-              <div><div className="section-kicker">Explore the section</div><h3>Find answers or request a review conversation.</h3></div>
-              <Link className="button button-primary" href="/faq-review">Visit FAQ &amp; Review Session ↗</Link>
-            </div>
+            <Reveal>
+              <div className="writing-panel">
+                <div><div className="section-kicker">Explore the section</div><h3>Find answers or request a review conversation.</h3></div>
+                <Link className="button button-primary" href="/faq-review">Visit FAQ &amp; Review Session ↗</Link>
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -156,10 +162,12 @@ export default function HomePage() {
               <h2>Let&apos;s make time for a <span className="gradient-text">conversation.</span></h2>
               <p>Choose a convenient time for a 30-minute online meeting.</p>
             </Reveal>
-            <div className="writing-panel booking-home-panel">
-              <div><div className="section-kicker">Calendly scheduling</div><h3>Find a time that works for you.</h3></div>
-              <Link className="button button-primary" href="/book-meeting">Book a Meeting ↗</Link>
-            </div>
+            <Reveal>
+              <div className="writing-panel booking-home-panel">
+                <div><div className="section-kicker">Calendly scheduling</div><h3>Find a time that works for you.</h3></div>
+                <Link className="button button-primary" href="/book-meeting">Book a Meeting ↗</Link>
+              </div>
+            </Reveal>
           </div>
         </section>
 
@@ -167,8 +175,21 @@ export default function HomePage() {
           <div className="container">
             <Reveal><div className="section-kicker"><span>10</span> / Have something in mind?</div></Reveal>
             <Reveal className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></Reveal>
-            <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>
-            <div className="hero-actions"><a className="button button-primary" href={site.whatsapp} target="_blank" rel="noreferrer">Message on WhatsApp ↗</a><a className="button button-secondary" href={site.social.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
+            <Reveal>
+              <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>
+              <div className="hero-actions"><a className="button button-primary" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Message on WhatsApp ↗</a><a className="button button-secondary" href={site.social.linkedin} target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></div>
+              <nav className="contact-socials" aria-label="Social media links">
+                <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11H3.5zm5.5 0h3.3v1.5h.1A3.6 3.6 0 0 1 15.7 8c3.5 0 4.2 2.3 4.2 5.2V20h-3.5v-6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20H9z"/></svg>
+                </a>
+                <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8z"/></svg>
+                </a>
+                <a href={site.social.substack} target="_blank" rel="noopener noreferrer" aria-label="Substack">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v2H3zm0 4h18v2H3zm0 4h18v1.7l-9 6.3-9-6.3z"/></svg>
+                </a>
+              </nav>
+            </Reveal>
           </div>
         </section>
       </main>

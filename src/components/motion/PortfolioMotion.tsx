@@ -9,6 +9,7 @@ import {
   useTransform,
   useScroll,
   useSpring,
+  useInView,
 } from "motion/react";
 
 export function ScrollProgressBar() {
@@ -27,13 +28,18 @@ export function Reveal({
   delay?: number;
 }) {
   const reduce = useReducedMotion();
+  const ref = React.useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.12, margin: "0px 0px -6% 0px" });
+  const visible = { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" };
+  const hidden = { opacity: 0, y: 46, scale: 0.98, filter: "blur(8px)" };
   return (
     <motion.div
+      ref={ref}
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 28, filter: "blur(7px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.16 }}
-      transition={{ duration: 0.72, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      data-motion-reveal="true"
+      initial={hidden}
+      animate={reduce || isInView ? visible : hidden}
+      transition={{ duration: 0.86, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -109,12 +115,15 @@ export function HeroVisual() {
 export function MotionCard({
   children,
   className,
+  delay = 0,
 }: {
   children: React.ReactNode;
   className?: string;
+  delay?: number;
 }) {
   const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.1, margin: "0px 0px -5% 0px" });
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const rotateXRaw = useTransform(pointerY, [-0.5, 0.5], [5, -5]);
@@ -132,14 +141,14 @@ export function MotionCard({
     <motion.div
       ref={ref}
       className={className}
-      initial={reduce ? false : { opacity: 0, y: 22 }}
-      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      data-motion-card="true"
+      initial={{ opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
+      animate={reduce || isInView ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : { opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
       onPointerMove={move}
       onPointerLeave={reset}
       whileHover={reduce ? undefined : { y: -7 }}
-      whileTap={reduce ? undefined : { scale: 0.99 }}
-      transition={{ type: "spring", stiffness: 260, damping: 22 }}
+      whileTap={reduce ? undefined : { scale: 0.975, y: -2 }}
+      transition={{ duration: 0.82, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1], scale: { type: "spring", stiffness: 260, damping: 22 } }}
       style={reduce ? undefined : { transformPerspective: 900, rotateX, rotateY }}
     >
       {children}

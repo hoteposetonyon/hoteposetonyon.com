@@ -38,6 +38,10 @@ export default function BookMeetingPage() {
             </div>
             <span className="booking-duration">30 min · Online</span>
           </div>
+          <div className="booking-direct-action">
+            <p>Calendar not loading? You can book directly on Calendly.</p>
+            <a className="button button-primary" href={bookingUrl} target="_blank" rel="noopener noreferrer">Open Calendly booking ↗</a>
+          </div>
           <iframe
             title="Schedule a 30-minute meeting with Hotepo Setonyon using Calendly"
             src={bookingUrl}
@@ -47,7 +51,7 @@ export default function BookMeetingPage() {
             loading="lazy"
             allow="payment"
           />
-          <p className="booking-fallback">Having trouble viewing the scheduler? <a href={bookingUrl} target="_blank" rel="noreferrer">Open Calendly in a new tab ↗</a></p>
+          <p className="booking-fallback">If the embedded calendar is unavailable, use the direct Calendly booking link above.</p>
         </section>
         <p className="detail-note">Your booking is managed securely by Calendly. Google Meet availability depends on the location configured for this Calendly event.</p>
       </div>
