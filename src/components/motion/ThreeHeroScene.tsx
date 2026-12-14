@@ -184,10 +184,16 @@ export default function ThreeHeroScene() {
     };
   }, []);
 
-  React.useEffect(() => {
-    const canvas = containerRef.current?.querySelector("canvas");
-    if (!canvas) return;
+  const removeContextListeners = React.useRef<(() => void) | null>(null);
 
+  React.useEffect(() => () => {
+    removeContextListeners.current?.();
+    removeContextListeners.current = null;
+  }, []);
+
+  const handleCanvasCreated = React.useCallback(({ gl }: { gl: THREE.WebGLRenderer }) => {
+    removeContextListeners.current?.();
+    const canvas = gl.domElement;
     const handleContextLost = (event: Event) => {
       event.preventDefault();
       setContextLost(true);
@@ -196,11 +202,11 @@ export default function ThreeHeroScene() {
 
     canvas.addEventListener("webglcontextlost", handleContextLost);
     canvas.addEventListener("webglcontextrestored", handleContextRestored);
-    return () => {
+    removeContextListeners.current = () => {
       canvas.removeEventListener("webglcontextlost", handleContextLost);
       canvas.removeEventListener("webglcontextrestored", handleContextRestored);
     };
-  }, [webglAvailable]);
+  }, []);
 
   const animate = active && !contextLost;
   if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
@@ -220,7 +226,7 @@ export default function ThreeHeroScene() {
           camera={{ position: [0, 0, 7.2], fov: 42 }}
           dpr={mobile ? 1 : [1, 1.25]}
           gl={{ alpha: true, antialias: !mobile, powerPreference: "low-power", failIfMajorPerformanceCaveat: mobile }}
-          onCreated={() => {}}>
+          onCreated={handleCanvasCreated}>
           <React.Suspense fallback={null}><SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} /></React.Suspense>
         </Canvas>
       </SceneErrorBoundary>
