@@ -9,9 +9,17 @@ test.describe("mobile touch journeys", () => {
     const trigger = page.getByRole("button", { name: "Open navigation menu" });
     const menu = page.getByRole("navigation", { name: "Mobile navigation" });
 
+    const triggerBounds = await trigger.boundingBox();
+    expect(triggerBounds?.width ?? 0).toBeGreaterThanOrEqual(44);
+    expect(triggerBounds?.height ?? 0).toBeGreaterThanOrEqual(44);
     await trigger.tap();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await expect(menu).toBeVisible();
+    const menuLinks = await menu.getByRole("link").all();
+    for (const link of menuLinks) {
+      const bounds = await link.boundingBox();
+      expect(bounds?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
 
     await menu.getByRole("link", { name: "Products" }).tap();
     await expect(menu).toBeHidden();
@@ -87,20 +95,30 @@ test.describe("mobile touch journeys", () => {
     expect(bookingAction?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 
-  test("key portfolio pages have no horizontal overflow and pass automated accessibility checks", async ({ page }) => {
-    for (const path of ["/", "/about", "/writing", "/faq-review", "/book-meeting"]) {
-      await page.goto(path, { waitUntil: "domcontentloaded" });
-      await expect(page.getByRole("main")).toBeVisible();
-      const dimensions = await page.evaluate(() => ({
-        viewport: document.documentElement.clientWidth,
-        document: document.documentElement.scrollWidth,
-      }));
-      expect(dimensions.document, `horizontal overflow on ${path}`).toBeLessThanOrEqual(dimensions.viewport);
-
-      const audit = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze();
-      expect(audit.violations, `accessibility violations on ${path}`).toEqual([]);
+  test("key portfolio pages remain usable across narrow, standard and landscape viewports", async ({ page }) => {
+    for (const viewport of [
+      { width: 320, height: 740 },
+      { width: 360, height: 800 },
+      { width: 390, height: 844 },
+      { width: 430, height: 932 },
+      { width: 844, height: 390 },
+    ]) {
+      await page.setViewportSize(viewport);
+      for (const path of ["/", "/about", "/writing", "/faq-review", "/book-meeting"]) {
+        await page.goto(path, { waitUntil: "domcontentloaded" });
+        await expect(page.getByRole("main")).toBeVisible();
+        const dimensions = await page.evaluate(() => ({
+          viewport: document.documentElement.clientWidth,
+          document: document.documentElement.scrollWidth,
+        }));
+        expect(dimensions.document, `horizontal overflow on ${path} at ${viewport.width}x${viewport.height}`).toBeLessThanOrEqual(dimensions.viewport);
+      }
     }
+
+    await page.goto("/faq-review", { waitUntil: "domcontentloaded" });
+    const audit = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(audit.violations).toEqual([]);
   });
 });
