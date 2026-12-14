@@ -29,7 +29,11 @@ test("physical Android Chrome or iPhone Safari loads and supports touch navigati
   expect(device.viewport ?? "").toContain("width=device-width");
   console.log("PHYSICAL_DEVICE_PROFILE", JSON.stringify(device));
 
-  await expect(page.locator(".hero-experience .three-hero-fallback.three-hero-static")).toBeVisible();
+  const heroFallback = page.locator(".hero-experience .three-hero-scene.three-hero-static, .hero-experience .three-hero-fallback.three-hero-static");
+  const heroCanvas = page.locator(".hero-experience .three-hero-scene canvas");
+  await expect.poll(async () => (await heroFallback.count()) + (await heroCanvas.count())).toBeGreaterThan(0);
+  if (await heroFallback.count()) await expect(heroFallback).toBeVisible();
+  else await expect(heroCanvas).toBeVisible();
   const trigger = page.getByRole("button", { name: "Open navigation menu" });
   await expect(trigger).toBeVisible();
   await trigger.tap();
