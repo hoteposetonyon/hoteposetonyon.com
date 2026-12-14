@@ -58,7 +58,7 @@ export function MagneticLink({
   const sx = useSpring(x, { stiffness: 260, damping: 18 });
   const sy = useSpring(y, { stiffness: 260, damping: 18 });
   function move(event: React.PointerEvent<HTMLAnchorElement>) {
-    
+    if (event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
     x.set((event.clientX - rect.left - rect.width / 2) * 0.13);
     y.set((event.clientY - rect.top - rect.height / 2) * 0.18);
