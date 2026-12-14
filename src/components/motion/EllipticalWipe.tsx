@@ -1,12 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 
 /** Elliptical colour-plane transition that rises into view as the visitor leaves the hero. */
 export default function EllipticalWipe() {
   const ref = React.useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -19,7 +18,7 @@ export default function EllipticalWipe() {
     <div ref={ref} className="elliptical-wipe-track" aria-hidden="true">
       <motion.div
         className="elliptical-wipe-plane"
-        style={reduce ? undefined : { y, scale, opacity }}
+        style={{ y, scale, opacity }}
       />
     </div>
   );
