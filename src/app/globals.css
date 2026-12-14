@@ -725,3 +725,20 @@ body,p,li,input,textarea,select,button {
 .booking-direct-action{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:22px 0;padding:18px 20px;border:1px solid rgba(255,70,92,.3);border-radius:14px;background:rgba(23,31,53,.55)}
 .booking-direct-action p{margin:0;color:var(--muted);font-size:13px}
 @media(max-width:650px){.booking-direct-action{align-items:flex-start;flex-direction:column}.contact-socials a{width:44px;height:44px}}
+
+
+/* Touch-first interaction refinements: preserve stable tap targets and avoid hover-only motion. */
+@media (pointer: coarse) {
+  :where(.button, .nav-cta, .mobile-menu-toggle, .mobile-nav a, .contact-socials a, .review-form button) {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+  .mobile-menu-toggle { min-width: 96px; }
+  .mobile-nav a { min-height: 48px; padding-block: 12px; }
+  .contact-socials a { min-width: 44px; min-height: 44px; }
+  :where(button, a, input, select, textarea) { scroll-margin-block: 16px; }
+}
+@media (hover: none) and (pointer: coarse) {
+  .nav-cta:hover, .button:hover { transform: none; box-shadow: none; }
+  .button:active, .nav-cta:active { transform: scale(.98); }
+}
