@@ -200,6 +200,11 @@ export default function ThreeHeroScene() {
 
   return (
     <div ref={containerRef} className="three-hero-scene" aria-hidden="true"
+      onContextLost={(event) => {
+        event.preventDefault();
+        setContextLost(true);
+      }}
+      onContextRestored={() => setContextLost(false)}
       onPointerMove={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         pointer.current.set((event.clientX - rect.left) / rect.width * 2 - 1, -((event.clientY - rect.top) / rect.height * 2 - 1));
@@ -212,16 +217,7 @@ export default function ThreeHeroScene() {
           camera={{ position: [0, 0, 7.2], fov: 42 }}
           dpr={mobile ? 1 : [1, 1.25]}
           gl={{ alpha: true, antialias: !mobile, powerPreference: "low-power", failIfMajorPerformanceCaveat: mobile }}
-          onCreated={({ gl }) => {
-            const canvas = gl.domElement;
-            canvas.addEventListener("webglcontextlost", (event) => {
-              event.preventDefault();
-              setContextLost(true);
-            });
-            canvas.addEventListener("webglcontextrestored", () => {
-              setContextLost(false);
-            });
-          }}>
+          onCreated={() => {}}>
           <React.Suspense fallback={null}><SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} /></React.Suspense>
         </Canvas>
       </SceneErrorBoundary>
