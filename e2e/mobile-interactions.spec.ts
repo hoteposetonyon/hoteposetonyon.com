@@ -34,6 +34,23 @@ test.describe("mobile touch journeys", () => {
     await expect(page.getByRole("heading", { name: /Questions, clarity/ })).toBeVisible();
   });
 
+
+  test("hero calls to action and secondary-page navigation work by touch", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.getByRole("link", { name: /Explore my work/i }).tap();
+    await expect(page).toHaveURL(/#work$/);
+    await expect(page.locator("#work")).toBeVisible();
+
+    await page.goto("/about", { waitUntil: "domcontentloaded" });
+    const trigger = page.getByRole("button", { name: "Open navigation menu" });
+    await trigger.tap();
+    const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+    await menu.getByRole("link", { name: "Products" }).tap();
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(/\/#work$/);
+    await expect(page.locator("#work")).toBeVisible();
+  });
+
   test("touch navigation opens project details and returns without a hover dependency", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const project = page.locator(".work-card-link").first();
@@ -66,6 +83,8 @@ test.describe("mobile touch journeys", () => {
     await question.tap();
     await expect(answer).not.toHaveAttribute("open", "");
 
+    const form = page.locator(".review-form");
+    expect(await form.evaluate((element) => (element as HTMLFormElement).checkValidity())).toBe(false);
     const name = page.getByLabel("Your name");
     const message = page.getByLabel("Your review");
     await name.tap();
@@ -75,6 +94,7 @@ test.describe("mobile touch journeys", () => {
     await expect(page.getByRole("button", { name: "Submit review" })).toBeEnabled();
     await expect(name).toHaveValue("Mobile visitor");
     await expect(message).toHaveValue("The portfolio is clear and easy to navigate on a phone.");
+    expect(await form.evaluate((element) => (element as HTMLFormElement).checkValidity())).toBe(true);
   });
 
   test("mobile contact and booking actions expose usable touch targets", async ({ page }) => {
