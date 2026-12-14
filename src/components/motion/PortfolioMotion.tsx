@@ -53,7 +53,6 @@ export function MagneticLink({
   className?: string;
   href: string;
 }) {
-  const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 260, damping: 18 });
@@ -81,7 +80,6 @@ export function MagneticLink({
 }
 
 export function HeroVisual() {
-  const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -119,7 +117,6 @@ export function MotionCard({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.1, margin: "0px 0px -5% 0px" });
   const pointerX = useMotionValue(0);
@@ -155,7 +152,6 @@ export function MotionCard({
 }
 
 export function KineticMarquee({ text = "BUILD • CREATE • EXPLORE • REPEAT • " }: { text?: string }) {
-  const reduce = useReducedMotion();
   if (reduce) return <div className="kinetic-marquee kinetic-marquee-static">{text.replaceAll("•", "·")}</div>;
   return (
     <div className="kinetic-marquee">
