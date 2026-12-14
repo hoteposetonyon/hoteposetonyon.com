@@ -194,17 +194,30 @@ export default function ThreeHeroScene() {
     };
   }, []);
 
+  React.useEffect(() => {
+    const canvas = containerRef.current?.querySelector("canvas");
+    if (!canvas) return;
+
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      setContextLost(true);
+    };
+    const handleContextRestored = () => setContextLost(false);
+
+    canvas.addEventListener("webglcontextlost", handleContextLost);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored);
+    return () => {
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
+    };
+  }, [webglAvailable]);
+
   const animate = active && !reducedMotion && !contextLost;
   if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
   if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
   return (
     <div ref={containerRef} className="three-hero-scene" aria-hidden="true"
-      onContextLost={(event) => {
-        event.preventDefault();
-        setContextLost(true);
-      }}
-      onContextRestored={() => setContextLost(false)}
       onPointerMove={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         pointer.current.set((event.clientX - rect.left) / rect.width * 2 - 1, -((event.clientY - rect.top) / rect.height * 2 - 1));
