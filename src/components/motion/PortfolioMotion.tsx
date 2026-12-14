@@ -138,7 +138,7 @@ export function MotionCard({
       className={className}
       data-motion-card="true"
       initial={{ opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
-      animate={reduce || isInView ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : { opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
+      animate={isInView ? { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" } : { opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" }}
       onPointerMove={move}
       onPointerLeave={reset}
       whileHover={{ y: -7 }}
@@ -152,7 +152,6 @@ export function MotionCard({
 }
 
 export function KineticMarquee({ text = "BUILD • CREATE • EXPLORE • REPEAT • " }: { text?: string }) {
-  if (reduce) return <div className="kinetic-marquee kinetic-marquee-static">{text.replaceAll("•", "·")}</div>;
   return (
     <div className="kinetic-marquee">
       <span className="sr-only">{text.replaceAll("•", "·")}</span>
