@@ -737,6 +737,8 @@ body,p,li,input,textarea,select,button {
   .mobile-nav a { min-height: 48px; padding-block: 12px; }
   .contact-socials a { min-width: 44px; min-height: 44px; }
   :where(button, a, input, select, textarea) { scroll-margin-block: 16px; }
+  :where(input, select, textarea) { min-height: 44px; }
+  textarea { min-height: 120px; }
 }
 @media (hover: none) and (pointer: coarse) {
   .nav-cta:hover, .button:hover { transform: none; box-shadow: none; }
