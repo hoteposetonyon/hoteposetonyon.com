@@ -86,7 +86,7 @@ export function HeroVisual() {
   const x = useSpring(px, { stiffness: 90, damping: 22 });
   const y = useSpring(py, { stiffness: 90, damping: 22 });
   function move(event: React.PointerEvent<HTMLDivElement>) {
-    if (!ref.current) return;
+    if (event.pointerType !== "mouse" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     px.set((event.clientX - rect.left - rect.width / 2) * 0.025);
     py.set((event.clientY - rect.top - rect.height / 2) * 0.025);
@@ -126,7 +126,7 @@ export function MotionCard({
   const rotateX = useSpring(rotateXRaw, { stiffness: 180, damping: 22 });
   const rotateY = useSpring(rotateYRaw, { stiffness: 180, damping: 22 });
   function move(event: React.PointerEvent<HTMLDivElement>) {
-    if (!ref.current) return;
+    if (event.pointerType !== "mouse" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     pointerX.set((event.clientX - rect.left) / rect.width - 0.5);
     pointerY.set((event.clientY - rect.top) / rect.height - 0.5);
