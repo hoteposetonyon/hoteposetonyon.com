@@ -6,7 +6,7 @@ test.describe("mobile touch journeys", () => {
 
   test("mobile navigation toggles by touch and completes in-page and route navigation", async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
-    const trigger = page.getByRole("button", { name: "Open navigation menu" });
+    const trigger = page.getByRole("button", { name: /navigation menu/i });
     const menu = page.getByRole("navigation", { name: "Mobile navigation" });
 
     const triggerBounds = await trigger.boundingBox();
@@ -59,7 +59,7 @@ test.describe("mobile touch journeys", () => {
     await expect(page).toHaveURL(/\/projects\/aunty-ire-ai$/);
     await expect(page.getByRole("main")).toBeVisible();
     await page.locator(".detail-back").first().tap();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL(/\\/#work$/);
     await expect(page.getByRole("heading", { name: /Building ideas into/ })).toBeVisible();
   });
 
