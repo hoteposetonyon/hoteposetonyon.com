@@ -77,7 +77,13 @@ test("hero 3D scene and transition remain animated regardless of reduced-motion 
 
   // The old kinetic marquee was removed; the current elliptical transition remains present without scroll animation.
   await expect(page.locator(".elliptical-wipe-plane")).toBeVisible();
-  await expect(page.locator(".hero-experience .three-hero-scene canvas")).toBeVisible();
+
+  // Narrow viewports may intentionally use the lightweight fallback when WebGL is unavailable.
+  const renderedScene = page.locator(
+    ".hero-experience .three-hero-scene canvas, .hero-experience .three-hero-scene.three-hero-static",
+  );
+  await expect.poll(() => renderedScene.count()).toBeGreaterThan(0);
+  await expect(renderedScene).toBeVisible();
 });
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
@@ -125,6 +131,8 @@ test("WebGL context loss and restoration toggle the fallback on a live WebGL con
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const canvas = page.locator(".three-hero-scene canvas");
   await expect(canvas).toBeVisible();
+  // Do not dispatch context loss until the app's own renderer lifecycle listeners are attached.
+  await expect(canvas).toHaveAttribute("data-webgl-lifecycle-ready", "true");
   const contextInfo = await canvas.evaluate((element) => {
     const htmlCanvas = element as HTMLCanvasElement;
     const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
