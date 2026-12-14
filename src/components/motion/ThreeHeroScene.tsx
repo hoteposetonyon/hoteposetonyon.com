@@ -200,6 +200,7 @@ export default function ThreeHeroScene() {
     };
     const handleContextRestored = () => setContextLost(false);
 
+    canvas.dataset.webglLifecycleReady = "true";
     canvas.addEventListener("webglcontextlost", handleContextLost);
     canvas.addEventListener("webglcontextrestored", handleContextRestored);
     removeContextListeners.current = () => {
