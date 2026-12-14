@@ -136,7 +136,6 @@ class SceneErrorBoundary extends React.Component<{ onError: () => void; children
 
 export default function ThreeHeroScene() {
   const [active, setActive] = React.useState(false);
-  const [reducedMotion, setReducedMotion] = React.useState(false);
   const [mobile, setMobile] = React.useState(false);
   const [webglAvailable, setWebglAvailable] = React.useState<boolean | null>(null);
   const [contextLost, setContextLost] = React.useState(false);
@@ -145,16 +144,12 @@ export default function ThreeHeroScene() {
   const pointer = React.useRef(new THREE.Vector2(0, 0));
 
   React.useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobileQuery = window.matchMedia("(max-width: 900px), (pointer: coarse)");
-    const updateMotion = () => setReducedMotion(motionQuery.matches);
     const updateMobile = () => {
       const isMobile = mobileQuery.matches;
       setMobile(isMobile);
-      if (motionQuery.matches) setWebglAvailable(false);
     };
-    updateMotion(); updateMobile();
-    motionQuery.addEventListener("change", updateMotion);
+    updateMobile();
     mobileQuery.addEventListener("change", updateMobile);
 
     let observer: IntersectionObserver | undefined;
@@ -176,17 +171,12 @@ export default function ThreeHeroScene() {
     updateScroll();
 
     try {
-      if (motionQuery.matches) {
-        setWebglAvailable(false);
-      } else {
-        const canvas = document.createElement("canvas");
-        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-        setWebglAvailable(Boolean(gl));
-      }
+      const canvas = document.createElement("canvas");
+      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+      setWebglAvailable(Boolean(gl));
     } catch { setWebglAvailable(false); }
 
     return () => {
-      motionQuery.removeEventListener("change", updateMotion);
       mobileQuery.removeEventListener("change", updateMobile);
       observer?.disconnect();
       window.removeEventListener("scroll", updateScroll);
@@ -212,7 +202,7 @@ export default function ThreeHeroScene() {
     };
   }, [webglAvailable]);
 
-  const animate = active && !reducedMotion && !contextLost;
+  const animate = active && !contextLost;
   if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
   if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
