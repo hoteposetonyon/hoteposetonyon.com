@@ -11,7 +11,7 @@ export default function CursorAtmosphere() {
     const update = () => setEnabled(finePointer.matches);
     const move = (event: PointerEvent) => { px.set(event.clientX); py.set(event.clientY); };
     update();
-    if (finePointer.matches && !reduce) window.addEventListener("pointermove", move, { passive: true });
+    if (finePointer.matches) window.addEventListener("pointermove", move, { passive: true });
     finePointer.addEventListener("change", update);
     return () => { window.removeEventListener("pointermove", move); finePointer.removeEventListener("change", update); };
   }, [px, py]);
