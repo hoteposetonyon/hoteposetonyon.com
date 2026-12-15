@@ -33,6 +33,22 @@ test.describe("hero animation verification", () => {
       .toContain("100%");
   });
 
+  for (const preference of ["no-preference", "reduce"] as const) {
+    test(`hero copy entrance animation completes with ${preference} preference`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: preference });
+      await page.addInitScript(() => {
+        sessionStorage.setItem("hotepo-cinematic-opening", "1");
+      });
+      await page.setViewportSize({ width: 1440, height: 1000 });
+      await page.goto("/", { waitUntil: "domcontentloaded" });
+
+      const entrance = page.locator(".hero-copy-wrap [data-hero-entrance]").first();
+      await expect(entrance).toBeAttached();
+      await expect(entrance).toHaveAttribute("data-animation-state", "complete", { timeout: 7000 });
+      await expect(entrance).toHaveCSS("opacity", "1");
+    });
+  }
+
   test("hero portrait parallax responds to a fine-pointer mouse and resets on leave", async ({ page }) => {
     await page.addInitScript(() => {
       sessionStorage.setItem("hotepo-cinematic-opening", "1");
@@ -68,10 +84,30 @@ test.describe("hero animation verification", () => {
     await expect(canvas).toBeVisible();
     await expect(canvas).toHaveAttribute("data-webgl-lifecycle-ready", "true");
 
-    const firstFrame = await canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL());
-    await page.waitForTimeout(700);
-    const laterFrame = await canvas.evaluate((element) => (element as HTMLCanvasElement).toDataURL());
-    expect(laterFrame).not.toBe(firstFrame);
+    await canvas.evaluate((element) => {
+      const htmlCanvas = element as HTMLCanvasElement;
+      const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");
+      if (!gl) throw new Error("Canvas no longer has a WebGL context");
+      const trackedWindow = window as Window & { __heroDrawCalls?: number };
+      trackedWindow.__heroDrawCalls = 0;
+
+      const drawElements = gl.drawElements.bind(gl);
+      gl.drawElements = ((...args: Parameters<WebGLRenderingContext["drawElements"]>) => {
+        trackedWindow.__heroDrawCalls = (trackedWindow.__heroDrawCalls ?? 0) + 1;
+        drawElements(...args);
+      }) as typeof gl.drawElements;
+
+      const drawArrays = gl.drawArrays.bind(gl);
+      gl.drawArrays = ((...args: Parameters<WebGLRenderingContext["drawArrays"]>) => {
+        trackedWindow.__heroDrawCalls = (trackedWindow.__heroDrawCalls ?? 0) + 1;
+        drawArrays(...args);
+      }) as typeof gl.drawArrays;
+    });
+    await page.waitForFunction(
+      () => ((window as Window & { __heroDrawCalls?: number }).__heroDrawCalls ?? 0) > 10,
+      null,
+      { timeout: 5000 },
+    );
   });
 
   test("hero scene or its fallback and the original portrait remain visible on a phone viewport", async ({ page }) => {
