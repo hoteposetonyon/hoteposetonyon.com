@@ -744,3 +744,31 @@ body,p,li,input,textarea,select,button {
   .nav-cta:hover, .button:hover { transform: none; box-shadow: none; }
   .button:active, .nav-cta:active { transform: scale(.98); }
 }
+
+
+/* Deterministic hero-copy entrance: starts hidden in the first rendered frame,
+   then reveals each line in sequence without depending on client hydration. */
+.hero-entrance {
+  opacity: 0;
+  transform: translateY(34px);
+  filter: blur(10px);
+  clip-path: inset(0 0 18% 0);
+  animation-name: hero-copy-entrance;
+  animation-duration: 1.05s;
+  animation-timing-function: cubic-bezier(.22, 1, .36, 1);
+  animation-fill-mode: both;
+}
+@keyframes hero-copy-entrance {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+    filter: blur(10px);
+    clip-path: inset(0 0 18% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
