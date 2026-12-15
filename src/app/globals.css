@@ -772,3 +772,45 @@ body,p,li,input,textarea,select,button {
     clip-path: inset(0 0 0 0);
   }
 }
+
+
+/* Homepage WCAG 2.2 AA text contrast refinements.
+   Keep the existing navy / blue / violet / pink identity; lighten text tones only. */
+:root {
+  --a11y-text: #C7D0E5;
+  --a11y-pink: #FF9AA8;
+  --a11y-blue: #82B1FF;
+  --a11y-violet: #C39AFF;
+}
+.hero .eyebrow,
+.hero .brand-dot,
+#main-content .section-kicker span,
+#main-content .text-link,
+#main-content .status,
+#main-content .card-arrow,
+#main-content .engagement-arrow,
+#main-content .engagement-more,
+#main-content .service-item span,
+#main-content .service-item b,
+#main-content .contact-email {
+  color: var(--a11y-pink);
+}
+.hero .hero-copy,
+.hero .hero-foot,
+#main-content .section-heading p,
+#main-content .body-copy,
+#main-content .engagement p,
+#main-content .card-type,
+#main-content .card-top {
+  color: var(--a11y-text);
+}
+.hero .gradient-text,
+#main-content .gradient-text {
+  background-image: linear-gradient(100deg, var(--a11y-blue), var(--a11y-violet) 52%, var(--a11y-pink));
+}
+.footer { color: var(--a11y-text); }
+.footer i { color: var(--a11y-pink); }
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid #82B1FF;
+  outline-offset: 4px;
+}
