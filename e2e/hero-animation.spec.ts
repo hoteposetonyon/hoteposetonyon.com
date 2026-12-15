@@ -38,6 +38,62 @@ test.describe("hero animation verification", () => {
       await page.emulateMedia({ reducedMotion: preference });
       await page.addInitScript(() => {
         sessionStorage.setItem("hotepo-cinematic-opening", "1");
+
+        type HeroSample = { opacity: number; translateY: number; time: number };
+        const trackedWindow = window as Window & { __heroEntranceSamples?: HeroSample[] };
+        trackedWindow.__heroEntranceSamples = [];
+
+        let target: Element | null = null;
+        const watched = new WeakSet<Element>();
+        const inspect = (node: Node) => {
+          if (!(node instanceof Element)) return;
+          const candidate = node.matches("[data-hero-entrance]")
+            ? node
+            : node.querySelector("[data-hero-entrance]");
+          if (!target && candidate) target = candidate;
+          if (node.childNodes.length) node.childNodes.forEach(inspect);
+        };
+
+        const record = () => {
+          if (!target) return;
+          const style = getComputedStyle(target);
+          const transform = style.transform;
+          const translateY = transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+          trackedWindow.__heroEntranceSamples?.push({
+            opacity: Number(style.opacity),
+            translateY,
+            time: performance.now(),
+          });
+        };
+
+        const beginSampling = () => {
+          if (!target || watched.has(target)) return;
+          watched.add(target);
+          let frames = 0;
+          const sampleFrame = () => {
+            record();
+            frames += 1;
+            if (frames < 180) requestAnimationFrame(sampleFrame);
+          };
+          record();
+          requestAnimationFrame(sampleFrame);
+        };
+
+        const observer = new MutationObserver((records) => {
+          for (const mutation of records) {
+            if (mutation.type === "childList") mutation.addedNodes.forEach(inspect);
+            else if (mutation.type === "attributes") inspect(mutation.target);
+          }
+          beginSampling();
+        });
+        observer.observe(document, {
+          subtree: true,
+          childList: true,
+          attributes: true,
+          attributeFilter: ["data-hero-entrance"],
+        });
+        inspect(document.documentElement);
+        beginSampling();
       });
       await page.setViewportSize({ width: 1440, height: 1000 });
       await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -45,18 +101,24 @@ test.describe("hero animation verification", () => {
       const entrance = page.locator(".hero-copy-wrap [data-hero-entrance]").first();
       await expect(entrance).toBeAttached();
 
-      // Verify the rendered animation itself, not internal callback bookkeeping.
-      // The initial state is translated and transparent; it must visibly reach its final state.
-      const translateY = () => entrance.evaluate((element) => {
-        const transform = getComputedStyle(element).transform;
-        return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
-      });
-      await expect.poll(() => entrance.evaluate((element) => Number(getComputedStyle(element).opacity)), { timeout: 5000 })
-        .toBeLessThan(1);
-      await expect.poll(translateY, { timeout: 5000 }).toBeGreaterThan(0);
-      await expect.poll(() => entrance.evaluate((element) => Number(getComputedStyle(element).opacity)), { timeout: 7000 })
-        .toBeCloseTo(1, 2);
-      await expect.poll(translateY, { timeout: 7000 }).toBeCloseTo(0, 1);
+      // Capture the entrance from its earliest DOM appearance. Waiting until
+      // domcontentloaded before sampling can miss an animation that began during hydration.
+      await expect.poll(() => page.evaluate(() =>
+        (window as Window & { __heroEntranceSamples?: { opacity: number; translateY: number }[] })
+          .__heroEntranceSamples?.length ?? 0
+      ), { timeout: 10000 }).toBeGreaterThan(10);
+
+      const samples = await page.evaluate(() =>
+        (window as Window & { __heroEntranceSamples?: { opacity: number; translateY: number }[] })
+          .__heroEntranceSamples ?? []
+      );
+      const opacities = samples.map((sample) => sample.opacity);
+      const translations = samples.map((sample) => sample.translateY);
+
+      expect(Math.min(...opacities), "hero entrance must be observed below full opacity").toBeLessThan(0.98);
+      expect(Math.max(...opacities), "hero entrance must reach full opacity").toBeGreaterThan(0.99);
+      expect(Math.max(...translations), "hero entrance must begin with a vertical offset").toBeGreaterThan(1);
+      expect(Math.abs(translations[translations.length - 1] ?? Infinity), "hero entrance must settle at its resting position").toBeLessThan(1);
     });
   }
 
