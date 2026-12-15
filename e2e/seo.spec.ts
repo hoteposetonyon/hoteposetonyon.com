@@ -34,6 +34,6 @@ test("booking page exposes page-specific social metadata", async ({ page }) => {
 
 test("writing hub identifies its author", async ({ page }) => {
   await page.goto("/writing");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ideas, stories");
-  await expect(page.getByRole("heading", { level: 2, name: "Hotepo Setonyon" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Thoughts in");
+  await expect(page.locator(".writing-masthead-bottom")).toContainText("HOTEPO SETONYON");
 });
