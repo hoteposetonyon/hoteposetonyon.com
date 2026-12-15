@@ -21,8 +21,9 @@ test.describe("portfolio route and content coverage", () => {
   test("homepage exposes the main content regions and working contact destinations", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("main")).toBeVisible();
-    for (const id of ["work", "websites", "writing", "faq-review", "booking", "contact"]) {
+    for (const id of ["skills", "work", "websites", "writing", "faq-review", "booking", "contact"]) {
       await expect(page.locator(`#${id}`), `homepage section #${id}`).toBeAttached();
+    await expect(page.locator("#skills").getByRole("heading", { level: 2 })).toContainText("multidisciplinary");
     }
 
     await expect(page.locator(".contact-email")).toHaveAttribute("href", /^mailto:/);
@@ -96,6 +97,41 @@ test.describe("portfolio route and content coverage", () => {
     await expect(directLink).toHaveAttribute("href", "https://calendly.com/hoteposetonyon/30min");
     await expect(directLink).toHaveAttribute("target", "_blank");
     await expect(page.getByTitle("Schedule a 30-minute meeting with Hotepo Setonyon using Calendly")).toHaveAttribute("src", "https://calendly.com/hoteposetonyon/30min");
+  });
+
+  for (const engagement of [
+    { slug: "capital-sports", title: "Capital Sports" },
+    { slug: "afretrade", title: "Afretrade" },
+  ]) {
+    test(`experience route renders ${engagement.title}`, async ({ page }) => {
+      await page.goto(`/experience/${engagement.slug}`);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(engagement.title);
+      await expect(page.locator(".detail-panel").first()).toBeVisible();
+      await expect(page.locator(".experience-actions a").first()).toHaveAttribute("target", "_blank");
+    });
+  }
+
+  test("robots and sitemap metadata routes expose the canonical sitemap and portfolio URLs", async ({ request }) => {
+    const robots = await request.get("/robots.txt");
+    expect(robots.ok()).toBeTruthy();
+    const robotsText = await robots.text();
+    expect(robotsText).toContain("User-Agent: *");
+    expect(robotsText).toContain("Sitemap: https://hoteposetonyon.com/sitemap.xml");
+
+    const sitemap = await request.get("/sitemap.xml");
+    expect(sitemap.ok()).toBeTruthy();
+    const sitemapText = await sitemap.text();
+    expect(sitemapText).toContain("https://hoteposetonyon.com/");
+    expect(sitemapText).toContain("https://hoteposetonyon.com/writing");
+    for (const project of projects) {
+      expect(sitemapText).toContain(`https://hoteposetonyon.com/projects/${project.slug}`);
+    }
+  });
+
+  test("generated Open Graph image is served as PNG", async ({ request }) => {
+    const response = await request.get("/opengraph-image");
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()["content-type"]).toContain("image/png");
   });
 
   test("admin reviews route exposes the sign-in gate without exposing a dashboard by default", async ({ page }) => {
