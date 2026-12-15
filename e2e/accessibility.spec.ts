@@ -51,7 +51,7 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 });
 
-test("cinematic preloader remains enabled regardless of reduced-motion preference", async ({ page }) => {
+test("cinematic opening remains enabled regardless of reduced-motion preference", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
