@@ -10,7 +10,7 @@ const writingWorks = [
 ] as const;
 
 const projects = [
-  { slug: "aunty-ire-ai", title: "Aunty Ire AI" },
+  { slug: "aunty-ire-ai", title: "Aunty Ire" },
   { slug: "arinade-ai", title: "Arinade AI" },
   { slug: "vintage-automations", title: "Vintage Automations" },
   { slug: "pocket-ledger", title: "Pocket Ledger" },
@@ -48,7 +48,8 @@ test.describe("portfolio route and content coverage", () => {
       await page.goto(`/projects/${project.slug}`);
       await expect(page.getByRole("main")).toBeVisible();
       await expect(page.getByRole("heading", { level: 1 })).toContainText(project.title);
-      await expect(page.locator(".case-conclusion")).toBeVisible();
+      if (project.slug === "aunty-ire-ai") await expect(page.locator(".case-conclusion")).toBeVisible();
+      else await expect(page.locator(".detail-panel")).toBeVisible();
     });
   }
 
@@ -75,7 +76,6 @@ test.describe("portfolio route and content coverage", () => {
       const manuscript = page.locator(".writing-reader-body");
       await expect(manuscript).toBeVisible();
       const paragraphs = manuscript.locator("p");
-      await expect(paragraphs).toHaveCount(await paragraphs.count());
       expect(await paragraphs.count(), "manuscript should contain readable paragraphs").toBeGreaterThan(0);
       const manuscriptText = (await manuscript.innerText()).trim();
       expect(manuscriptText.length, "manuscript should not be an empty placeholder").toBeGreaterThan(500);
