@@ -2,7 +2,7 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./e2e",
-  testMatch: "**/{accessibility,portfolio-motion,mobile-interactions}.spec.ts",
+  testMatch: "**/{accessibility,portfolio-motion,mobile-interactions,seo,route-coverage}.spec.ts",
   fullyParallel: false,
   workers: 1,
   forbidOnly: Boolean(process.env.CI),
