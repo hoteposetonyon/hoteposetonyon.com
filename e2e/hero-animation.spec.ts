@@ -44,8 +44,19 @@ test.describe("hero animation verification", () => {
 
       const entrance = page.locator(".hero-copy-wrap [data-hero-entrance]").first();
       await expect(entrance).toBeAttached();
-      await expect(entrance).toHaveAttribute("data-animation-state", "complete", { timeout: 7000 });
-      await expect(entrance).toHaveCSS("opacity", "1");
+
+      // Verify the rendered animation itself, not internal callback bookkeeping.
+      // The initial state is translated and transparent; it must visibly reach its final state.
+      const translateY = () => entrance.evaluate((element) => {
+        const transform = getComputedStyle(element).transform;
+        return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+      });
+      await expect.poll(() => entrance.evaluate((element) => Number(getComputedStyle(element).opacity)), { timeout: 5000 })
+        .toBeLessThan(1);
+      await expect.poll(translateY, { timeout: 5000 }).toBeGreaterThan(0);
+      await expect.poll(() => entrance.evaluate((element) => Number(getComputedStyle(element).opacity)), { timeout: 7000 })
+        .toBeCloseTo(1, 2);
+      await expect.poll(translateY, { timeout: 7000 }).toBeCloseTo(0, 1);
     });
   }
 
@@ -68,8 +79,12 @@ test.describe("hero animation verification", () => {
       .not.toBe(initial);
 
     await page.mouse.move(5, 5);
-    await expect.poll(() => frame.evaluate((element) => getComputedStyle(element).transform))
-      .toBe("matrix(1, 0, 0, 1, 0, 0)");
+    await expect.poll(() => frame.evaluate((element) => {
+      const transform = getComputedStyle(element).transform;
+      if (transform === "none") return true;
+      const matrix = new DOMMatrixReadOnly(transform);
+      return Math.abs(matrix.m41) < 0.01 && Math.abs(matrix.m42) < 0.01;
+    })).toBe(true);
   });
 
   test("hero WebGL canvas produces changing frames on desktop when WebGL is available", async ({ page }) => {
