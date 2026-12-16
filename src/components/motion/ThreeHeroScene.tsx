@@ -138,6 +138,7 @@ export default function ThreeHeroScene() {
   const [active, setActive] = React.useState(true);
   const [mobile, setMobile] = React.useState(false);
   const [pageVisible, setPageVisible] = React.useState(true);
+  const [reducedMotion, setReducedMotion] = React.useState(false);
   const [webglAvailable, setWebglAvailable] = React.useState(true);
   const [contextLost, setContextLost] = React.useState(false);
   const scroll = React.useRef(0);
@@ -146,11 +147,15 @@ export default function ThreeHeroScene() {
 
   React.useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 900px), (pointer: coarse)");
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const updateMobile = () => setMobile(mobileQuery.matches);
+    const updateReducedMotion = () => setReducedMotion(motionQuery.matches);
     const updateVisibility = () => setPageVisible(!document.hidden);
     updateMobile();
+    updateReducedMotion();
     updateVisibility();
     mobileQuery.addEventListener("change", updateMobile);
+    motionQuery.addEventListener("change", updateReducedMotion);
     document.addEventListener("visibilitychange", updateVisibility);
 
     let frame = 0;
@@ -167,6 +172,7 @@ export default function ThreeHeroScene() {
 
     return () => {
       mobileQuery.removeEventListener("change", updateMobile);
+      motionQuery.removeEventListener("change", updateReducedMotion);
       document.removeEventListener("visibilitychange", updateVisibility);
       window.removeEventListener("scroll", updateScroll);
       if (frame) window.cancelAnimationFrame(frame);
@@ -213,11 +219,11 @@ export default function ThreeHeroScene() {
   }, []);
 
   // Keep the GPU loop active while the scene is near the viewport and the tab is visible.
-  const animate = active && pageVisible && !contextLost;
+  const animate = active && pageVisible && !contextLost && !reducedMotion;
   if (!webglAvailable) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
   return (
-    <div ref={containerRef} className="three-hero-scene" aria-hidden="true"
+    <div ref={containerRef} className={`three-hero-scene${reducedMotion ? " three-hero-static" : ""}`} aria-hidden="true"
       onPointerMove={(event) => {
         if (mobile || event.pointerType !== "mouse") return;
         const rect = event.currentTarget.getBoundingClientRect();
