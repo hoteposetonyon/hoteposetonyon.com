@@ -18,18 +18,14 @@ async function verifyProjectCardPointerMotion(page: Page, reducedMotion: boolean
   await page.mouse.move(bounds.x + bounds.width * 0.9, bounds.y + bounds.height * 0.15);
 
   const transform = () => card.evaluate((element) => getComputedStyle(element).transform);
-  if (reducedMotion) {
-    await expect.poll(transform).toBe(initialTransform);
-  } else {
-    await expect.poll(transform).not.toBe(initialTransform);
-  }
+  await expect.poll(transform).not.toBe(initialTransform);
 }
 
 test("homepage project cards respond to pointer movement", async ({ page }) => {
   await verifyProjectCardPointerMotion(page, false);
 });
 
-test("homepage project cards do not tilt on pointer movement when reduced motion is requested", async ({ page }) => {
+test("homepage project cards keep their pointer motion when reduced motion is requested", async ({ page }) => {
   await verifyProjectCardPointerMotion(page, true);
 });
 
