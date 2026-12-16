@@ -772,3 +772,70 @@ body,p,li,input,textarea,select,button {
     clip-path: inset(0 0 0 0);
   }
 }
+
+
+/* Motion lifecycle safeguards: keep the existing visual language, but never hide
+   essential content when animation is unavailable or the visitor requests less motion. */
+.kinetic-marquee { position: relative; }
+.kinetic-marquee-track {
+  animation: kinetic-marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+@keyframes kinetic-marquee-scroll {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(-50%,0,0); }
+}
+.kinetic-marquee.is-paused .kinetic-marquee-track { animation-play-state: paused; }
+.kinetic-marquee-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  min-width: 60px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid rgba(170,180,206,.32);
+  border-radius: 999px;
+  background: rgba(9,13,28,.92);
+  color: var(--white);
+  font: 10px var(--font-mono);
+  letter-spacing: .06em;
+  cursor: pointer;
+}
+.kinetic-marquee-toggle:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .hero-entrance {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+  .hero-portrait-frame {
+    clip-path: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .elliptical-wipe-plane {
+    transform: none !important;
+    opacity: .45 !important;
+  }
+  .kinetic-marquee-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+  .cursor-atmosphere { display: none !important; }
+  .motion-progress { transition: none !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
