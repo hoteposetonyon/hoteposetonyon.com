@@ -1,9 +1,8 @@
 "use client";
 import * as React from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { motion, useMotionValue, useSpring } from "motion/react";
 
 export default function CursorAtmosphere() {
-  const reduce = useReducedMotion();
   const [finePointer, setFinePointer] = React.useState(false);
   const px = useMotionValue(-240);
   const py = useMotionValue(-240);
@@ -19,7 +18,7 @@ export default function CursorAtmosphere() {
   }, []);
 
   React.useEffect(() => {
-    if (!finePointer || reduce) return;
+    if (!finePointer) return;
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       px.set(event.clientX);
@@ -27,8 +26,8 @@ export default function CursorAtmosphere() {
     };
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
-  }, [finePointer, reduce, px, py]);
+  }, [finePointer, px, py]);
 
-  if (!finePointer || reduce) return null;
+  if (!finePointer) return null;
   return <motion.div className="cursor-atmosphere" aria-hidden="true" style={{ x, y }} />;
 }
