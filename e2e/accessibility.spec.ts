@@ -91,10 +91,9 @@ test("reduced motion keeps the hero scene static while preserving the visible fa
 
   await expect(page.locator(".cinematic-opening")).toHaveCount(0);
   const scene = page.locator(".hero-experience .three-hero-scene");
-  const fallback = page.locator(".hero-experience .three-hero-scene.three-hero-static, .hero-experience .three-hero-fallback.three-hero-static");
-  await expect.poll(async () => (await scene.count()) + (await fallback.count())).toBeGreaterThan(0);
-  if (await scene.count()) await expect(scene).toBeVisible();
-  else await expect(fallback).toBeVisible();
+  await expect(scene).toBeVisible();
+  await expect(scene).toHaveClass(/three-hero-static/);
+  await expect(scene.locator("canvas")).toBeVisible();
   await expect(page.locator(".hero-portrait-frame img")).toBeVisible();
 
   const dimensions = await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
