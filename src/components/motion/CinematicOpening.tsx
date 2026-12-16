@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 const particles = Array.from({ length: 36 }, (_, index) => ({
   id: index,
@@ -10,17 +10,11 @@ const particles = Array.from({ length: 36 }, (_, index) => ({
   distance: 42 + (index % 6) * 11,
 }));
 
-/** First-visit cinematic opening. It is ornamental and is omitted for reduced-motion users. */
+/** First-visit cinematic opening sequence. */
 export default function CinematicOpening() {
-  const reduce = useReducedMotion();
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
-    if (reduce) {
-      setVisible(false);
-      return;
-    }
-
     let timer: number | undefined;
     try {
       if (sessionStorage.getItem("hotepo-cinematic-opening")) return;
@@ -41,9 +35,8 @@ export default function CinematicOpening() {
     return () => {
       if (timer !== undefined) window.clearTimeout(timer);
     };
-  }, [reduce]);
+  }, []);
 
-  if (reduce) return null;
 
   return (
     <AnimatePresence>
