@@ -15,9 +15,14 @@ import {
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const reduce = useReducedMotion();
-  const scaleX = reduce
-    ? scrollYProgress
-    : useSpring(scrollYProgress, { stiffness: 100, damping: 28, restDelta: 0.001 });
+  // Hooks must be called unconditionally. Keep the spring subscribed in every
+  // render, then select the unsmoothed value when reduced motion is requested.
+  const smoothedScaleX = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 28,
+    restDelta: 0.001,
+  });
+  const scaleX = reduce ? scrollYProgress : smoothedScaleX;
   return <motion.div className="motion-progress" style={{ scaleX }} aria-hidden="true" />;
 }
 
