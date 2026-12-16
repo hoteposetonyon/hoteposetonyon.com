@@ -115,10 +115,17 @@ test.describe("hero animation verification", () => {
       const opacities = samples.map((sample) => sample.opacity);
       const translations = samples.map((sample) => sample.translateY);
 
-      expect(Math.min(...opacities), "hero entrance must be observed below full opacity").toBeLessThan(0.98);
-      expect(Math.max(...opacities), "hero entrance must reach full opacity").toBeGreaterThan(0.99);
-      expect(Math.max(...translations), "hero entrance must begin with a vertical offset").toBeGreaterThan(1);
-      expect(Math.abs(translations[translations.length - 1] ?? Infinity), "hero entrance must settle at its resting position").toBeLessThan(1);
+      expect(Math.max(...opacities), "hero copy must remain visible").toBeGreaterThan(0.99);
+      expect(Math.abs(translations[translations.length - 1] ?? Infinity), "hero copy must settle at its resting position").toBeLessThan(1);
+
+      if (preference === "reduce") {
+        // Reduced-motion preference must not animate the hero entrance.
+        expect(Math.min(...opacities), "reduced motion must not fade the hero copy in").toBeGreaterThan(0.99);
+        expect(Math.max(...translations), "reduced motion must not vertically displace the hero copy").toBeLessThan(1);
+      } else {
+        expect(Math.min(...opacities), "normal motion must visibly animate the hero opacity").toBeLessThan(0.98);
+        expect(Math.max(...translations), "normal motion must begin with a vertical offset").toBeGreaterThan(1);
+      }
     });
   }
 

@@ -137,6 +137,8 @@ class SceneErrorBoundary extends React.Component<{ onError: () => void; children
 export default function ThreeHeroScene() {
   const [active, setActive] = React.useState(false);
   const [mobile, setMobile] = React.useState(false);
+  const [reducedMotion, setReducedMotion] = React.useState(false);
+  const [pageVisible, setPageVisible] = React.useState(true);
   const [webglAvailable, setWebglAvailable] = React.useState<boolean | null>(null);
   const [contextLost, setContextLost] = React.useState(false);
   const scroll = React.useRef(0);
@@ -145,12 +147,16 @@ export default function ThreeHeroScene() {
 
   React.useEffect(() => {
     const mobileQuery = window.matchMedia("(max-width: 900px), (pointer: coarse)");
-    const updateMobile = () => {
-      const isMobile = mobileQuery.matches;
-      setMobile(isMobile);
-    };
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMobile = () => setMobile(mobileQuery.matches);
+    const updateMotion = () => setReducedMotion(motionQuery.matches);
+    const updateVisibility = () => setPageVisible(!document.hidden);
     updateMobile();
+    updateMotion();
+    updateVisibility();
     mobileQuery.addEventListener("change", updateMobile);
+    motionQuery.addEventListener("change", updateMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
 
     let observer: IntersectionObserver | undefined;
     if (containerRef.current && "IntersectionObserver" in window) {
@@ -172,12 +178,15 @@ export default function ThreeHeroScene() {
 
     try {
       const canvas = document.createElement("canvas");
-      const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
+      // Three.js r163+ requires WebGL2; a WebGL1 probe would report a false positive.
+      const gl = canvas.getContext("webgl2");
       setWebglAvailable(Boolean(gl));
     } catch { setWebglAvailable(false); }
 
     return () => {
       mobileQuery.removeEventListener("change", updateMobile);
+      motionQuery.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
       observer?.disconnect();
       window.removeEventListener("scroll", updateScroll);
       if (frame) window.cancelAnimationFrame(frame);
@@ -209,14 +218,18 @@ export default function ThreeHeroScene() {
     };
   }, []);
 
-  const animate = active && !contextLost;
+  // The GPU loop runs only while the scene is near the viewport, the tab is
+  // visible, and the visitor has not requested reduced motion.
+  const animate = active && pageVisible && !reducedMotion && !contextLost;
   if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
   if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
   return (
     <div ref={containerRef} className="three-hero-scene" aria-hidden="true"
       onPointerMove={(event) => {
+        if (reducedMotion || mobile || event.pointerType !== "mouse") return;
         const rect = event.currentTarget.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         pointer.current.set((event.clientX - rect.left) / rect.width * 2 - 1, -((event.clientY - rect.top) / rect.height * 2 - 1));
       }}
       onPointerLeave={() => pointer.current.set(0, 0)}>
