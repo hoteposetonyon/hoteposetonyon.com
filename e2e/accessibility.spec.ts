@@ -7,6 +7,12 @@ test("desktop page has no automatically detected WCAG A/AA violations", async ({
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("main")).toBeVisible();
+  await page.evaluate(async () => {
+    const entrance = document.querySelector(".hero-copy-wrap .hero-entrance");
+    if (entrance) {
+      await Promise.all(entrance.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+    }
+  });
 
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -17,6 +23,12 @@ test("desktop page has no automatically detected WCAG A/AA violations", async ({
 test("mobile navigation works with keyboard and has no detected violations", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.evaluate(async () => {
+    const entrance = document.querySelector(".hero-copy-wrap .hero-entrance");
+    if (entrance) {
+      await Promise.all(entrance.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+    }
+  });
 
   const skipLink = page.getByRole("link", { name: "Skip to content" });
   await page.keyboard.press("Tab");
