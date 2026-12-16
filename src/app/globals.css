@@ -46,7 +46,7 @@ button,a { -webkit-tap-highlight-color: transparent; }
 .gradient-text { color: transparent; background: linear-gradient(100deg,var(--blue),var(--violet) 52%,var(--pink)); -webkit-background-clip: text; background-clip: text; }
 .hero-copy { max-width: 530px; color: var(--muted); font-size: clamp(14px,1.4vw,17px); line-height: 1.85; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.button-primary { border: 0; background: linear-gradient(105deg,var(--blue),var(--violet) 65%,var(--pink)); color: white; }
+.hero .button-primary { border: 0; background: linear-gradient(105deg,#155FE8,#873BFF 65%,#D12D4B); color: white; }
 .button-secondary { border-color: rgba(178,196,236,.34); background: rgba(23,31,53,.45); }
 .button-secondary:hover { border-color: var(--pink); }
 .hero-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); color: #8794B2; font: 9px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
