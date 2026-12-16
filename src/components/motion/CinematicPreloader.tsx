@@ -1,22 +1,16 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 
 /**
  * Optional compact preloader. Kept for explicit use, but never delays content
  * when reduced motion is requested or session storage is unavailable.
  */
 export default function CinematicPreloader() {
-  const reduce = useReducedMotion();
   const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
-    if (reduce) {
-      setVisible(false);
-      return;
-    }
-
     let done: number | undefined;
     try {
       if (sessionStorage.getItem("hotepo-intro-seen")) return;
@@ -36,9 +30,8 @@ export default function CinematicPreloader() {
     return () => {
       if (done !== undefined) window.clearTimeout(done);
     };
-  }, [reduce]);
+  }, []);
 
-  if (reduce) return null;
 
   return (
     <AnimatePresence>
