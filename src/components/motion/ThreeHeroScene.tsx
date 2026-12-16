@@ -175,7 +175,6 @@ export default function ThreeHeroScene() {
     return () => {
       mobileQuery.removeEventListener("change", updateMobile);
       document.removeEventListener("visibilitychange", updateVisibility);
-      observer?.disconnect();
       window.removeEventListener("scroll", updateScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
