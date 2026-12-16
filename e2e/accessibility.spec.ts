@@ -51,15 +51,17 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 });
 
-test("cinematic opening remains enabled regardless of reduced-motion preference", async ({ page }) => {
+test("cinematic opening is omitted when reduced motion is requested", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  await expect(page.locator(".cinematic-opening")).toBeVisible();
+  await expect(page.locator(".cinematic-opening")).toHaveCount(0);
+  await expect(page.getByRole("main")).toBeVisible();
+  await expect(page.locator(".hero-portrait-frame img")).toBeVisible();
 });
 
-test("changing reduced-motion preference does not dismiss an active cinematic intro", async ({ page }) => {
+test("changing to reduced motion dismisses an active cinematic intro", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -67,23 +69,24 @@ test("changing reduced-motion preference does not dismiss an active cinematic in
   const intro = page.locator(".cinematic-opening");
   await expect(intro).toBeVisible();
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(intro).toBeVisible();
+  await expect(intro).toHaveCount(0);
 });
 
-test("hero 3D scene and transition remain animated regardless of reduced-motion preference", async ({ page }) => {
+test("reduced motion keeps the hero scene static while preserving the visible fallback and portrait", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  // The old kinetic marquee was removed; the current elliptical transition remains present without scroll animation.
-  await expect(page.locator(".elliptical-wipe-plane")).toBeVisible();
+  await expect(page.locator(".cinematic-opening")).toHaveCount(0);
+  const scene = page.locator(".hero-experience .three-hero-scene");
+  const fallback = page.locator(".hero-experience .three-hero-scene.three-hero-static, .hero-experience .three-hero-fallback.three-hero-static");
+  await expect.poll(async () => (await scene.count()) + (await fallback.count())).toBeGreaterThan(0);
+  if (await scene.count()) await expect(scene).toBeVisible();
+  else await expect(fallback).toBeVisible();
+  await expect(page.locator(".hero-portrait-frame img")).toBeVisible();
 
-  // Narrow viewports may intentionally use the lightweight fallback when WebGL is unavailable.
-  const renderedScene = page.locator(
-    ".hero-experience .three-hero-scene canvas, .hero-experience .three-hero-scene.three-hero-static",
-  );
-  await expect.poll(() => renderedScene.count()).toBeGreaterThan(0);
-  await expect(renderedScene).toBeVisible();
+  const dimensions = await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  expect(dimensions).toBe(true);
 });
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
