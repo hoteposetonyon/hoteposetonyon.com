@@ -168,3 +168,118 @@ test("WebGL context loss and restoration toggle the fallback on a live WebGL con
   await expect(canvas).toBeVisible();
   test.info().annotations.push({ type: "webgl", description: `Version: ${contextInfo.version}; renderer: ${contextInfo.renderer}` });
 });
+
+
+test("desktop navigation supports forward and reverse keyboard navigation with visible focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const skipLink = page.getByRole("link", { name: "Skip to content" });
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  await expect.poll(() => skipLink.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
+
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: /Hotepo Setonyon/ })).toBeFocused();
+
+  const homeNavLink = page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "Home" });
+  await page.keyboard.press("Tab");
+  await expect(homeNavLink).toBeFocused();
+  const focusStyle = await homeNavLink.evaluate((element) => {
+    const style = window.getComputedStyle(element);
+    return { visible: element.matches(":focus-visible"), outlineStyle: style.outlineStyle, outlineWidth: Number.parseFloat(style.outlineWidth) };
+  });
+  expect(focusStyle.visible).toBe(true);
+  expect(focusStyle.outlineStyle).not.toBe("none");
+  expect(focusStyle.outlineWidth).toBeGreaterThanOrEqual(2);
+
+  const aboutLink = page.getByRole("navigation", { name: "Primary navigation" }).getByRole("link", { name: "About" });
+  for (let index = 0; index < 15; index += 1) {
+    if (await aboutLink.evaluate((element) => document.activeElement === element)) break;
+    await page.keyboard.press("Tab");
+  }
+  await expect(aboutLink).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\\/about$/);
+  await expect(page.getByRole("main")).toBeVisible();
+});
+
+test("keyboard focus remains visible while traversing key portfolio pages", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+
+  for (const path of ["/about", "/writing", "/faq-review", "/book-meeting"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await page.keyboard.press("Tab"); // Skip link
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+
+    let visited = 0;
+    for (let index = 0; index < 24; index += 1) {
+      await page.keyboard.press("Tab");
+      const state = await page.evaluate(() => {
+        const element = document.activeElement;
+        if (!element || element === document.body) return null;
+        const style = window.getComputedStyle(element);
+        return {
+          tag: element.tagName,
+          label: (element as HTMLElement).innerText?.trim().slice(0, 80) || (element as HTMLElement).getAttribute("aria-label") || "",
+          focusVisible: element.matches(":focus-visible"),
+          outlineStyle: style.outlineStyle,
+          outlineWidth: Number.parseFloat(style.outlineWidth),
+        };
+      });
+      if (!state) break;
+      visited += 1;
+      expect(state.focusVisible, `focus-visible state missing on ${path}: ${state.tag} ${state.label}`).toBe(true);
+      expect(state.outlineStyle, `focus outline missing on ${path}: ${state.tag} ${state.label}`).not.toBe("none");
+      expect(state.outlineWidth, `focus outline too thin on ${path}: ${state.tag} ${state.label}`).toBeGreaterThanOrEqual(2);
+    }
+    expect(visited, `expected to traverse interactive controls on ${path}`).toBeGreaterThan(3);
+  }
+});
+
+test("FAQ disclosures and booking form controls are keyboard operable", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/faq-review", { waitUntil: "domcontentloaded" });
+
+  const firstQuestion = page.locator(".faq-item summary").first();
+  await firstQuestion.focus();
+  await expect(firstQuestion).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".faq-item").first()).toHaveAttribute("open", "");
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".faq-item").first()).not.toHaveAttribute("open", "");
+
+  await page.goto("/book-meeting", { waitUntil: "domcontentloaded" });
+  const bookingLink = page.getByRole("link", { name: /Open Calendly booking/i });
+  await expect(bookingLink).toBeVisible();
+  for (let index = 0; index < 30; index += 1) {
+    if (await bookingLink.evaluate((element) => document.activeElement === element)) break;
+    await page.keyboard.press("Tab");
+  }
+  await expect(bookingLink).toBeFocused();
+  await expect.poll(() => bookingLink.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
+});
+
+test("mobile menu keeps keyboard focus managed across open, close, Escape and route changes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const trigger = page.getByRole("button", { name: "Open navigation menu" });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Home" })).toBeFocused();
+
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(trigger).toBeFocused();
+
+  await page.keyboard.press("Enter");
+  const writingLink = menu.getByRole("link", { name: "Writing" });
+  await writingLink.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\\/writing$/);
+  await expect(page.getByRole("main")).toBeVisible();
+  await expect(menu).toBeHidden();
+});
