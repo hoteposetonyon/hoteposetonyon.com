@@ -17,9 +17,16 @@ async function verifyProjectCardPointerMotion(page: Page, reducedMotion: boolean
   await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
   await page.mouse.move(bounds.x + bounds.width * 0.9, bounds.y + bounds.height * 0.15);
 
-  const finalTransform = await expect.poll(
-    () => card.evaluate((element) => getComputedStyle(element).transform),
-  ).toBeDefined().then(() => card.evaluate((element) => getComputedStyle(element).transform));
+  if (reducedMotion) {
+    await expect.poll(
+      () => card.evaluate((element) => getComputedStyle(element).transform),
+    ).toBe(initialTransform);
+  } else {
+    await expect.poll(
+      () => card.evaluate((element) => getComputedStyle(element).transform),
+    ).not.toBe(initialTransform);
+  }
+
 
   if (reducedMotion) {
     expect(finalTransform, "reduced motion must suppress pointer-driven card tilt").toBe(initialTransform);
