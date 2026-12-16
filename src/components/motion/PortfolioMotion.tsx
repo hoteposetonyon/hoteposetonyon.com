@@ -5,7 +5,6 @@ import Image from "next/image";
 import {
   motion,
   useMotionValue,
-  useReducedMotion,
   useTransform,
   useScroll,
   useSpring,
@@ -14,15 +13,12 @@ import {
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
-  const reduce = useReducedMotion();
-  // Hooks must be called unconditionally. Keep the spring subscribed in every
-  // render, then select the unsmoothed value when reduced motion is requested.
   const smoothedScaleX = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 28,
     restDelta: 0.001,
   });
-  const scaleX = reduce ? scrollYProgress : smoothedScaleX;
+  const scaleX = smoothedScaleX;
   return <motion.div className="motion-progress" style={{ scaleX }} aria-hidden="true" />;
 }
 
@@ -35,7 +31,6 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.12, margin: "0px 0px -6% 0px" });
   const visible = { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" };
@@ -46,9 +41,9 @@ export function Reveal({
       ref={ref}
       className={className}
       data-motion-reveal="true"
-      initial={reduce ? false : hidden}
-      animate={reduce || isInView ? visible : hidden}
-      transition={{ duration: reduce ? 0 : 0.86, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={hidden}
+      animate={isInView ? visible : hidden}
+      transition={{ duration: 0.86, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
@@ -64,14 +59,13 @@ export function MagneticLink({
   className?: string;
   href: string;
 }) {
-  const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const sx = useSpring(x, { stiffness: 260, damping: 18 });
   const sy = useSpring(y, { stiffness: 260, damping: 18 });
 
   function move(event: React.PointerEvent<HTMLAnchorElement>) {
-    if (reduce || event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse") return;
     const rect = event.currentTarget.getBoundingClientRect();
     x.set((event.clientX - rect.left - rect.width / 2) * 0.13);
     y.set((event.clientY - rect.top - rect.height / 2) * 0.18);
@@ -82,11 +76,11 @@ export function MagneticLink({
     <motion.a
       href={href}
       className={className}
-      style={reduce ? undefined : { x: sx, y: sy }}
+      style={{ x: sx, y: sy }}
       onPointerMove={move}
       onPointerLeave={reset}
       onFocus={reset}
-      whileTap={reduce ? undefined : { scale: 0.97 }}
+      whileTap={{ scale: 0.97 }}
     >
       {children}
     </motion.a>
@@ -94,7 +88,6 @@ export function MagneticLink({
 }
 
 export function HeroVisual() {
-  const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -102,7 +95,7 @@ export function HeroVisual() {
   const y = useSpring(py, { stiffness: 90, damping: 22 });
 
   function move(event: React.PointerEvent<HTMLDivElement>) {
-    if (reduce || event.pointerType !== "mouse" || !ref.current) return;
+    if (event.pointerType !== "mouse" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     px.set((event.clientX - rect.left - rect.width / 2) * 0.025);
     py.set((event.clientY - rect.top - rect.height / 2) * 0.025);
@@ -111,7 +104,7 @@ export function HeroVisual() {
 
   return (
     <div ref={ref} className="hero-visual-motion hero-portrait-motion" onPointerMove={move} onPointerLeave={reset}>
-      <motion.div className="hero-portrait-frame" style={reduce ? undefined : { x, y }}>
+      <motion.div className="hero-portrait-frame" style={{ x, y }}>
         <Image
           src="/images/hero-upload/file_000000001e9481f4b0074a3a7f0a5ba2.png"
           alt="Portrait of Hotepo Setonyon wearing a burgundy hoodie"
@@ -134,7 +127,6 @@ export function MotionCard({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.1, margin: "0px 0px -5% 0px" });
   const pointerX = useMotionValue(0);
@@ -147,7 +139,7 @@ export function MotionCard({
   const hidden = { opacity: 0, y: 38, scale: 0.975, filter: "blur(5px)" };
 
   function move(event: React.PointerEvent<HTMLDivElement>) {
-    if (reduce || event.pointerType !== "mouse" || !ref.current) return;
+    if (event.pointerType !== "mouse" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     pointerX.set((event.clientX - rect.left) / rect.width - 0.5);
@@ -160,14 +152,14 @@ export function MotionCard({
       ref={ref}
       className={className}
       data-motion-card="true"
-      initial={reduce ? false : hidden}
-      animate={reduce || isInView ? visible : hidden}
+      initial={hidden}
+      animate={isInView ? visible : hidden}
       onPointerMove={move}
       onPointerLeave={reset}
-      whileHover={reduce ? undefined : { y: -7 }}
-      whileTap={reduce ? undefined : { scale: 0.975, y: -2 }}
-      transition={{ duration: reduce ? 0 : 0.82, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1], scale: { type: "spring", stiffness: 260, damping: 22 } }}
-      style={reduce ? undefined : { transformPerspective: 900, rotateX, rotateY }}
+      whileHover={{ y: -7 }}
+      whileTap={{ scale: 0.975, y: -2 }}
+      transition={{ duration: 0.82, delay, ease: [0.22, 1, 0.36, 1], scale: { type: "spring", stiffness: 260, damping: 22 } }}
+      style={{ transformPerspective: 900, rotateX, rotateY }}
     >
       {children}
     </motion.div>
@@ -175,12 +167,7 @@ export function MotionCard({
 }
 
 export function KineticMarquee({ text = "BUILD • CREATE • EXPLORE • REPEAT • " }: { text?: string }) {
-  const reduce = useReducedMotion();
   const [paused, setPaused] = React.useState(false);
-
-  if (reduce) {
-    return <div className="kinetic-marquee kinetic-marquee-static">{text.replaceAll("•", "·")}</div>;
-  }
 
   return (
     <div className={`kinetic-marquee${paused ? " is-paused" : ""}`}>
