@@ -126,6 +126,12 @@ test.describe("mobile touch journeys", () => {
       await page.setViewportSize(viewport);
       for (const path of ["/", "/about", "/writing", "/faq-review", "/book-meeting"]) {
         await page.goto(path, { waitUntil: "domcontentloaded" });
+        await page.evaluate(async () => {
+          const entrance = document.querySelector(".hero-copy-wrap .hero-entrance");
+          if (entrance) {
+            await Promise.all(entrance.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+          }
+        });
         await expect(page.getByRole("main")).toBeVisible();
         const dimensions = await page.evaluate(() => ({
           viewport: document.documentElement.clientWidth,
