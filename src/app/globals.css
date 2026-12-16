@@ -807,35 +807,4 @@ body,p,li,input,textarea,select,button {
   outline: 3px solid var(--cyan);
   outline-offset: 3px;
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto !important; }
-  .hero-entrance {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-    animation: none !important;
-  }
-  .hero-portrait-frame {
-    clip-path: none !important;
-    animation: none !important;
-    transform: none !important;
-  }
-  .elliptical-wipe-plane {
-    transform: none !important;
-    opacity: .45 !important;
-  }
-  .kinetic-marquee-track {
-    animation: none !important;
-    transform: none !important;
-    will-change: auto;
-  }
-  .cursor-atmosphere { display: none !important; }
-  .motion-progress { transition: none !important; }
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-}
+
