@@ -116,7 +116,18 @@ test.describe("hero animation verification", () => {
       const translations = samples.map((sample) => sample.translateY);
 
       expect(Math.max(...opacities), "hero copy must remain visible").toBeGreaterThan(0.99);
-      expect(Math.abs(translations[translations.length - 1] ?? Infinity), "hero copy must settle at its resting position").toBeLessThan(1);
+
+      // Wait for the browser's actual CSSAnimation lifecycle; Firefox can
+      // retain a fractional transform briefly after a fixed RAF sample window.
+      await expect.poll(() => entrance.evaluate((element) => {
+        const animations = element.getAnimations();
+        return animations.length > 0 && animations.every((animation) => animation.playState === "finished");
+      }), { timeout: 10000 }).toBe(true);
+      const restingTransform = await entrance.evaluate((element) => {
+        const transform = getComputedStyle(element).transform;
+        return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+      });
+      expect(Math.abs(restingTransform), "hero copy must settle at its resting position").toBeLessThan(1);
 
       // Full visual motion is intentional for both operating-system preferences.
       expect(Math.min(...opacities), "hero copy must visibly animate its opacity").toBeLessThan(0.98);
