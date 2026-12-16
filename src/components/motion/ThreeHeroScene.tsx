@@ -138,7 +138,7 @@ export default function ThreeHeroScene() {
   const [active, setActive] = React.useState(true);
   const [mobile, setMobile] = React.useState(false);
   const [pageVisible, setPageVisible] = React.useState(true);
-  const [webglAvailable, setWebglAvailable] = React.useState<boolean | null>(null);
+  const [webglAvailable, setWebglAvailable] = React.useState(true);
   const [contextLost, setContextLost] = React.useState(false);
   const scroll = React.useRef(0);
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -165,13 +165,6 @@ export default function ThreeHeroScene() {
     window.addEventListener("scroll", updateScroll, { passive: true });
     updateScroll();
 
-    try {
-      const canvas = document.createElement("canvas");
-      // Three.js r163+ requires WebGL2; a WebGL1 probe would report a false positive.
-      const gl = canvas.getContext("webgl2");
-      setWebglAvailable(Boolean(gl));
-    } catch { setWebglAvailable(false); }
-
     return () => {
       mobileQuery.removeEventListener("change", updateMobile);
       document.removeEventListener("visibilitychange", updateVisibility);
@@ -192,7 +185,7 @@ export default function ThreeHeroScene() {
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [webglAvailable]);
+  }, []);
 
   const removeContextListeners = React.useRef<(() => void) | null>(null);
 
@@ -221,8 +214,7 @@ export default function ThreeHeroScene() {
 
   // Keep the GPU loop active while the scene is near the viewport and the tab is visible.
   const animate = active && pageVisible && !contextLost;
-  if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
-  if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
+  if (!webglAvailable) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
   return (
     <div ref={containerRef} className="three-hero-scene" aria-hidden="true"
