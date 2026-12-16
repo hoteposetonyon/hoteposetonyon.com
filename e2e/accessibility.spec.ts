@@ -251,10 +251,13 @@ test("FAQ disclosures and booking form controls are keyboard operable", async ({
 
   await page.goto("/book-meeting", { waitUntil: "domcontentloaded" });
   const bookingLink = page.getByRole("link", { name: /Open Calendly booking/i });
-  await bookingLink.focus();
+  await expect(bookingLink).toBeVisible();
+  for (let index = 0; index < 30; index += 1) {
+    if (await bookingLink.evaluate((element) => document.activeElement === element)) break;
+    await page.keyboard.press("Tab");
+  }
   await expect(bookingLink).toBeFocused();
   await expect.poll(() => bookingLink.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
-  await expect(bookingLink).toBeVisible();
 });
 
 test("mobile menu keeps keyboard focus managed across open, close, Escape and route changes", async ({ page }) => {
