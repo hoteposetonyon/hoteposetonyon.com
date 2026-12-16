@@ -1,11 +1,10 @@
 "use client";
 
 import * as React from "react";
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 
-/** Scroll-driven elliptical colour-plane transition; remains static for reduced-motion visitors. */
+/** Scroll-driven elliptical colour-plane transition. */
 export default function EllipticalWipe() {
-  const reduce = useReducedMotion();
   const ref = React.useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -19,7 +18,7 @@ export default function EllipticalWipe() {
     <div ref={ref} className="elliptical-wipe-track" aria-hidden="true">
       <motion.div
         className="elliptical-wipe-plane"
-        style={reduce ? { y: 0, scale: 1, opacity: 0.45 } : { y, scale, opacity }}
+        style={{ y, scale, opacity }}
       />
     </div>
   );
