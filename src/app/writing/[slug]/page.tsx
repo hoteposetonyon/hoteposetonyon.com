@@ -58,7 +58,7 @@ export default async function WritingReaderPage({ params }: PageProps) {
     notFound();
   }
 
-  const paragraphs = manuscript.trim().split(/\r?\n\s*\r?\n/).filter(Boolean);
+  const paragraphs = manuscript.trim().split(/\r?\n\s*\r?\n/).filter(Boolean).map((paragraph) => paragraph.replace(/\s*\r?\n\s*/g, " ").trim());
   const wordCount = manuscript.trim().split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
   const workIndex = writingWorks.findIndex((item) => item.slug === slug);
