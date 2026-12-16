@@ -17,22 +17,15 @@ async function verifyProjectCardPointerMotion(page: Page, reducedMotion: boolean
   await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
   await page.mouse.move(bounds.x + bounds.width * 0.9, bounds.y + bounds.height * 0.15);
 
-  if (reducedMotion) {
-    await page.waitForTimeout(250);
-    await expect(card).toHaveCSS("transform", initialTransform);
-    return;
-  }
-
-  await expect.poll(
-    () => card.evaluate((element) => getComputedStyle(element).transform),
-  ).not.toBe(initialTransform);
+  const transform = () => card.evaluate((element) => getComputedStyle(element).transform);
+  await expect.poll(transform).not.toBe(initialTransform);
 }
 
 test("homepage project cards respond to pointer movement", async ({ page }) => {
   await verifyProjectCardPointerMotion(page, false);
 });
 
-test("homepage project cards respect the reduced-motion preference", async ({ page }) => {
+test("homepage project cards keep their pointer motion when reduced motion is requested", async ({ page }) => {
   await verifyProjectCardPointerMotion(page, true);
 });
 

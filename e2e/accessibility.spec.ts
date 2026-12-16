@@ -7,6 +7,12 @@ test("desktop page has no automatically detected WCAG A/AA violations", async ({
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("main")).toBeVisible();
+  await page.evaluate(async () => {
+    const entrance = document.querySelector(".hero-copy-wrap .hero-entrance");
+    if (entrance) {
+      await Promise.all(entrance.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+    }
+  });
 
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -17,6 +23,12 @@ test("desktop page has no automatically detected WCAG A/AA violations", async ({
 test("mobile navigation works with keyboard and has no detected violations", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.evaluate(async () => {
+    const entrance = document.querySelector(".hero-copy-wrap .hero-entrance");
+    if (entrance) {
+      await Promise.all(entrance.getAnimations().map((animation) => animation.finished.catch(() => undefined)));
+    }
+  });
 
   const skipLink = page.getByRole("link", { name: "Skip to content" });
   await page.keyboard.press("Tab");
@@ -51,15 +63,17 @@ test("mobile navigation works with keyboard and has no detected violations", asy
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
 });
 
-test("reduced motion prevents the cinematic preloader on initial load", async ({ page }) => {
+test("cinematic opening is omitted when reduced motion is requested", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
   await expect(page.locator(".cinematic-opening")).toHaveCount(0);
+  await expect(page.getByRole("main")).toBeVisible();
+  await expect(page.locator(".hero-portrait-frame img")).toBeVisible();
 });
 
-test("enabling reduced motion dismisses an intro that is already running", async ({ page }) => {
+test("changing to reduced motion dismisses an active cinematic intro", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -70,15 +84,20 @@ test("enabling reduced motion dismisses an intro that is already running", async
   await expect(intro).toHaveCount(0);
 });
 
-test("reduced motion keeps the current transition static and uses the static 3D fallback", async ({ page }) => {
+test("reduced motion keeps the hero scene static while preserving the visible fallback and portrait", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  // The old kinetic marquee was removed; the current elliptical transition remains present without scroll animation.
-  await expect(page.locator(".elliptical-wipe-plane")).toBeVisible();
-  await expect(page.locator(".hero-experience .three-hero-fallback.three-hero-static")).toBeVisible();
-  await expect(page.locator(".hero-experience .three-hero-scene canvas")).toHaveCount(0);
+  await expect(page.locator(".cinematic-opening")).toHaveCount(0);
+  const scene = page.locator(".hero-experience .three-hero-scene");
+  await expect(scene).toBeVisible();
+  await expect(scene).toHaveClass(/three-hero-static/);
+  await expect(scene.locator("canvas")).toBeVisible();
+  await expect(page.locator(".hero-portrait-frame img")).toBeVisible();
+
+  const dimensions = await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  expect(dimensions).toBe(true);
 });
 
 test("responsive navigation has no horizontal overflow across phone, tablet and desktop widths", async ({ page }) => {
@@ -126,6 +145,8 @@ test("WebGL context loss and restoration toggle the fallback on a live WebGL con
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const canvas = page.locator(".three-hero-scene canvas");
   await expect(canvas).toBeVisible();
+  // Do not dispatch context loss until the app's own renderer lifecycle listeners are attached.
+  await expect(canvas).toHaveAttribute("data-webgl-lifecycle-ready", "true");
   const contextInfo = await canvas.evaluate((element) => {
     const htmlCanvas = element as HTMLCanvasElement;
     const gl = htmlCanvas.getContext("webgl2") || htmlCanvas.getContext("webgl");

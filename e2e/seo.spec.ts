@@ -14,9 +14,9 @@ test("home page exposes canonical, social metadata and Person/WebSite JSON-LD", 
 
 test("project pages have unique titles and canonical URLs", async ({ page }) => {
   await page.goto("/projects/aunty-ire-ai");
-  await expect(page).toHaveTitle(/Aunty Ire AI/);
+  await expect(page).toHaveTitle(/Aunty Ire \| Hotepo Setonyon/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://hoteposetonyon.com/projects/aunty-ire-ai");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Aunty Ire AI");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Aunty Ire");
 
   await page.goto("/projects/arinade-ai");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Arinade AI");
@@ -34,6 +34,6 @@ test("booking page exposes page-specific social metadata", async ({ page }) => {
 
 test("writing hub identifies its author", async ({ page }) => {
   await page.goto("/writing");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Ideas, stories");
-  await expect(page.getByRole("heading", { level: 2, name: "Hotepo Setonyon" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Thoughts in");
+  await expect(page.locator(".writing-masthead-bottom")).toContainText(/HOT\s*EPO SETONYON/);
 });

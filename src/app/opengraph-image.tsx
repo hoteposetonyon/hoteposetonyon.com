@@ -20,9 +20,9 @@ export default function OpenGraphImage() {
           {site.name}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 980 }}>
-          <div style={{ fontSize: 64, lineHeight: 1.08, fontWeight: 800, letterSpacing: -3 }}>
+          <span style={{ fontSize: 64, lineHeight: 1.08, fontWeight: 800, letterSpacing: -3 }}>
             Building ideas into <span style={{ color: "#FF7183" }}>digital products</span> &amp; creative experiences.
-          </div>
+          </span>
           <div style={{ fontSize: 26, color: "#AAB4CE" }}>{site.title}</div>
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 19, color: "#AAB4CE" }}>

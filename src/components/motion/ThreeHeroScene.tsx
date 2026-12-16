@@ -135,33 +135,28 @@ class SceneErrorBoundary extends React.Component<{ onError: () => void; children
 }
 
 export default function ThreeHeroScene() {
-  const [active, setActive] = React.useState(false);
-  const [reducedMotion, setReducedMotion] = React.useState(false);
+  const [active, setActive] = React.useState(true);
   const [mobile, setMobile] = React.useState(false);
-  const [webglAvailable, setWebglAvailable] = React.useState<boolean | null>(null);
+  const [pageVisible, setPageVisible] = React.useState(true);
+  const [reducedMotion, setReducedMotion] = React.useState(false);
+  const [webglAvailable, setWebglAvailable] = React.useState(true);
   const [contextLost, setContextLost] = React.useState(false);
   const scroll = React.useRef(0);
   const containerRef = React.useRef<HTMLDivElement>(null);
   const pointer = React.useRef(new THREE.Vector2(0, 0));
 
   React.useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobileQuery = window.matchMedia("(max-width: 900px), (pointer: coarse)");
-    const updateMotion = () => setReducedMotion(motionQuery.matches);
-    const updateMobile = () => {
-      const isMobile = mobileQuery.matches;
-      setMobile(isMobile);
-      if (motionQuery.matches) setWebglAvailable(false);
-    };
-    updateMotion(); updateMobile();
-    motionQuery.addEventListener("change", updateMotion);
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMobile = () => setMobile(mobileQuery.matches);
+    const updateReducedMotion = () => setReducedMotion(motionQuery.matches);
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    updateMobile();
+    updateReducedMotion();
+    updateVisibility();
     mobileQuery.addEventListener("change", updateMobile);
-
-    let observer: IntersectionObserver | undefined;
-    if (containerRef.current && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { rootMargin: "120px" });
-      observer.observe(containerRef.current);
-    } else setActive(true);
+    motionQuery.addEventListener("change", updateReducedMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
 
     let frame = 0;
     const updateScroll = () => {
@@ -175,51 +170,64 @@ export default function ThreeHeroScene() {
     window.addEventListener("scroll", updateScroll, { passive: true });
     updateScroll();
 
-    try {
-      if (motionQuery.matches) {
-        setWebglAvailable(false);
-      } else {
-        const canvas = document.createElement("canvas");
-        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-        setWebglAvailable(Boolean(gl));
-      }
-    } catch { setWebglAvailable(false); }
-
     return () => {
-      motionQuery.removeEventListener("change", updateMotion);
       mobileQuery.removeEventListener("change", updateMobile);
-      observer?.disconnect();
+      motionQuery.removeEventListener("change", updateReducedMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
       window.removeEventListener("scroll", updateScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
 
   React.useEffect(() => {
-    const canvas = containerRef.current?.querySelector("canvas");
-    if (!canvas) return;
+    const node = containerRef.current;
+    if (!node || !("IntersectionObserver" in window)) {
+      setActive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setActive(entry.isIntersecting),
+      { rootMargin: "160px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
+  const removeContextListeners = React.useRef<(() => void) | null>(null);
+
+  React.useEffect(() => () => {
+    removeContextListeners.current?.();
+    removeContextListeners.current = null;
+  }, []);
+
+  const handleCanvasCreated = React.useCallback(({ gl }: { gl: THREE.WebGLRenderer }) => {
+    removeContextListeners.current?.();
+    const canvas = gl.domElement;
     const handleContextLost = (event: Event) => {
       event.preventDefault();
       setContextLost(true);
     };
     const handleContextRestored = () => setContextLost(false);
 
+    canvas.dataset.webglLifecycleReady = "true";
     canvas.addEventListener("webglcontextlost", handleContextLost);
     canvas.addEventListener("webglcontextrestored", handleContextRestored);
-    return () => {
+    removeContextListeners.current = () => {
       canvas.removeEventListener("webglcontextlost", handleContextLost);
       canvas.removeEventListener("webglcontextrestored", handleContextRestored);
     };
-  }, [webglAvailable]);
+  }, []);
 
-  const animate = active && !reducedMotion && !contextLost;
-  if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
-  if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
+  // Keep the GPU loop active while the scene is near the viewport and the tab is visible.
+  const animate = active && pageVisible && !contextLost && !reducedMotion;
+  if (!webglAvailable) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
 
   return (
-    <div ref={containerRef} className="three-hero-scene" aria-hidden="true"
+    <div ref={containerRef} className={`three-hero-scene${reducedMotion ? " three-hero-static" : ""}`} aria-hidden="true"
       onPointerMove={(event) => {
+        if (mobile || event.pointerType !== "mouse") return;
         const rect = event.currentTarget.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         pointer.current.set((event.clientX - rect.left) / rect.width * 2 - 1, -((event.clientY - rect.top) / rect.height * 2 - 1));
       }}
       onPointerLeave={() => pointer.current.set(0, 0)}>
@@ -229,8 +237,8 @@ export default function ThreeHeroScene() {
           frameloop={animate ? "always" : "demand"}
           camera={{ position: [0, 0, 7.2], fov: 42 }}
           dpr={mobile ? 1 : [1, 1.25]}
-          gl={{ alpha: true, antialias: !mobile, powerPreference: "low-power", failIfMajorPerformanceCaveat: mobile }}
-          onCreated={() => {}}>
+          gl={{ alpha: true, antialias: !mobile, powerPreference: "low-power", failIfMajorPerformanceCaveat: false }}
+          onCreated={handleCanvasCreated}>
           <React.Suspense fallback={null}><SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} /></React.Suspense>
         </Canvas>
       </SceneErrorBoundary>
