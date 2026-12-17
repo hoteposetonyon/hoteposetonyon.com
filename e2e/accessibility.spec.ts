@@ -175,14 +175,14 @@ test("all six writing readers reflow wrapped prose and retain editorial structur
   ];
 
   for (const slug of works) {
-    await page.goto(\`/writing/\${slug}\`, { waitUntil: "domcontentloaded" });
+    await page.goto(`/writing/${slug}`, { waitUntil: "domcontentloaded" });
     const reader = page.locator(".writing-reader-body");
     await expect(reader).toBeVisible();
 
     const proseHasHardWraps = await reader
       .locator("p:not(.writing-reader-preserve-breaks)")
       .evaluateAll((paragraphs) => paragraphs.some((paragraph) => paragraph.textContent?.includes("\n")));
-    expect(proseHasHardWraps, \`hard-wrapped prose remains in \${slug}\`).toBe(false);
+    expect(proseHasHardWraps, `hard-wrapped prose remains in ${slug}`).toBe(false);
   }
 
   await page.goto("/writing/evolution-of-advertising", { waitUntil: "domcontentloaded" });
