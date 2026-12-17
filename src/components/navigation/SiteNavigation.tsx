@@ -19,8 +19,12 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   // Running this on the initial closed render steals the first Tab press
   // from the page's skip link.
   const wasOpenRef = React.useRef(false);
+  const restoreTriggerFocusRef = React.useRef(true);
   React.useLayoutEffect(() => {
-    if (wasOpenRef.current && !open) triggerRef.current?.focus();
+    if (wasOpenRef.current && !open && restoreTriggerFocusRef.current) {
+      triggerRef.current?.focus();
+    }
+    restoreTriggerFocusRef.current = true;
     wasOpenRef.current = open;
   }, [open]);
 
@@ -45,6 +49,9 @@ export default function SiteNavigation({ items }: { items: NavigationItem[] }) {
   const navigateFromMenu = (event: React.MouseEvent<HTMLAnchorElement>) => {
     const href = event.currentTarget.getAttribute("href");
     if (!href?.startsWith("#")) {
+      // A route navigation will replace the page. Do not move focus back to
+      // the old menu trigger immediately before navigation.
+      restoreTriggerFocusRef.current = false;
       closeMenu();
       return;
     }
