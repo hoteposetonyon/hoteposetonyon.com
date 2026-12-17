@@ -231,5 +231,5 @@ test("writing portfolio renders source tables and keeps citation systems distinc
   await expect(advertisingReferences.last()).toContainText("Tungate");
 
   await page.goto("/writing/nigerian-youths-political-apathy", { waitUntil: "domcontentloaded" });
-  await expect(page.locator(".writing-reader-reference-entry").count()).resolves.toBeGreaterThan(8);
+  await expect(page.locator(".writing-reader-reference-entry")).toHaveCount(12);
 });
