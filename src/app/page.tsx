@@ -177,7 +177,7 @@ export default function HomePage() {
             <Reveal className="section-heading"><h2>Let&apos;s make something <span className="gradient-text">meaningful.</span></h2><p>Have a project, opportunity or idea worth exploring? Get in touch.</p></Reveal>
             <Reveal>
               <a className="contact-email" href={`mailto:${site.email}`}>{site.email} ↗</a>
-              <nav className="contact-socials" aria-label="Social media links">
+              <nav className="contact-socials" aria-label="Social and support links">
                 <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.5 9h3.4v11H3.5zm5.5 0h3.3v1.5h.1A3.6 3.6 0 0 1 15.7 8c3.5 0 4.2 2.3 4.2 5.2V20h-3.5v-6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20H9z"/></svg>
                 </a>
@@ -186,6 +186,9 @@ export default function HomePage() {
                 </a>
                 <a href={site.social.substack} target="_blank" rel="noopener noreferrer" aria-label="Substack">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v2H3zm0 4h18v2H3zm0 4h18v1.7l-9 6.3-9-6.3z"/></svg>
+                </a>
+                <a href={site.social.helpbnk} target="_blank" rel="noopener noreferrer" aria-label="HelpBnk">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 8v1.5h19V8L12 3ZM5 11h2v6H5zm6 0h2v6h-2zm6 0h2v6h-2zM3 18.5h18V21H3z"/></svg>
                 </a>
               </nav>
             </Reveal>
