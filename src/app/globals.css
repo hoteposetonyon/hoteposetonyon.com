@@ -868,3 +868,7 @@ body,p,li,input,textarea,select,button {
     clip-path: none !important;
   }
 }
+
+html[data-cinematic-opening-hidden="true"] .cinematic-opening {
+  display: none !important;
+}

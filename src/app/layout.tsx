@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { site } from "@/lib/site";
 import CursorAtmosphere from "@/components/motion/CursorAtmosphere";
@@ -34,7 +35,19 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><a className="skip-link" href="#main-content">Skip to content</a><CursorAtmosphere /><StructuredData />{children}</body>
+      <body>
+        <Script
+          id="cinematic-opening-bootstrap"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: 'try { if (sessionStorage.getItem("hotepo-cinematic-opening") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.dataset.cinematicOpeningHidden = "true"; } catch { document.documentElement.dataset.cinematicOpeningHidden = "true"; }',
+          }}
+        />
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <CursorAtmosphere />
+        <StructuredData />
+        {children}
+      </body>
     </html>
   );
 }

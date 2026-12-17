@@ -27,29 +27,36 @@ export default function CinematicOpening() {
     const syncPreference = () => {
       if (query.matches) {
         if (timer !== undefined) window.clearTimeout(timer);
+        document.documentElement.dataset.cinematicOpeningHidden = "true";
         setVisible(false);
         return;
       }
 
+      let alreadySeen = false;
       try {
-        if (window.sessionStorage.getItem(STORAGE_KEY)) {
-          setVisible(false);
-          return;
-        }
-
-        setVisible(true);
-        if (timer !== undefined) window.clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          setVisible(false);
-          try {
-            window.sessionStorage.setItem(STORAGE_KEY, "1");
-          } catch {
-            // The intro is decorative; storage restrictions must not block it.
-          }
-        }, 2100);
+        alreadySeen = Boolean(window.sessionStorage.getItem(STORAGE_KEY));
       } catch {
-        setVisible(false);
+        // A storage restriction should not prevent the first-visit intro.
       }
+
+      if (alreadySeen) {
+        document.documentElement.dataset.cinematicOpeningHidden = "true";
+        setVisible(false);
+        return;
+      }
+
+      delete document.documentElement.dataset.cinematicOpeningHidden;
+      setVisible(true);
+      if (timer !== undefined) window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        setVisible(false);
+        document.documentElement.dataset.cinematicOpeningHidden = "true";
+        try {
+          window.sessionStorage.setItem(STORAGE_KEY, "1");
+        } catch {
+          // The intro is decorative; storage restrictions must not block it.
+        }
+      }, 2100);
     };
 
     syncPreference();
