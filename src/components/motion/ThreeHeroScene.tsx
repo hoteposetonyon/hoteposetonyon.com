@@ -189,7 +189,7 @@ class SceneErrorBoundary extends React.Component<{
 
 function StaticScene({ state = "fallback" }: { state?: "fallback" | "static" }) {
   return (
-    <div className="three-hero-scene three-hero-static" data-render-mode={state} aria-hidden="true">
+    <div className="three-hero-scene three-hero-fallback three-hero-static" data-render-mode={state} aria-hidden="true">
       <span />
     </div>
   );
@@ -278,7 +278,7 @@ export default function ThreeHeroScene() {
           camera={{ position: [0, 0, 7.2], fov: 42 }}
           dpr={mobile ? 1 : [1, 1.25]}
           gl={{ alpha: true, antialias: !mobile, powerPreference: "low-power" }}
-          fallback={<div className="three-hero-static three-hero-canvas-fallback"><span /></div>}
+          fallback={<div className="three-hero-fallback three-hero-static three-hero-canvas-fallback"><span /></div>}
           onCreated={({ gl, invalidate }) => {
             const canvas = gl.domElement;
             const handleContextLost = (event: Event) => {
