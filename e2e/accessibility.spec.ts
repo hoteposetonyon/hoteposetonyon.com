@@ -161,3 +161,39 @@ test("WebGL context loss and restoration toggle the fallback on a live WebGL con
   await expect(canvas).toBeVisible();
   test.info().annotations.push({ type: "webgl", description: `Version: ${contextInfo.version}; renderer: ${contextInfo.renderer}` });
 });
+
+
+test("all six writing readers reflow wrapped prose and retain editorial structure", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const works = [
+    "jungle-justice",
+    "evolution-of-advertising",
+    "africa-un-security-council",
+    "nigerian-youths-political-apathy",
+    "us-as-the-world-police",
+    "the-three-princes-of-cyprus",
+  ];
+
+  for (const slug of works) {
+    await page.goto(\`/writing/\${slug}\`, { waitUntil: "domcontentloaded" });
+    const reader = page.locator(".writing-reader-body");
+    await expect(reader).toBeVisible();
+
+    const proseHasHardWraps = await reader
+      .locator("p:not(.writing-reader-preserve-breaks)")
+      .evaluateAll((paragraphs) => paragraphs.some((paragraph) => paragraph.textContent?.includes("\n")));
+    expect(proseHasHardWraps, \`hard-wrapped prose remains in \${slug}\`).toBe(false);
+  }
+
+  await page.goto("/writing/evolution-of-advertising", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".writing-reader-subheading", { hasText: "The Rise of Advertising" })).toBeVisible();
+
+  await page.goto("/writing/us-as-the-world-police", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".writing-reader-subheading", { hasText: "Introduction" })).toBeVisible();
+
+  await page.goto("/writing/africa-un-security-council", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".writing-reader-preserve-breaks").first()).toBeVisible();
+
+  await page.goto("/writing/nigerian-youths-political-apathy", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".writing-reader-preserve-breaks").first()).toBeVisible();
+});
