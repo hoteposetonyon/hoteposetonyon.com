@@ -126,6 +126,43 @@ function splitCitationEntries(lines: string[]) {
   return entries;
 }
 
+function splitReferenceEntries(lines: string[]) {
+  const entries: string[] = [];
+  let current = "";
+  const startsReference = (line: string) =>
+    /^[A-Z][A-Za-z0-9.,’'&() \-]+?\s+\((?:\d{4}[a-z]?|n\.d\.)(?:,\s+[^)]*)?\)\./.test(line);
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    if (startsReference(line)) {
+      if (current) entries.push(current);
+      current = line;
+    } else {
+      current = current ? current + " " + line : line;
+    }
+  }
+
+  if (current) entries.push(current);
+  return entries;
+}
+
+function ensureCitationHeadingsHaveBoundaries(source: string) {
+  const output: string[] = [];
+  for (const line of source.replace(/\r\n/g, "\n").split("\n")) {
+    const heading = line.trim();
+    if (isCitationHeading(heading) || isReferenceHeading(heading)) {
+      while (output.length && output[output.length - 1] === "") output.pop();
+      if (output.length) output.push("");
+      output.push(heading);
+      output.push("");
+    } else {
+      output.push(line);
+    }
+  }
+  return output.join("\n");
+}
+
 function splitAlignedCells(block: string) {
   const lines = block.split(/\r?\n/).filter((line) => line.trim());
   if (!lines.length) return null;
@@ -188,7 +225,8 @@ function parseAlignedTable(blocks: string[], startIndex: number) {
 }
 
 function parseManuscriptBlocks(source: string): ManuscriptBlock[] {
-  const rawBlocks = source.trim().split(/\r?\n\s*\r?\n/).filter(Boolean);
+  const sourceWithSectionBoundaries = ensureCitationHeadingsHaveBoundaries(source);
+  const rawBlocks = sourceWithSectionBoundaries.trim().split(/\r?\n\s*\r?\n/).filter(Boolean);
   const expandedBlocks = rawBlocks.flatMap((block) => {
     const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
     if (
@@ -249,10 +287,9 @@ function parseManuscriptBlocks(source: string): ManuscriptBlock[] {
       if (isSubheading(text) && !/[.,;:!?]$/.test(text)) {
         citationMode = null;
       } else {
-        output.push({
-          kind: "reference",
-          text: lines.join(" ").replace(/\s+/g, " ").trim(),
-        });
+        for (const entry of splitReferenceEntries(lines)) {
+          output.push({ kind: "reference", text: entry });
+        }
         index += 1;
         continue;
       }
