@@ -35,12 +35,109 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
+function normalizeForComparison(text: string) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().replace(/\s+/g, " ");
+}
+
+function removeRepeatedDocumentTitle(source: string, title: string) {
+  const lines = source.replace(/\r\n/g, "\n").split("\n");
+  const expectedTitle = normalizeForComparison(title);
+  const titleLines: string[] = [];
+
+  for (let index = 0; index < Math.min(lines.length, 14); index += 1) {
+    const line = lines[index].trim();
+    if (!line) break;
+    titleLines.push(line);
+
+    const candidate = normalizeForComparison(titleLines.join(" "));
+    if (candidate === expectedTitle) {
+      return lines.slice(index + 1).join("\n").replace(/^\s+/, "");
+    }
+    if (!expectedTitle.startsWith(candidate + " ")) break;
+  }
+
+  return source;
+}
+
 function isSubheading(text: string) {
   const compact = text.trim();
-  return compact.length < 100 && (
+  if (!compact || compact.length >= 100) return false;
+  if (
     compact === compact.toUpperCase() ||
     /^(Introduction|Conclusion|References|Citations|Acknowledgements)\.?$/i.test(compact)
-  );
+  ) return true;
+
+  if (/[.!?;:]$/.test(compact)) return false;
+  const words = compact.split(/\s+/);
+  if (words.length > 12) return false;
+  const lowerCaseConnectors = new Set(["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"]);
+  return words.length > 1 && words.every((word, index) => {
+    const first = word.replace(/^["'“‘([{]+/, "");
+    return index === 0 || lowerCaseConnectors.has(first.toLowerCase()) || /^[A-Z0-9]/.test(first);
+  });
+}
+
+function isListItem(line: string) {
+  return /^(?:[•●▪◦*-]\s+|\d+[.)]\s+)/.test(line);
+}
+
+function formatListLines(lines: string[]) {
+  const items: string[] = [];
+  for (const line of lines) {
+    if (isListItem(line) || items.length === 0) items.push(line);
+    else items[items.length - 1] = items[items.length - 1] + " " + line;
+  }
+  return items.join("\n");
+}
+
+function formatCitationLines(lines: string[]) {
+  const items: string[] = [];
+  for (const line of lines) {
+    if (/^[⁰¹²³⁴⁵⁶⁷⁸⁹]+\s/.test(line) || /^\d+[.)]\s/.test(line) || items.length === 0) {
+      items.push(line);
+    } else {
+      items[items.length - 1] = items[items.length - 1] + " " + line;
+    }
+  }
+  return items.join("\n");
+}
+
+function prepareManuscriptBlocks(source: string) {
+  const rawBlocks = source.trim().split(/\r?\n\s*\r?\n/).filter(Boolean);
+  const expandedBlocks = rawBlocks.flatMap((block) => {
+    const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    if (
+      lines.length > 1 &&
+      isSubheading(lines[0]) &&
+      !lines.some((line) => /\t| {3,}/.test(line))
+    ) {
+      return [lines[0], lines.slice(1).join("\n")];
+    }
+    return [block];
+  });
+
+  return expandedBlocks.map((block, index) => {
+    const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+    const previousBlock = expandedBlocks[index - 1]?.trim() ?? "";
+    const isCitationBlock = /^(Citations|References)\.?$/i.test(previousBlock);
+    const isListBlock = lines.some(isListItem);
+    const isAlignedBlock = lines.some((line) => /\t| {3,}/.test(line));
+
+    if (isCitationBlock) {
+      return { text: formatCitationLines(lines), preserveLineBreaks: true };
+    }
+    if (isListBlock) {
+      return { text: formatListLines(lines), preserveLineBreaks: true };
+    }
+    if (isAlignedBlock) {
+      return { text: lines.join("\n"), preserveLineBreaks: true };
+    }
+
+    return {
+      text: lines.join(" ").replace(/\s+/g, " ").trim(),
+      preserveLineBreaks: false,
+    };
+  });
 }
 
 export default async function WritingReaderPage({ params }: PageProps) {
@@ -58,7 +155,8 @@ export default async function WritingReaderPage({ params }: PageProps) {
     notFound();
   }
 
-  const paragraphs = manuscript.trim().split(/\r?\n\s*\r?\n/).filter(Boolean);
+  manuscript = removeRepeatedDocumentTitle(manuscript, work.title);
+  const paragraphs = prepareManuscriptBlocks(manuscript);
   const wordCount = manuscript.trim().split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
   const workIndex = writingWorks.findIndex((item) => item.slug === slug);
@@ -95,9 +193,12 @@ export default async function WritingReaderPage({ params }: PageProps) {
             {paragraphs.map((paragraph, index) => (
               <p
                 key={index}
-                className={isSubheading(paragraph) ? "writing-reader-subheading" : undefined}
+                className={[
+                  isSubheading(paragraph.text) ? "writing-reader-subheading" : "",
+                  paragraph.preserveLineBreaks ? "writing-reader-preserve-breaks" : "",
+                ].filter(Boolean).join(" ") || undefined}
               >
-                {paragraph}
+                {paragraph.text}
               </p>
             ))}
           </article>
