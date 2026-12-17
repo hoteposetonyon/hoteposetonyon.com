@@ -254,3 +254,75 @@ test("writing portfolio renders source tables and keeps citation systems distinc
   await page.goto("/writing/nigerian-youths-political-apathy", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".writing-reader-reference-entry")).toHaveCount(12);
 });
+
+
+test("mobile menu section links use native hash navigation and reach every target", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+
+  const sectionLinks = [
+    { label: "Skills", id: "skills" },
+    { label: "Products", id: "work" },
+    { label: "Websites", id: "websites" },
+    { label: "Services", id: "services" },
+    { label: "Contact", id: "contact" },
+  ];
+
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  for (const item of sectionLinks) {
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await expect(menu).toBeVisible();
+    const link = menu.getByRole("link", { name: item.label, exact: true });
+    await expect(link).toHaveAttribute("href", `#${item.id}`);
+    await link.click();
+    await expect(menu).toBeHidden();
+    await expect(page).toHaveURL(new RegExp(`#${item.id}$`));
+    const target = page.locator(`#${item.id}`);
+    await expect(target).toBeAttached();
+    await expect.poll(() => target.evaluate((element) => {
+      const rect = element.getBoundingClientRect();
+      return rect.top >= 0 && rect.top < window.innerHeight;
+    })).toBe(true);
+  }
+});
+
+test("mobile menu page links open the correct routes", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const pageLinks = [
+    { label: "About", path: "/about" },
+    { label: "Writing", path: "/writing" },
+    { label: "FAQ & Reviews", path: "/faq-review" },
+    { label: "Book a Meeting", path: "/book-meeting" },
+  ];
+
+  for (const item of pageLinks) {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+    await expect(menu).toBeVisible();
+    await menu.getByRole("link", { name: item.label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${item.path.replace("/", "\\/")}$`));
+    await expect(page.getByRole("main")).toBeVisible();
+  }
+});
+
+test("About page menu returns to the correct homepage sections", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/about", { waitUntil: "domcontentloaded" });
+
+  const menuButton = page.getByRole("button", { name: "Open navigation menu" });
+  await menuButton.click();
+  const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+  const skillsLink = menu.getByRole("link", { name: "Skills", exact: true });
+  await expect(skillsLink).toHaveAttribute("href", "/#skills");
+  await skillsLink.click();
+
+  await expect(page).toHaveURL(/\/#skills$/);
+  await expect(page.locator("#skills")).toBeAttached();
+  await expect.poll(() => page.locator("#skills").evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    return rect.top >= 0 && rect.top < window.innerHeight;
+  })).toBe(true);
+});
