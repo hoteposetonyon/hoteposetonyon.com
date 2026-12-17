@@ -71,10 +71,11 @@ function isSubheading(text: string) {
   const words = compact.split(/\s+/);
   if (words.length > 12) return false;
   const lowerCaseConnectors = new Set(["a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "of", "on", "or", "the", "to", "with"]);
-  return words.length > 1 && words.every((word, index) => {
+  const titleCaseHeading = words.length > 1 && words.every((word, index) => {
     const first = word.replace(/^["'“‘([{]+/, "");
     return index === 0 || lowerCaseConnectors.has(first.toLowerCase()) || /^[A-Z0-9]/.test(first);
   });
+  return titleCaseHeading || (words.length <= 3 && compact.length <= 32 && /^[A-Z]/.test(compact));
 }
 
 function isListItem(line: string) {
@@ -111,7 +112,21 @@ function prepareManuscriptBlocks(source: string) {
       isSubheading(lines[0]) &&
       !lines.some((line) => /\t| {3,}/.test(line))
     ) {
-      return [lines[0], lines.slice(1).join("\n")];
+      const headingLines = [lines[0]];
+      let nextLine = 1;
+      while (
+        nextLine < lines.length &&
+        lines[nextLine].length <= 28 &&
+        /^[A-Z0-9]/.test(lines[nextLine]) &&
+        !/[.!?;:]$/.test(lines[nextLine])
+      ) {
+        headingLines.push(lines[nextLine]);
+        nextLine += 1;
+      }
+      const remainingLines = lines.slice(nextLine);
+      return remainingLines.length
+        ? [headingLines.join(" "), remainingLines.join("\n")]
+        : [headingLines.join(" ")];
     }
     return [block];
   });
@@ -194,7 +209,7 @@ export default async function WritingReaderPage({ params }: PageProps) {
               <p
                 key={index}
                 className={[
-                  isSubheading(paragraph.text) ? "writing-reader-subheading" : "",
+                  !paragraph.preserveLineBreaks && isSubheading(paragraph.text) ? "writing-reader-subheading" : "",
                   paragraph.preserveLineBreaks ? "writing-reader-preserve-breaks" : "",
                 ].filter(Boolean).join(" ") || undefined}
               >
