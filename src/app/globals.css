@@ -728,3 +728,100 @@ body,p,li,input,textarea,select,button {
 .booking-direct-action{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:22px 0;padding:18px 20px;border:1px solid rgba(255,70,92,.3);border-radius:14px;background:rgba(23,31,53,.55)}
 .booking-direct-action p{margin:0;color:var(--muted);font-size:13px}
 @media(max-width:650px){.booking-direct-action{align-items:flex-start;flex-direction:column}.contact-socials a{width:44px;height:44px}}
+
+
+/* Semantic data tables and source-faithful academic citation treatments. */
+.writing-reader-table-wrap {
+  max-width: 100%;
+  margin: 2rem 0 2.3rem;
+  overflow-x: auto;
+  border: 1px solid rgba(137, 158, 207, .28);
+  border-radius: 13px;
+  background: rgba(16, 26, 50, .62);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(177, 140, 255, .55) rgba(16, 26, 50, .8);
+}
+.writing-reader-table-wrap:focus-visible {
+  outline: 3px solid #FF8A35;
+  outline-offset: 4px;
+}
+.writing-reader-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  color: #E2E7F2;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.writing-reader-table th,
+.writing-reader-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(170, 180, 206, .16);
+  text-align: left;
+  vertical-align: top;
+}
+.writing-reader-table th {
+  background: rgba(35, 48, 78, .8);
+  color: #F4F6FF;
+  font: 10px/1.55 var(--font-mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.writing-reader-table tbody tr:nth-child(even) {
+  background: rgba(34, 45, 72, .3);
+}
+.writing-reader-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.writing-reader-table td:first-child {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.writing-reader-body .writing-reader-citation-entry,
+.writing-reader-body .writing-reader-reference-entry {
+  max-width: 740px;
+  margin: 0 0 .85em;
+  color: #CBD4E7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.writing-reader-body .writing-reader-citation-entry {
+  padding-left: 1.55em;
+  text-indent: -1.55em;
+}
+.writing-reader-body .writing-reader-reference-entry {
+  padding-left: 1.7em;
+  text-indent: -1.7em;
+  margin-bottom: 1.05em;
+}
+.writing-reader-body .writing-reader-citation-entry + .writing-reader-citation-entry {
+  margin-top: .12em;
+}
+.writing-reader-body .writing-reader-subheading {
+  scroll-margin-top: 110px;
+}
+@media(max-width:760px) {
+  .writing-reader-table-wrap {
+    margin: 1.5rem 0 1.9rem;
+    border-radius: 10px;
+  }
+  .writing-reader-table {
+    min-width: 500px;
+    font-size: 12px;
+  }
+  .writing-reader-table th,
+  .writing-reader-table td {
+    padding: 11px 13px;
+  }
+  .writing-reader-body .writing-reader-citation-entry,
+  .writing-reader-body .writing-reader-reference-entry {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+}
