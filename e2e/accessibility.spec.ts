@@ -14,6 +14,15 @@ test("desktop page has no automatically detected WCAG A/AA violations", async ({
   expect(results.violations).toEqual([]);
 });
 
+test("HelpBnk appears as an accessible external contact link", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const contactLinks = page.getByRole("navigation", { name: "Social and support links" });
+  const helpBnk = contactLinks.getByRole("link", { name: "HelpBnk" });
+  await expect(helpBnk).toHaveAttribute("href", "https://helpbnk.com/@eric_vin");
+  await expect(helpBnk).toHaveAttribute("target", "_blank");
+  await expect(helpBnk).toHaveAttribute("rel", "noopener noreferrer");
+});
+
 test("mobile navigation works with keyboard and has no detected violations", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });

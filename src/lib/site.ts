@@ -10,6 +10,7 @@ export const site = {
     linkedin:
       "https://www.linkedin.com/in/hotepo-setonyon-07017a3a7/",
     facebook: "https://www.facebook.com/share/1AXYa1QSA7/",
+    helpbnk: "https://helpbnk.com/@eric_vin",
     substack: "https://substack.com/@hoteposetonyon",
   },
 };
