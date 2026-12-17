@@ -215,9 +215,10 @@ test("writing portfolio renders source tables and keeps citation systems distinc
   await expect(nigeriaTables).toHaveCount(4);
   await expect(nigeriaTables.nth(0).getByRole("columnheader", { name: "Name" })).toBeVisible();
   await expect(nigeriaTables.nth(1).getByRole("columnheader", { name: "Under 40 (%)" })).toBeVisible();
-  await expect(nigeriaTables.nth(2).getByRole("columnheader", { name: "House of Reps" })).toBeVisible();
-  await expect(nigeriaTables.nth(3).getByRole("columnheader", { name: "Presidential nomination form" })).toBeVisible();
-  await expect(nigeriaTables.nth(3).getByRole("row")).toHaveCount(12);
+  await expect(nigeriaTables.nth(2).getByRole("columnheader", { name: "Presidential nomination form" })).toBeVisible();
+  await expect(nigeriaTables.nth(2).getByRole("row")).toHaveCount(12);
+  await expect(nigeriaTables.nth(3).getByRole("columnheader", { name: "House of Reps" })).toBeVisible();
+  await expect(nigeriaTables.nth(3).getByRole("row")).toHaveCount(11);
 
   await page.goto("/writing/jungle-justice", { waitUntil: "domcontentloaded" });
   const footnotes = page.locator(".writing-reader-citation-entry");
