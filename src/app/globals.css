@@ -825,3 +825,16 @@ body,p,li,input,textarea,select,button {
     line-height: 1.65;
   }
 }
+
+
+.writing-reader-body .writing-reader-citations-heading {
+  margin-top: 2.6em;
+  margin-bottom: 1.15em;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
