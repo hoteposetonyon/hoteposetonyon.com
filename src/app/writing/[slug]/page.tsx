@@ -110,9 +110,7 @@ function splitCitationEntries(lines: string[]) {
   for (const rawLine of lines) {
     const line = rawLine.trim();
     if (!line) continue;
-    const startsNumberedEntry =
-      /^[⁰¹²³⁴⁵⁶⁷⁸⁹]+\s*/.test(line) ||
-      /^\d+[.)]\s*/.test(line);
+    const startsNumberedEntry = /^[⁰¹²³⁴⁵⁶⁷⁸⁹]+\s*/.test(line);
 
     if (startsNumberedEntry || !current) {
       if (current) entries.push(current);
