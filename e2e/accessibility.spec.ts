@@ -14,6 +14,15 @@ test("desktop page has no automatically detected WCAG A/AA violations", async ({
   expect(results.violations).toEqual([]);
 });
 
+test("WhatsApp opens the supplied phone number from the contact icons", async ({ page }) => {
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const contactLinks = page.getByRole("navigation", { name: "Social and support links" });
+  const whatsapp = contactLinks.getByRole("link", { name: "WhatsApp" });
+  await expect(whatsapp).toHaveAttribute("href", "https://wa.me/2349049380275");
+  await expect(whatsapp).toHaveAttribute("target", "_blank");
+  await expect(whatsapp).toHaveAttribute("rel", "noopener noreferrer");
+});
+
 test("HelpBnk appears as an accessible external contact link", async ({ page }) => {
   await page.goto("/", { waitUntil: "domcontentloaded" });
   const contactLinks = page.getByRole("navigation", { name: "Social and support links" });
