@@ -323,6 +323,10 @@ main:focus{outline:none}
 .case-lede{max-width:520px;color:var(--case-muted);font-size:15px;line-height:1.85}
 .case-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .case-tags span{padding:9px 12px;border:1px solid var(--case-line);border-radius:999px;font-size:10px;letter-spacing:.04em}
+.case-study-page .case-live-link{margin-top:24px;border:1px solid rgba(23,32,51,.12);background:linear-gradient(110deg,#BDE9DC 0%,#C5E9EB 52%,#DCD3F4 100%);color:#172033;box-shadow:0 8px 22px rgba(84,101,145,.10);font-size:12px;font-weight:700;padding:14px 22px}
+.case-study-page .case-live-link:hover{transform:translateY(-2px);border-color:rgba(82,103,168,.28);box-shadow:0 12px 28px rgba(84,101,145,.17)}
+.case-study-page .case-live-link:focus-visible{outline:3px solid #6679B4;outline-offset:4px}
+.case-study-page .case-live-link span{font-size:15px;line-height:1}
 .case-hero-art{position:relative;min-height:390px;display:grid;place-items:center;isolation:isolate;background:radial-gradient(circle at center,rgba(220,211,244,.85),rgba(197,233,235,.4) 48%,transparent 72%)}
 .case-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid rgba(91,111,163,.35);border-radius:44% 56% 52% 48%}
 .orbit-a{transform:rotate(25deg)}.orbit-b{width:84%;transform:rotate(-38deg);border-color:rgba(141,128,183,.4)}.orbit-c{width:58%;transform:rotate(65deg);border-color:rgba(103,157,146,.5)}
