@@ -438,6 +438,7 @@ export default async function WritingReaderPage({ params }: PageProps) {
 
               const className = [
                 paragraph.kind === "heading" ? "writing-reader-subheading" : "",
+                paragraph.kind === "heading" && /^(Citations|Footnotes)\.?$/i.test(paragraph.text) ? "writing-reader-citations-heading" : "",
                 paragraph.kind === "citation" ? "writing-reader-citation-entry" : "",
                 paragraph.kind === "reference" ? "writing-reader-reference-entry" : "",
                 paragraph.kind === "list" ? "writing-reader-list-block writing-reader-preserve-breaks" : "",
