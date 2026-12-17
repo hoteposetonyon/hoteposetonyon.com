@@ -78,6 +78,10 @@ function isSubheading(text: string) {
   return titleCaseHeading || (words.length <= 3 && compact.length <= 32 && /^[A-Z]/.test(compact));
 }
 
+type ManuscriptBlock =
+  | { kind: "paragraph" | "heading" | "list" | "citation" | "reference"; text: string; preserveLineBreaks?: boolean }
+  | { kind: "table"; headers: string[]; rows: string[][] };
+
 function isListItem(line: string) {
   return /^(?:[•●▪◦*-]\s+|\d+[.)]\s+)/.test(line);
 }
@@ -91,19 +95,99 @@ function formatListLines(lines: string[]) {
   return items.join("\n");
 }
 
-function formatCitationLines(lines: string[]) {
-  const items: string[] = [];
-  for (const line of lines) {
-    if (/^[⁰¹²³⁴⁵⁶⁷⁸⁹]+\s/.test(line) || /^\d+[.)]\s/.test(line) || items.length === 0) {
-      items.push(line);
-    } else {
-      items[items.length - 1] = items[items.length - 1] + " " + line;
-    }
-  }
-  return items.join("\n");
+function isCitationHeading(text: string) {
+  return /^(Citations|Footnotes)\.?$/i.test(text.trim());
 }
 
-function prepareManuscriptBlocks(source: string) {
+function isReferenceHeading(text: string) {
+  return /^(References|Reference List|APA 7th Edition\s*[—-]\s*Reference List Entries(?:\s*\(Examples\))?)\.?$/i.test(text.trim());
+}
+
+function splitCitationEntries(lines: string[]) {
+  const entries: string[] = [];
+  let current = "";
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const startsNumberedEntry =
+      /^[⁰¹²³⁴⁵⁶⁷⁸⁹]+\s*/.test(line) ||
+      /^\d+[.)]\s*/.test(line);
+
+    if (startsNumberedEntry || !current) {
+      if (current) entries.push(current);
+      current = line;
+    } else {
+      current = current + " " + line;
+    }
+  }
+
+  if (current) entries.push(current);
+  return entries;
+}
+
+function splitAlignedCells(block: string) {
+  const lines = block.split(/\r?\n/).filter((line) => line.trim());
+  if (!lines.length) return null;
+
+  let cells: string[] = [];
+  for (const line of lines) {
+    const parts = line.split(/\t+| {2,}/).map((part) => part.trim());
+    if (parts.length < 2) return null;
+
+    if (!cells.length) {
+      cells = parts;
+      continue;
+    }
+
+    if (parts.length > cells.length) return null;
+    const offset = cells.length - parts.length;
+    for (let index = 0; index < parts.length; index += 1) {
+      const value = parts[index];
+      if (!value) continue;
+      const target = offset + index;
+      cells[target] = cells[target] ? cells[target] + " " + value : value;
+    }
+  }
+
+  return cells.length >= 2 && cells.every(Boolean) ? cells : null;
+}
+
+function isAlignedTableHeader(cells: string[]) {
+  const normalized = cells.join(" ").toLowerCase().replace(/\s+/g, " ");
+  return (
+    normalized.includes("countries continents") ||
+    normalized.includes("continents recognized number") ||
+    normalized.includes("name position age") ||
+    normalized.includes("position total candidates under 40") ||
+    normalized.includes("political party governor senator house of reps")
+  );
+}
+
+function normalizeTableRow(block: string, columnCount: number) {
+  const cells = splitAlignedCells(block);
+  if (!cells || cells.length !== columnCount) return null;
+  return cells;
+}
+
+function parseAlignedTable(blocks: string[], startIndex: number) {
+  const headers = splitAlignedCells(blocks[startIndex]);
+  if (!headers || !isAlignedTableHeader(headers)) return null;
+
+  const rows: string[][] = [];
+  let nextIndex = startIndex + 1;
+  while (nextIndex < blocks.length) {
+    const row = normalizeTableRow(blocks[nextIndex], headers.length);
+    if (!row) break;
+    rows.push(row);
+    nextIndex += 1;
+  }
+
+  if (rows.length < 2) return null;
+  return { block: { kind: "table" as const, headers, rows }, nextIndex };
+}
+
+function parseManuscriptBlocks(source: string): ManuscriptBlock[] {
   const rawBlocks = source.trim().split(/\r?\n\s*\r?\n/).filter(Boolean);
   const expandedBlocks = rawBlocks.flatMap((block) => {
     const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
@@ -131,30 +215,89 @@ function prepareManuscriptBlocks(source: string) {
     return [block];
   });
 
-  return expandedBlocks.map((block, index) => {
+  const output: ManuscriptBlock[] = [];
+  let citationMode: "footnotes" | "references" | null = null;
+
+  for (let index = 0; index < expandedBlocks.length;) {
+    const block = expandedBlocks[index];
     const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-    const previousBlock = expandedBlocks[index - 1]?.trim() ?? "";
-    const isCitationBlock = /^(Citations|References)\.?$/i.test(previousBlock);
-    const isListBlock = lines.some(isListItem);
+    const text = lines.join(" ").replace(/\s+/g, " ").trim();
+
+    if (isCitationHeading(text)) {
+      output.push({ kind: "heading", text });
+      citationMode = "footnotes";
+      index += 1;
+      continue;
+    }
+
+    if (isReferenceHeading(text)) {
+      output.push({ kind: "heading", text });
+      citationMode = "references";
+      index += 1;
+      continue;
+    }
+
+    if (citationMode === "footnotes") {
+      for (const entry of splitCitationEntries(lines)) {
+        output.push({ kind: "citation", text: entry });
+      }
+      index += 1;
+      continue;
+    }
+
+    if (citationMode === "references") {
+      if (isSubheading(text) && !/[.,;:!?]$/.test(text)) {
+        citationMode = null;
+      } else {
+        output.push({
+          kind: "reference",
+          text: lines.join(" ").replace(/\s+/g, " ").trim(),
+        });
+        index += 1;
+        continue;
+      }
+    }
+
+    const alignedTable = parseAlignedTable(expandedBlocks, index);
+    if (alignedTable) {
+      output.push(alignedTable.block);
+      index = alignedTable.nextIndex;
+      continue;
+    }
+
+    // This line repeats the proper four-column heading that follows it in the source.
+    if (
+      /^political party governor senate house of reps$/i.test(text) &&
+      splitAlignedCells(expandedBlocks[index + 1] ?? "") &&
+      isAlignedTableHeader(splitAlignedCells(expandedBlocks[index + 1] ?? "") ?? [])
+    ) {
+      index += 1;
+      continue;
+    }
+
+    if (isListItem(lines[0] ?? "")) {
+      output.push({ kind: "list", text: formatListLines(lines), preserveLineBreaks: true });
+      index += 1;
+      continue;
+    }
+
     const isAlignedBlock = lines.some((line) => /\t| {3,}/.test(line));
-
-    if (isCitationBlock) {
-      return { text: formatCitationLines(lines), preserveLineBreaks: true };
-    }
-    if (isListBlock) {
-      return { text: formatListLines(lines), preserveLineBreaks: true };
-    }
     if (isAlignedBlock) {
-      return { text: lines.join("\n"), preserveLineBreaks: true };
+      output.push({ kind: "paragraph", text: lines.join("\n"), preserveLineBreaks: true });
+      index += 1;
+      continue;
     }
 
-    return {
-      text: lines.join(" ").replace(/\s+/g, " ").trim(),
-      preserveLineBreaks: false,
-    };
-  });
-}
+    const normalizedText = lines.join(" ").replace(/\s+/g, " ").trim();
+    output.push({
+      kind: isSubheading(normalizedText) ? "heading" : "paragraph",
+      text: normalizedText,
+    });
+    index += 1;
+  }
 
+  return output;
+}
 export default async function WritingReaderPage({ params }: PageProps) {
   const { slug } = await params;
   const work = getWork(slug);
@@ -171,7 +314,7 @@ export default async function WritingReaderPage({ params }: PageProps) {
   }
 
   manuscript = removeRepeatedDocumentTitle(manuscript, work.title);
-  const paragraphs = prepareManuscriptBlocks(manuscript);
+  const paragraphs = parseManuscriptBlocks(manuscript);
   const wordCount = manuscript.trim().split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
   const workIndex = writingWorks.findIndex((item) => item.slug === slug);
@@ -205,17 +348,42 @@ export default async function WritingReaderPage({ params }: PageProps) {
             <span className="writing-aside-count">{String(wordCount).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} WORDS</span>
           </aside>
           <article className="writing-reader-body" aria-label={work.title}>
-            {paragraphs.map((paragraph, index) => (
-              <p
-                key={index}
-                className={[
-                  !paragraph.preserveLineBreaks && isSubheading(paragraph.text) ? "writing-reader-subheading" : "",
-                  paragraph.preserveLineBreaks ? "writing-reader-preserve-breaks" : "",
-                ].filter(Boolean).join(" ") || undefined}
-              >
-                {paragraph.text}
-              </p>
-            ))}
+            {paragraphs.map((paragraph, index) => {
+              if (paragraph.kind === "table") {
+                return (
+                  <div
+                    className="writing-reader-table-wrap"
+                    key={index}
+                    role="region"
+                    aria-label={"Table " + (index + 1) + " in " + work.title}
+                    tabIndex={0}
+                  >
+                    <table className="writing-reader-table">
+                      <thead>
+                        <tr>{paragraph.headers.map((header, headerIndex) => <th scope="col" key={headerIndex}>{header}</th>)}</tr>
+                      </thead>
+                      <tbody>
+                        {paragraph.rows.map((row, rowIndex) => (
+                          <tr key={rowIndex}>
+                            {row.map((cell, cellIndex) => <td key={cellIndex}>{cell}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+
+              const className = [
+                paragraph.kind === "heading" ? "writing-reader-subheading" : "",
+                paragraph.kind === "citation" ? "writing-reader-citation-entry" : "",
+                paragraph.kind === "reference" ? "writing-reader-reference-entry" : "",
+                paragraph.kind === "list" ? "writing-reader-list-block writing-reader-preserve-breaks" : "",
+                paragraph.preserveLineBreaks ? "writing-reader-preserve-breaks" : "",
+              ].filter(Boolean).join(" ") || undefined;
+
+              return <p key={index} className={className}>{paragraph.text}</p>;
+            })}
           </article>
         </div>
 
