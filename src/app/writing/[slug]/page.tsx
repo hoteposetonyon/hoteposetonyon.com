@@ -199,6 +199,26 @@ function isAlignedTableHeader(cells: string[]) {
   );
 }
 
+function parsePresidentialFeeTable(block: string) {
+  const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  const rows: string[][] = [];
+
+  for (const line of lines) {
+    const amount = line.match(/₦\s?[\d,.]+(?:m|k)?$/i);
+    if (!amount || amount.index === undefined) return null;
+    const party = line.slice(0, amount.index).trim().replace(/[-–]\s*$/, "").trim();
+    if (!party) return null;
+    rows.push([party, amount[0].replace(/\s+/g, "")]);
+  }
+
+  if (rows.length < 5) return null;
+  return {
+    kind: "table" as const,
+    headers: ["Political party", "Presidential nomination form"],
+    rows,
+  };
+}
+
 function normalizeTableRow(block: string, columnCount: number) {
   const cells = splitAlignedCells(block);
   if (!cells || cells.length !== columnCount) return null;
@@ -291,6 +311,13 @@ function parseManuscriptBlocks(source: string): ManuscriptBlock[] {
         index += 1;
         continue;
       }
+    }
+
+    const presidentialFeeTable = parsePresidentialFeeTable(block);
+    if (presidentialFeeTable) {
+      output.push(presidentialFeeTable);
+      index += 1;
+      continue;
     }
 
     const alignedTable = parseAlignedTable(expandedBlocks, index);
