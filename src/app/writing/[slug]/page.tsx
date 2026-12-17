@@ -199,6 +199,10 @@ function isAlignedTableHeader(cells: string[]) {
   );
 }
 
+function isPresidentialFeeRow(line: string) {
+  return /^[A-Z][A-Z0-9 ().–-]*\s*-?\s*₦\s?[\d,.]+(?:m|k)?$/i.test(line.trim());
+}
+
 function parsePresidentialFeeTable(block: string) {
   const lines = block.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   const rows: string[][] = [];
@@ -250,6 +254,7 @@ function parseManuscriptBlocks(source: string): ManuscriptBlock[] {
     if (
       lines.length > 1 &&
       isSubheading(lines[0]) &&
+      !isPresidentialFeeRow(lines[0]) &&
       !lines.some((line) => /\t| {3,}/.test(line))
     ) {
       const headingLines = [lines[0]];
@@ -410,14 +415,16 @@ export default async function WritingReaderPage({ params }: PageProps) {
             <span className="writing-aside-count">{String(wordCount).replace(/\B(?=(\d{3})+(?!\d))/g, ",")} WORDS</span>
           </aside>
           <article className="writing-reader-body" aria-label={work.title}>
-            {paragraphs.map((paragraph, index) => {
+            {(() => {
+              let tableCount = 0;
+              return paragraphs.map((paragraph, index) => {
               if (paragraph.kind === "table") {
                 return (
                   <div
                     className="writing-reader-table-wrap"
                     key={index}
                     role="region"
-                    aria-label={"Table " + (index + 1) + " in " + work.title}
+                    aria-label={"Table " + (++tableCount) + " in " + work.title}
                     tabIndex={0}
                   >
                     <table className="writing-reader-table">
@@ -446,7 +453,8 @@ export default async function WritingReaderPage({ params }: PageProps) {
               ].filter(Boolean).join(" ") || undefined;
 
               return <p key={index} className={className}>{paragraph.text}</p>;
-            })}
+            });
+            })()}
           </article>
         </div>
 
