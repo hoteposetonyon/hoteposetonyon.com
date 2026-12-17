@@ -31,8 +31,7 @@ const fragmentShader = `
                mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
   }
   void main() {
-    vec2 uv = vUv;
-    vec2 p = (uv - 0.5) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
+    vec2 p = (vUv - 0.5) * vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
     float t = uTime * 0.12;
     float n = noise(p * 3.2 + vec2(t, -t * 0.7));
     float wave = sin(length(p) * 13.0 - uTime * 0.48 + uScroll * 5.0);
@@ -52,7 +51,10 @@ const fragmentShader = `
   }
 `;
 
-function ShaderAtmosphere({ active, scroll }: { active: boolean; scroll: React.MutableRefObject<number> }) {
+function ShaderAtmosphere({ active, scroll }: {
+  active: boolean;
+  scroll: React.MutableRefObject<number>;
+}) {
   const material = React.useRef<THREE.ShaderMaterial>(null);
   const uniforms = React.useMemo(() => ({
     uTime: { value: 0 },
@@ -61,24 +63,35 @@ function ShaderAtmosphere({ active, scroll }: { active: boolean; scroll: React.M
   }), []);
 
   useFrame((state, delta) => {
-    if (!material.current) return;
-    if (active) uniforms.uTime.value += Math.min(delta, 0.04);
+    if (!active || !material.current) return;
+    uniforms.uTime.value += Math.min(delta, 0.04);
     uniforms.uScroll.value = THREE.MathUtils.damp(uniforms.uScroll.value, scroll.current, 3, delta);
     uniforms.uResolution.value.set(state.size.width, state.size.height);
   });
 
   return (
     <mesh position={[0, 0, -3]} scale={[13, 8, 1]} frustumCulled={false}>
-      <planeGeometry args={[1, 1, 1, 1]} />
-      <shaderMaterial ref={material} vertexShader={vertexShader} fragmentShader={fragmentShader}
-        uniforms={uniforms} transparent depthWrite={false} blending={THREE.AdditiveBlending} />
+      <planeGeometry args={[1, 1]} />
+      <shaderMaterial
+        ref={material}
+        vertexShader={vertexShader}
+        fragmentShader={fragmentShader}
+        uniforms={uniforms}
+        transparent
+        depthWrite={false}
+        blending={THREE.AdditiveBlending}
+      />
     </mesh>
   );
 }
 
-function EnergyCore({ animate, pointer }: { animate: boolean; pointer: React.MutableRefObject<THREE.Vector2> }) {
+function EnergyCore({ animate, pointer }: {
+  animate: boolean;
+  pointer: React.MutableRefObject<THREE.Vector2>;
+}) {
   const group = React.useRef<THREE.Group>(null);
   const core = React.useRef<THREE.Mesh>(null);
+
   useFrame((state, delta) => {
     if (!animate || !group.current || !core.current) return;
     const dt = Math.min(delta, 0.04);
@@ -94,7 +107,14 @@ function EnergyCore({ animate, pointer }: { animate: boolean; pointer: React.Mut
       <Float speed={animate ? 1.15 : 0} rotationIntensity={animate ? 0.16 : 0} floatIntensity={animate ? 0.22 : 0}>
         <mesh ref={core}>
           <icosahedronGeometry args={[1.12, 1]} />
-          <meshPhysicalMaterial color="#1d5fff" roughness={0.3} metalness={0.48} clearcoat={0.65} emissive="#3511a8" emissiveIntensity={0.35} />
+          <meshPhysicalMaterial
+            color="#1d5fff"
+            roughness={0.3}
+            metalness={0.48}
+            clearcoat={0.65}
+            emissive="#3511a8"
+            emissiveIntensity={0.35}
+          />
         </mesh>
         <mesh scale={1.055}>
           <icosahedronGeometry args={[1.12, 1]} />
@@ -103,8 +123,12 @@ function EnergyCore({ animate, pointer }: { animate: boolean; pointer: React.Mut
       </Float>
       {[1.65, 2.05, 2.48].map((radius, index) => (
         <mesh key={radius} rotation={[0.6 + index * 0.55, 0.2 + index * 0.7, index * 0.4]}>
-          <torusGeometry args={[radius, 0.006 + index * 0.001, 6, 96]} />
-          <meshBasicMaterial color={index === 1 ? "#ff465c" : index === 2 ? "#873bff" : "#176bff"} transparent opacity={0.68 - index * 0.12} />
+          <torusGeometry args={[radius, 0.006 + index * 0.001, 6, 64]} />
+          <meshBasicMaterial
+            color={index === 1 ? "#ff465c" : index === 2 ? "#873bff" : "#176bff"}
+            transparent
+            opacity={0.68 - index * 0.12}
+          />
         </mesh>
       ))}
       <pointLight color="#176bff" intensity={4} distance={7} />
@@ -114,124 +138,169 @@ function EnergyCore({ animate, pointer }: { animate: boolean; pointer: React.Mut
 }
 
 function SceneContents({ animate, mobile, scroll, pointer }: {
-  animate: boolean; mobile: boolean; scroll: React.MutableRefObject<number>; pointer: React.MutableRefObject<THREE.Vector2>;
+  animate: boolean;
+  mobile: boolean;
+  scroll: React.MutableRefObject<number>;
+  pointer: React.MutableRefObject<THREE.Vector2>;
 }) {
   return (
     <>
       <ShaderAtmosphere active={animate} scroll={scroll} />
       <ambientLight intensity={0.8} />
-      <Stars radius={30} depth={20} count={mobile ? 90 : 240} factor={mobile ? 1.2 : 1.6} saturation={0} fade speed={animate ? 0.16 : 0} />
+      {!mobile && (
+        <Stars
+          radius={30}
+          depth={20}
+          count={72}
+          factor={1.4}
+          saturation={0}
+          fade
+          speed={animate ? 0.12 : 0}
+        />
+      )}
       <EnergyCore animate={animate} pointer={pointer} />
-      {!mobile && animate && <EffectComposer multisampling={0}><Bloom intensity={0.55} luminanceThreshold={0.35} luminanceSmoothing={0.3} mipmapBlur /></EffectComposer>}
+      {!mobile && animate && (
+        <EffectComposer multisampling={0}>
+          <Bloom intensity={0.42} luminanceThreshold={0.38} luminanceSmoothing={0.3} mipmapBlur />
+        </EffectComposer>
+      )}
     </>
   );
 }
 
-class SceneErrorBoundary extends React.Component<{ onError: () => void; children: React.ReactNode }, { failed: boolean }> {
+class SceneErrorBoundary extends React.Component<{
+  onError: () => void;
+  children: React.ReactNode;
+}, { failed: boolean }> {
   state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch() { this.props.onError(); }
-  render() { return this.state.failed ? null : this.props.children; }
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+function StaticScene({ state = "fallback" }: { state?: "fallback" | "static" }) {
+  return (
+    <div className="three-hero-scene three-hero-static" data-render-mode={state} aria-hidden="true">
+      <span />
+    </div>
+  );
 }
 
 export default function ThreeHeroScene() {
-  const [active, setActive] = React.useState(false);
-  const [reducedMotion, setReducedMotion] = React.useState(false);
+  const [inView, setInView] = React.useState(false);
+  const [documentVisible, setDocumentVisible] = React.useState(true);
   const [mobile, setMobile] = React.useState(false);
-  const [webglAvailable, setWebglAvailable] = React.useState<boolean | null>(null);
   const [contextLost, setContextLost] = React.useState(false);
-  const scroll = React.useRef(0);
+  const [failed, setFailed] = React.useState(false);
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const contextCleanupRef = React.useRef<(() => void) | null>(null);
+  const scroll = React.useRef(0);
   const pointer = React.useRef(new THREE.Vector2(0, 0));
 
   React.useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const mobileQuery = window.matchMedia("(max-width: 900px), (pointer: coarse)");
-    const updateMotion = () => setReducedMotion(motionQuery.matches);
-    const updateMobile = () => {
-      const isMobile = mobileQuery.matches;
-      setMobile(isMobile);
-      if (motionQuery.matches) setWebglAvailable(false);
-    };
-    updateMotion(); updateMobile();
-    motionQuery.addEventListener("change", updateMotion);
+    const updateMobile = () => setMobile(mobileQuery.matches);
+    const updateVisibility = () => setDocumentVisible(document.visibilityState === "visible");
+
+    updateMobile();
+    updateVisibility();
     mobileQuery.addEventListener("change", updateMobile);
+    document.addEventListener("visibilitychange", updateVisibility);
 
     let observer: IntersectionObserver | undefined;
     if (containerRef.current && "IntersectionObserver" in window) {
-      observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), { rootMargin: "120px" });
+      observer = new IntersectionObserver(
+        ([entry]) => setInView(entry.isIntersecting),
+        { rootMargin: "100px", threshold: 0.01 },
+      );
       observer.observe(containerRef.current);
-    } else setActive(true);
+    } else {
+      setInView(true);
+    }
 
     let frame = 0;
     const updateScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
-        const height = document.documentElement.scrollHeight - window.innerHeight;
-        scroll.current = height > 0 ? window.scrollY / height : 0;
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        scroll.current = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
         frame = 0;
       });
     };
     window.addEventListener("scroll", updateScroll, { passive: true });
     updateScroll();
 
-    try {
-      if (motionQuery.matches) {
-        setWebglAvailable(false);
-      } else {
-        const canvas = document.createElement("canvas");
-        const gl = canvas.getContext("webgl2") || canvas.getContext("webgl");
-        setWebglAvailable(Boolean(gl));
-      }
-    } catch { setWebglAvailable(false); }
-
     return () => {
-      motionQuery.removeEventListener("change", updateMotion);
       mobileQuery.removeEventListener("change", updateMobile);
+      document.removeEventListener("visibilitychange", updateVisibility);
       observer?.disconnect();
       window.removeEventListener("scroll", updateScroll);
       if (frame) window.cancelAnimationFrame(frame);
+      contextCleanupRef.current?.();
+      contextCleanupRef.current = null;
     };
   }, []);
 
-  React.useEffect(() => {
-    const canvas = containerRef.current?.querySelector("canvas");
-    if (!canvas) return;
+  const animate = inView && documentVisible && !contextLost && !failed;
 
-    const handleContextLost = (event: Event) => {
-      event.preventDefault();
-      setContextLost(true);
-    };
-    const handleContextRestored = () => setContextLost(false);
-
-    canvas.addEventListener("webglcontextlost", handleContextLost);
-    canvas.addEventListener("webglcontextrestored", handleContextRestored);
-    return () => {
-      canvas.removeEventListener("webglcontextlost", handleContextLost);
-      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
-    };
-  }, [webglAvailable]);
-
-  const animate = active && !reducedMotion && !contextLost;
-  if (webglAvailable === false) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
-  if (webglAvailable === null) return <div className="three-hero-scene three-hero-static" aria-hidden="true"><span /></div>;
+  if (failed) return <StaticScene />;
 
   return (
-    <div ref={containerRef} className="three-hero-scene" aria-hidden="true"
+    <div
+      ref={containerRef}
+      className="three-hero-scene"
+      data-render-mode={contextLost ? "context-lost" : animate ? "running" : "paused"}
+      aria-hidden="true"
       onPointerMove={(event) => {
+        if (event.pointerType !== "mouse") return;
         const rect = event.currentTarget.getBoundingClientRect();
-        pointer.current.set((event.clientX - rect.left) / rect.width * 2 - 1, -((event.clientY - rect.top) / rect.height * 2 - 1));
+        if (!rect.width || !rect.height) return;
+        pointer.current.set(
+          ((event.clientX - rect.left) / rect.width) * 2 - 1,
+          -(((event.clientY - rect.top) / rect.height) * 2 - 1),
+        );
       }}
-      onPointerLeave={() => pointer.current.set(0, 0)}>
-      <SceneErrorBoundary onError={() => setWebglAvailable(false)}>
-        {contextLost && <div className="three-hero-static three-hero-context-fallback" aria-hidden="true"><span /></div>}
+      onPointerLeave={() => pointer.current.set(0, 0)}
+    >
+      <SceneErrorBoundary onError={() => setFailed(true)}>
+        {contextLost && <div className="three-hero-static three-hero-context-fallback"><span /></div>}
         <Canvas
           frameloop={animate ? "always" : "demand"}
           camera={{ position: [0, 0, 7.2], fov: 42 }}
           dpr={mobile ? 1 : [1, 1.25]}
-          gl={{ alpha: true, antialias: !mobile, powerPreference: "low-power", failIfMajorPerformanceCaveat: mobile }}
-          onCreated={() => {}}>
-          <React.Suspense fallback={null}><SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} /></React.Suspense>
+          gl={{ alpha: true, antialias: !mobile, powerPreference: "low-power" }}
+          fallback={<div className="three-hero-static three-hero-canvas-fallback"><span /></div>}
+          onCreated={({ gl, invalidate }) => {
+            const canvas = gl.domElement;
+            const handleContextLost = (event: Event) => {
+              event.preventDefault();
+              setContextLost(true);
+            };
+            const handleContextRestored = () => {
+              setContextLost(false);
+              invalidate();
+            };
+
+            canvas.addEventListener("webglcontextlost", handleContextLost);
+            canvas.addEventListener("webglcontextrestored", handleContextRestored);
+            contextCleanupRef.current = () => {
+              canvas.removeEventListener("webglcontextlost", handleContextLost);
+              canvas.removeEventListener("webglcontextrestored", handleContextRestored);
+            };
+          }}
+        >
+          <React.Suspense fallback={null}>
+            <SceneContents animate={animate} mobile={mobile} scroll={scroll} pointer={pointer} />
+          </React.Suspense>
         </Canvas>
       </SceneErrorBoundary>
     </div>
