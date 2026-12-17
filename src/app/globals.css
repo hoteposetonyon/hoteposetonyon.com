@@ -838,3 +838,37 @@ body,p,li,input,textarea,select,button {
   letter-spacing: .13em;
   text-transform: uppercase;
 }
+
+
+/* Animation lifecycle fixes: responsive fallback and motion-safe server rendering. */
+.three-hero-scene > .three-hero-static {
+  position: absolute;
+  inset: 0;
+}
+.three-hero-scene canvas {
+  will-change: transform;
+}
+.three-hero-canvas-fallback {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-opening {
+    display: none !important;
+  }
+  .three-hero-static span {
+    animation: none !important;
+    transform: none !important;
+  }
+  [data-motion-reveal="true"],
+  [data-motion-card="true"],
+  [data-motion-entrance="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+  }
+}
+
+html[data-cinematic-opening-hidden="true"] .cinematic-opening {
+  display: none !important;
+}
