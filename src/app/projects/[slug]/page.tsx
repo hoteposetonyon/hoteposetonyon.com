@@ -8,7 +8,7 @@ type Props = { params: Promise<{ slug: string }> };
 const auntyIre = {
   overview: "An AI-powered student ecosystem bringing academic assistance, research, learning, writing and everyday productivity into one connected experience.",
   focus: "AI assistance, research, academic organisation, writing and student productivity.",
-  statusNote: "Aunty Ire is in development. This case study presents the product vision, planned capabilities and design direction; it does not imply that every described feature is already released.",
+  statusNote: "Aunty Ire AI is live as a web application. The case study describes the product direction and capabilities; individual features may evolve as the application continues to develop.",
 };
 
 const details: Record<string, { overview: string; focus: string; statusNote: string }> = {
@@ -150,6 +150,7 @@ export default async function ProjectPage({ params }: Props) {
               <p className="case-tagline">More than an AI assistant. A smarter way to navigate student life.</p>
               <p className="case-lede">An AI-powered student ecosystem bringing academic assistance, research, learning, writing and everyday productivity into one connected experience.</p>
               <div className="case-tags"><span>AI Application</span><span>EdTech</span><span>SaaS</span><span>Productivity</span></div>
+              <a className="button button-primary case-live-link" href="https://auntyire.base44.app" target="_blank" rel="noopener noreferrer">Visit live application <span aria-hidden="true">↗</span></a>
             </div>
             <div className="case-hero-art" aria-label="Abstract illustration representing connected student tools">
               <div className="case-orbit orbit-a" /><div className="case-orbit orbit-b" /><div className="case-orbit orbit-c" />
@@ -157,7 +158,7 @@ export default async function ProjectPage({ params }: Props) {
               <span className="case-float float-chat">CHAT</span><span className="case-float float-study">STUDY</span><span className="case-float float-write">WRITE</span><span className="case-float float-research">RESEARCH</span>
             </div>
           </div>
-          <div className="case-cover-meta"><div><span>Project type</span><b>Product Design &amp; Development</b></div><div><span>Platform</span><b>Web Application</b></div><div><span>Status</span><b>In development</b></div></div>
+          <div className="case-cover-meta"><div><span>Project type</span><b>Product Design &amp; Development</b></div><div><span>Platform</span><b>Web Application</b></div><div><span>Status</span><b>Live application</b></div></div>
         </section>
 
         <section className="case-section" id="overview">
