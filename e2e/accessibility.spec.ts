@@ -197,3 +197,39 @@ test("all six writing readers reflow wrapped prose and retain editorial structur
   await page.goto("/writing/nigerian-youths-political-apathy", { waitUntil: "domcontentloaded" });
   await expect(page.locator(".writing-reader-preserve-breaks").first()).toBeVisible();
 });
+
+
+test("writing portfolio renders source tables and keeps citation systems distinct", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+
+  await page.goto("/writing/africa-un-security-council", { waitUntil: "domcontentloaded" });
+  const africaTables = page.locator(".writing-reader-body table.writing-reader-table");
+  await expect(africaTables).toHaveCount(2);
+  await expect(africaTables.nth(0).getByRole("columnheader", { name: "Countries" })).toBeVisible();
+  await expect(africaTables.nth(0).getByRole("row")).toHaveCount(6);
+  await expect(africaTables.nth(1).getByRole("columnheader", { name: /Recognized Number of Sovereign States/i })).toBeVisible();
+  await expect(africaTables.nth(1).getByRole("row")).toHaveCount(7);
+
+  await page.goto("/writing/nigerian-youths-political-apathy", { waitUntil: "domcontentloaded" });
+  const nigeriaTables = page.locator(".writing-reader-body table.writing-reader-table");
+  await expect(nigeriaTables).toHaveCount(3);
+  await expect(nigeriaTables.nth(0).getByRole("columnheader", { name: "Name" })).toBeVisible();
+  await expect(nigeriaTables.nth(1).getByRole("columnheader", { name: "Under 40 (%)" })).toBeVisible();
+  await expect(nigeriaTables.nth(2).getByRole("columnheader", { name: "House of Reps" })).toBeVisible();
+
+  await page.goto("/writing/jungle-justice", { waitUntil: "domcontentloaded" });
+  const footnotes = page.locator(".writing-reader-citation-entry");
+  await expect(footnotes).toHaveCount(14);
+  await expect(footnotes.first()).toContainText("¹");
+  await expect(footnotes.last()).toContainText("¹⁴");
+  await expect(page.locator(".writing-reader-reference-entry")).toHaveCount(0);
+
+  await page.goto("/writing/evolution-of-advertising", { waitUntil: "domcontentloaded" });
+  const advertisingReferences = page.locator(".writing-reader-reference-entry");
+  await expect(advertisingReferences).toHaveCount(5);
+  await expect(advertisingReferences.first()).toContainText("Brierley");
+  await expect(advertisingReferences.last()).toContainText("Tungate");
+
+  await page.goto("/writing/nigerian-youths-political-apathy", { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".writing-reader-reference-entry").count()).resolves.toBeGreaterThan(8);
+});
