@@ -32,7 +32,7 @@ export const products = [
   { slug: "arinade-ai", name: "Arinade AI", type: "AI product-building workspace", status: "Live" },
   { slug: "vintage-automations", name: "Vintage Automations", type: "Business automation concept", status: "In development" },
   { slug: "pocket-ledger", name: "Pocket Ledger", type: "Student finance management concept", status: "Concept" },
-  { slug: "home-find", name: "Home Find", type: "Digital product concept", status: "Concept" },
+  { slug: "home-find", name: "HomeFind", type: "Property discovery marketplace", status: "In development" },
 ];
 
 export const engagements = [
