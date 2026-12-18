@@ -35,6 +35,31 @@ const details: Record<string, { overview: string; focus: string; statusNote: str
   },
 };
 
+
+const arinadeCapabilities = [
+  { number: "01", title: "AI Product Assistant", intro: "A conversational workspace for turning early ideas into clearer product directions.", items: ["Explore app, website and landing-page ideas", "Refine product requirements through conversation", "Identify missing details and potential improvements", "Receive guidance on suitable platforms and tools"] },
+  { number: "02", title: "Research and Validation", intro: "A research-led stage for understanding the problem, audience and opportunity before committing to a build.", items: ["Explore the problem space and target users", "Research competitors and comparable products", "Assess feasibility and product assumptions", "Surface opportunities to strengthen the idea"], note: "Research and validation are part of the product workflow; individual research outputs should be checked for source quality and completeness." },
+  { number: "03", title: "Build Planning", intro: "Translate a refined idea into a practical product direction and implementation plan.", items: ["Feature and MVP scoping", "User journey and workflow planning", "Platform and technology recommendations", "Development priorities and next steps"] },
+  { number: "04", title: "Code and Project Analysis", intro: "A workspace for bringing an existing project into the conversation instead of starting from a blank prompt.", items: ["Upload code or project files for review", "Inspect project structure and implementation context", "Identify issues and improvement opportunities", "Discuss fixes, refinements and next development steps"], note: "Analysis quality depends on the files supplied and the context available to the assistant." },
+  { number: "05", title: "Design and Experience Direction", intro: "Support for shaping the product experience before and during implementation.", items: ["UI/UX direction and interface planning", "Page and screen structure", "Feature-to-interface mapping", "Usability and product refinement suggestions"] },
+  { number: "06", title: "Pitch and Documentation", intro: "Turn product thinking into a clearer, presentation-ready narrative.", items: ["Generate a product pitch document in PDF format", "Organise the problem, solution and product proposition", "Present product scope and planned capabilities", "Prepare a more coherent brief for stakeholders"] },
+  { number: "07", title: "Project Workspace", intro: "A central place to develop an idea over multiple conversations and stages.", items: ["Create and revisit product projects", "Keep the product conversation organised", "Move from idea exploration toward build and pitch", "Maintain continuity across product-development tasks"] },
+];
+const arinadeWorkflow = [
+  { title: "Start with an idea", text: "Describe an app, website, landing page or product problem in the AI workspace." },
+  { title: "Research and refine", text: "Explore the audience, problem, comparable products, feasibility and the changes that could make the idea stronger." },
+  { title: "Plan the product", text: "Shape the concept into a clearer scope, user experience, feature set and practical MVP direction." },
+  { title: "Build and analyse", text: "Use the assistant during development, share project code or files, and discuss implementation issues and improvements." },
+  { title: "Document and pitch", text: "Bring the product story together in a structured pitch document that can support presentation and further development." },
+];
+const arinadeChallenges = [
+  { title: "Turning vague ideas into buildable products", text: "Early product ideas are often incomplete. They may lack a defined audience, clear problem statement, realistic scope or a coherent feature set.", lesson: "The quality of the build depends heavily on the quality of the thinking that happens before it." },
+  { title: "Research before assumptions", text: "A convincing product concept needs more than an attractive interface. Research, competitor context and feasibility checks help expose assumptions that need further validation.", lesson: "Product decisions should be informed by evidence, with uncertainty made visible." },
+  { title: "Working with existing code", text: "Analysing an existing project requires enough context to understand its structure, dependencies and current implementation—not simply a pasted error message.", lesson: "Useful code assistance needs project context and a clear boundary between analysis and verified changes." },
+  { title: "Balancing breadth with focus", text: "A product-building assistant can easily become too broad if research, planning, design, code analysis and pitching are treated as unrelated features.", lesson: "A connected workflow makes a broad product feel like one coherent workspace." },
+  { title: "Communicating product value", text: "Ideas often remain difficult to explain even after substantial planning. A structured pitch helps make the problem, solution, audience and proposed product easier to understand.", lesson: "Documentation is part of product development, not an afterthought." },
+];
+
 const capabilities = [
   { number: "01", title: "AI Assistant", intro: "The central intelligence layer, organised around four specialised modes.", groups: [
     { name: "Chat", items: ["Conversational AI assistance", "Explanations and everyday questions", "Contextual conversations", "Saved conversation history"] },
@@ -111,6 +136,77 @@ export default async function ProjectPage({ params }: Props) {
     creator: { "@type": "Person", name: site.name, url: site.url },
     url: `${site.url}/projects/${slug}`,
   };
+
+
+  if (slug === "arinade-ai") {
+    return (
+      <main id="main-content" className="case-study-page arinade-case-study-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+        <div className="case-study-progress" aria-hidden="true"><span /></div>
+        <div className="container case-study-container">
+          <Link className="detail-back" href="/#work">← Back to Apps &amp; Products</Link>
+          <section className="case-hero" aria-labelledby="arinade-title">
+            <p className="case-eyebrow">02 / Project cover · AI product studio · SaaS</p>
+            <div className="case-hero-grid">
+              <div>
+                <p className="case-overline">From idea to product</p>
+                <h1 id="arinade-title">Arinade <span>AI</span><i>.</i></h1>
+                <p className="case-tagline">Think it through. Build it better. Pitch it clearly.</p>
+                <p className="case-lede">An AI-powered product-building workspace designed to help turn early ideas into researched, refined, buildable and pitch-ready digital products.</p>
+                <div className="case-tags"><span>AI Product Studio</span><span>App Building</span><span>Research</span><span>Code Analysis</span></div>
+                <a className="button button-primary arinade-live-link" href="https://arinade.base44.app/login" target="_blank" rel="noopener noreferrer">Visit live application <span aria-hidden="true">↗</span></a>
+              </div>
+              <div className="arinade-hero-art">
+                <div className="arinade-glow" />
+                <div className="arinade-orbit arinade-orbit-one" /><div className="arinade-orbit arinade-orbit-two" />
+                <div className="arinade-mark">A<span>✦</span></div>
+                <span className="arinade-float arinade-float-build">BUILD</span><span className="arinade-float arinade-float-research">RESEARCH</span><span className="arinade-float arinade-float-pitch">PITCH</span>
+              </div>
+            </div>
+            <div className="case-cover-meta"><div><span>Project type</span><b>AI Product Development Workspace</b></div><div><span>Platform</span><b>Web Application · Base44</b></div><div><span>Status</span><b>Live application</b></div></div>
+          </section>
+          <section className="case-section" id="overview">
+            <p className="case-section-index">02 / Project overview</p><div className="case-section-heading"><h2>Making the journey from <em>idea to execution.</em></h2><p>A connected workspace for the thinking, building and communication behind digital products.</p></div>
+            <div className="case-prose-grid"><div><p>Building a digital product involves much more than writing a prompt or generating an interface. An idea needs to be understood, researched, tested against real constraints, translated into a useful experience and shaped into something that can actually be built.</p><p>For independent builders and early-stage founders, these stages can become fragmented across research tools, AI chats, design applications, code editors and presentation documents.</p></div><div><p>Arinade AI was conceived as a product-building assistant that brings these activities into a more connected workflow. It supports the journey from exploring an initial idea to refining the concept, planning an MVP, analysing project code and preparing a pitch.</p><p>The ambition is not simply to generate more software, but to help people make better product decisions at each stage.</p></div></div>
+            <div className="case-vision"><span>THE VISION</span><p>Give builders one intelligent workspace to think through an idea, develop the product and communicate its value.</p></div>
+            <div className="case-problem-solution"><article><span>THE PROBLEM</span><h3>Product building is fragmented.</h3><ul><li>Ideas are difficult to translate into clear requirements.</li><li>Research and validation are often disconnected from development.</li><li>Choosing the right platform and technical approach can be confusing.</li><li>Existing code needs context-aware review and improvement.</li><li>Product plans are not always easy to communicate to stakeholders.</li></ul></article><article><span>THE RESPONSE</span><h3>A connected product studio.</h3><p>Arinade AI brings ideation, research, planning, code analysis and pitching into one product-development journey.</p><p>It is designed to support the decisions around building—not just the act of generating code.</p></article></div>
+          </section>
+          <section className="case-section" id="features">
+            <p className="case-section-index">03 / Features and capabilities</p><div className="case-section-heading"><h2>One workspace. <em>Every stage of the idea.</em></h2><p>A set of connected capabilities supporting product thinking and execution.</p></div>
+            <div className="case-feature-grid">{arinadeCapabilities.map((feature)=><article className="case-feature" key={feature.number}><div className="case-feature-top"><span>{feature.number}</span><span>CAPABILITY</span></div><h3>{feature.title}</h3><p>{feature.intro}</p>{feature.items&&<ul>{feature.items.map(item=><li key={item}>{item}</li>)}</ul>}{feature.note&&<p className="case-feature-note">{feature.note}</p>}</article>)}</div>
+          </section>
+          <section className="case-section" id="interface">
+            <p className="case-section-index">04 / User interface showcase</p><div className="case-section-heading"><h2>A focused environment for <em>creative problem-solving.</em></h2><p>The supplied product visuals show Arinade's interface direction across its studio, dashboard and product workflows.</p></div>
+            <figure className="arinade-showcase-image"><img src="/images/arinade/arinade-studio.webp" alt="Arinade AI Product Studio interface showcase with mobile screens and product-building workflow" loading="lazy" /><figcaption>Arinade AI Product Studio — concept and interface showcase.</figcaption></figure>
+            <figure className="arinade-showcase-image arinade-showcase-secondary"><img src="/images/arinade/arinade-case.webp" alt="Arinade AI Build, Analyse, Improve and Pitch product interface showcase" loading="lazy" /><figcaption>Arinade AI — Build, Analyse, Improve and Pitch.</figcaption></figure>
+            <div className="case-visual-language"><div className="arinade-palette"><span/><span/><span/><span/><span/><span/></div><div><h3>The visual language</h3><p>Arinade uses a dark, high-contrast product-studio aesthetic built around deep midnight tones, electric violet, luminous purple and restrained pink highlights. Glowing gradients and rounded interface surfaces create energy, while clear typography and structured panels keep the experience focused on the work.</p><p>The visual direction positions Arinade as a modern AI workspace for makers—expressive and technical without feeling like a generic developer dashboard.</p></div></div>
+          </section>
+          <section className="case-section" id="workflow">
+            <p className="case-section-index">05 / Product experience and workflow</p><div className="case-section-heading"><h2>From first thought to <em>presentable product.</em></h2><p>A practical sequence that connects exploration, development and communication.</p></div>
+            <div className="case-timeline">{arinadeWorkflow.map((step,i)=><article key={step.title}><span className="case-step-number">0{i+1}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></article>)}</div>
+            <div className="case-vision case-workflow-note"><span>THE PRODUCT-BUILDING LOOP</span><p>Research can sharpen the idea, planning can guide the build, code analysis can reveal what needs attention, and the pitch can communicate the value of the work.</p><small>The aim is to keep these stages connected rather than treating them as isolated tools.</small></div>
+          </section>
+          <section className="case-section" id="challenges">
+            <p className="case-section-index">06 / Challenges and lessons</p><div className="case-section-heading"><h2>Building an assistant that understands <em>the whole process.</em></h2><p>Product lessons from connecting strategy, research, design, code and communication.</p></div>
+            <div className="case-challenge-list">{arinadeChallenges.map((item,i)=><article key={item.title}><span>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p><blockquote><b>LESSON</b>{item.lesson}</blockquote></div></article>)}</div>
+          </section>
+          <section className="case-section" id="technology">
+            <p className="case-section-index">07 / Technology and development</p><div className="case-section-heading"><h2>AI-assisted product development, <em>with context.</em></h2><p>Using an AI application-building platform to bring the product studio into a working web experience.</p></div>
+            <div className="case-tech-panel"><div><span>PRIMARY DEVELOPMENT PLATFORM</span><strong>Base44</strong><small>AI-assisted application building</small></div><div className="case-tech-stack"><span>PRODUCT TECHNOLOGY AREAS</span><ul><li>Conversational AI workflows</li><li>Web research and information retrieval</li><li>Project and code-file analysis</li><li>Product planning and documentation</li><li>PDF pitch generation</li><li>AI-assisted UI/UX and development guidance</li><li>Platform and technology recommendations</li></ul></div></div>
+            <div className="case-tech-copy"><p>Arinade AI is built on Base44, using an AI-assisted application-building approach to develop the product workspace. The product direction brings together conversational assistance, research, project context and document generation.</p><p>The broader workflow has been shaped around tools and platforms used in modern product development, including Base44, Lovable, Replit, Bolt, v0, Vercel, Supabase and Firebase. These are part of the platform knowledge and recommendation context—not a claim that every service is directly integrated into the live application.</p></div>
+            <div className="case-role"><span>MY ROLE</span><p>I developed the product concept, mapped the product workflow, shaped the feature direction and led the AI-assisted build using Base44.</p><small>The project reflects my interest in product thinking, AI application development, research-led decision-making and turning ideas into practical digital experiences.</small></div>
+          </section>
+          <section className="case-conclusion" id="conclusion">
+            <p className="case-section-index">08 / Project conclusion</p><p className="case-overline">Build with clarity. Improve with context.</p><h2>Ideas deserve<br/><em>more than a prompt.</em><br/>They deserve a process.</h2>
+            <p>Arinade AI explores a more connected approach to building digital products—one that gives attention to the thinking, research and decisions that shape the final experience.</p>
+            <p>By bringing idea development, research, planning, code analysis and pitching into one workspace, the product aims to make the journey from concept to execution more structured and accessible.</p>
+            <strong>Arinade AI is built around one belief: better products begin with better thinking.</strong>
+            <div className="case-conclusion-footer"><span>ARINADE AI / PRODUCT CASE STUDY</span><a href="https://arinade.base44.app/login" target="_blank" rel="noopener noreferrer">Visit Arinade AI ↗</a></div>
+          </section>
+        </div>
+      </main>
+    );
+  }
 
   if (slug !== "aunty-ire-ai") {
     return (
