@@ -29,9 +29,9 @@ const details: Record<string, { overview: string; focus: string; statusNote: str
     statusNote: "This is an early-stage concept, not a launched financial product.",
   },
   "home-find": {
-    overview: "A digital product concept exploring a more useful way to discover and organize housing options.",
-    focus: "Housing discovery and property information organization.",
-    statusNote: "This is a concept-stage project. Further scope and implementation details are not yet published.",
+    overview: "A property discovery marketplace designed to help people explore homes, student accommodation, land and commercial spaces through location-led search, useful filters and practical affordability tools.",
+    focus: "Property discovery, listing presentation, search and filtering, and affordability planning.",
+    statusNote: "HomeFind is in development. The linked Lovable preview provides access to the current product experience; this case study distinguishes demonstrated interface capabilities from the wider marketplace roadmap.",
   },
 };
 
@@ -210,76 +210,128 @@ export default async function ProjectPage({ params }: Props) {
   if (slug === "home-find") {
     return (
       <main id="main-content" className="case-study-page homefind-case-study-page">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\\\u003c") }} />
         <div className="case-study-progress" aria-hidden="true"><span /></div>
         <div className="container case-study-container">
           <Link className="detail-back" href="/#work">← Back to Apps &amp; Products</Link>
+
           <section className="case-hero" aria-labelledby="homefind-title">
-            <p className="case-eyebrow">03 / Project cover · Property technology · Marketplace</p>
-            <div className="case-hero-grid">
+            <p className="case-eyebrow">05 / Product case study · PropTech · Marketplace</p>
+            <div className="case-hero-grid homefind-cover-grid">
               <div>
-                <p className="case-overline">Find your next place in Nigeria</p>
+                <p className="case-overline">Property discovery, made clearer</p>
                 <h1 id="homefind-title">Home<span>Find</span><i>.</i></h1>
                 <p className="case-tagline">Your next property starts here.</p>
-                <p className="case-lede">A property discovery marketplace designed to make it easier to find homes, hostels, land, offices and shops across Nigeria—with clearer listing information and practical tools for making informed property decisions.</p>
-                <div className="case-tags"><span>PropTech</span><span>Real Estate</span><span>Property Discovery</span><span>Nigeria</span></div>
+                <p className="case-lede">A web-first property marketplace bringing location-led discovery, visual listings and practical affordability tools into one experience—starting in Lagos, with a wider Nigerian market in view.</p>
+                <div className="case-tags"><span>PropTech</span><span>Real estate</span><span>Marketplace</span><span>Web application</span></div>
+                <a className="button button-primary homefind-live-link" href="https://preview--home-find-hunt.lovable.app/" target="_blank" rel="noopener noreferrer">Explore HomeFind preview <span aria-hidden="true">↗</span></a>
               </div>
-              <div className="homefind-hero-art" aria-label="HomeFind brand illustration">
-                <div className="homefind-sun" /><div className="homefind-house"><span/><i/><b/></div>
-                <div className="homefind-hero-label">DISCOVER · COMPARE · FIND HOME</div>
-              </div>
+              <aside className="homefind-cover-panel" aria-label="HomeFind product summary">
+                <div className="homefind-cover-panel-top"><span>PRODUCT SNAPSHOT</span><span>01 — 05</span></div>
+                <p className="homefind-cover-statement">Find a place.<br/><em>Understand the options.</em></p>
+                <div className="homefind-cover-categories">
+                  <span>Homes</span><span>Student accommodation</span><span>Land</span><span>Offices</span><span>Shops</span>
+                </div>
+                <div className="homefind-cover-footer"><span>INITIAL MARKET</span><strong>Lagos, Nigeria</strong></div>
+              </aside>
             </div>
-            <div className="case-cover-meta"><div><span>Product</span><b>Property discovery marketplace</b></div><div><span>Initial market</span><b>Lagos, Nigeria</b></div><div><span>Development</span><b>Web-first · Mobile-responsive</b></div></div>
+            <div className="case-cover-meta">
+              <div><span>Product type</span><b>Property discovery marketplace</b></div>
+              <div><span>Build platform</span><b>Lovable · Web-first</b></div>
+              <div><span>Project status</span><b>In development</b></div>
+            </div>
           </section>
+
           <section className="case-section" id="overview">
-            <p className="case-section-index">02 / Project overview</p><div className="case-section-heading"><h2>Property discovery with <em>more clarity.</em></h2><p>Bringing everyday property search, useful listing details and practical decision tools into one experience.</p></div>
-            <div className="case-prose-grid"><div><p>Finding a suitable property can involve scattered listings, unclear pricing, incomplete descriptions and repeated conversations just to understand the basics. People searching for homes, student accommodation, land or commercial spaces need a more organised way to explore what is available.</p><p>HomeFind is being developed as a Nigeria-focused property marketplace, beginning with Lagos while keeping the product structure ready to expand nationwide.</p></div><div><p>The experience is designed around visual property discovery: search by location, browse property categories, review listing cards and narrow results with practical filters. It also introduces affordability tools to help people think beyond the advertised rent or sale price.</p><p>The goal is a more transparent and approachable starting point for property seekers, while giving agents and owners a structured way to present their listings.</p></div></div>
-            <div className="case-vision"><span>THE PRODUCT VISION</span><p>Make property discovery across Nigeria simpler, clearer and more useful—from the first search to the next informed decision.</p></div>
-            <div className="case-problem-solution"><article><span>THE CHALLENGE</span><h3>Searching is only the beginning.</h3><ul><li>Property information can be fragmented across multiple channels.</li><li>Prices and key property details are not always easy to compare.</li><li>Searchers need relevant categories and location-based discovery.</li><li>Renters need to understand what they can realistically afford.</li></ul></article><article><span>THE APPROACH</span><h3>A structured property marketplace.</h3><p>HomeFind combines category-led browsing, location search, clear listing cards, filters and affordability calculators in a single mobile-friendly experience.</p><p>The marketplace is designed for property seekers, agents and owners listing their own properties, alongside clearly managed advertising placements.</p></article></div>
+            <p className="case-section-index">02 / Project overview</p>
+            <div className="case-section-heading"><h2>Making property search feel <em>less fragmented.</em></h2><p>A single starting point for discovering, comparing and evaluating different kinds of property.</p></div>
+            <div className="case-prose-grid">
+              <div><p>Property discovery can become unnecessarily difficult when listings are spread across different channels, essential details are inconsistent and people have to ask repeated questions before they can compare their options. The challenge is not simply finding a listing; it is understanding whether a property is relevant, suitable and financially realistic.</p><p>HomeFind is being developed as a property discovery marketplace with a Lagos-first approach and a structure intended to support wider coverage across Nigeria.</p></div>
+              <div><p>The product brings location search, property categories, visual listing cards and practical filters into a connected browsing experience. It also introduces financial planning tools so that a search can consider affordability—not just the advertised price.</p><p>The wider marketplace direction supports property seekers, real-estate agents and owners listing their own properties, with advertising treated as a distinct part of the ecosystem.</p></div>
+            </div>
+            <div className="case-vision"><span>THE PRODUCT VISION</span><p>Help people move from “what is available?” to “which option actually works for me?” with clearer property information and more useful discovery tools.</p></div>
+            <div className="case-problem-solution">
+              <article><span>THE PROBLEM SPACE</span><h3>Too much searching. Not enough clarity.</h3><ul><li>Property options are encountered across disconnected channels.</li><li>Location, price and property details can be difficult to compare consistently.</li><li>People need filters that reflect practical requirements, not just broad categories.</li><li>Renters and buyers need a clearer way to think about affordability.</li></ul></article>
+              <article><span>THE PRODUCT RESPONSE</span><h3>Discovery with decision support.</h3><p>HomeFind combines location-led search, category browsing, image-forward listings, practical filters and affordability calculators in one responsive web experience.</p><p>It is designed to make the first stages of a property decision more organised while giving advertisers a clearer way to present relevant properties.</p></article>
+            </div>
           </section>
+
           <section className="case-section" id="features">
-            <p className="case-section-index">03 / Features and capabilities</p><div className="case-section-heading"><h2>Explore properties. <em>Make informed choices.</em></h2><p>Core product experiences visible in the current HomeFind walkthrough.</p></div>
+            <p className="case-section-index">03 / Features and capabilities</p>
+            <div className="case-section-heading"><h2>From broad search to <em>better shortlists.</em></h2><p>The current preview and supplied walkthrough inform the product capabilities described here. Roadmap items are identified separately.</p></div>
             <div className="case-feature-grid">
-              <article className="case-feature"><div className="case-feature-top"><span>01</span><span>DISCOVERY</span></div><h3>Location-based search</h3><p>A prominent search experience helps visitors begin with a city, area or specific street.</p><ul><li>Search by city, area or street</li><li>Location-led property discovery</li><li>Search entry point on the homepage and category pages</li></ul></article>
-              <article className="case-feature"><div className="case-feature-top"><span>02</span><span>CATEGORIES</span></div><h3>Property categories</h3><p>Distinct categories help people focus on the type of space they need.</p><ul><li>Hostels and student accommodation</li><li>Land</li><li>Offices</li><li>Shops and commercial spaces</li><li>Rent and sale listing types</li></ul></article>
-              <article className="case-feature"><div className="case-feature-top"><span>03</span><span>LISTINGS</span></div><h3>Visual property cards</h3><p>Image-led listing cards surface the most useful details before a visitor opens a property.</p><ul><li>Property photography and image counts</li><li>Price and rental period</li><li>Property title and location</li><li>Room, land or floor-area details where relevant</li><li>Category and rent/sale labels</li></ul></article>
-              <article className="case-feature"><div className="case-feature-top"><span>04</span><span>REFINEMENT</span></div><h3>Property filters</h3><p>Filter controls help narrow a broad collection into a more relevant shortlist.</p><ul><li>Budget range</li><li>Room-count selection</li><li>Amenities including water, power, security and parking</li><li>Internet, furnishing and property-feature options</li><li>Reset filters</li></ul></article>
-              <article className="case-feature"><div className="case-feature-top"><span>05</span><span>AFFORDABILITY</span></div><h3>Rent affordability calculator</h3><p>A practical tool helps renters estimate a sustainable rent using their income and existing commitments.</p><ul><li>Monthly take-home pay</li><li>Other monthly commitments</li><li>Yearly rent under consideration</li><li>Comfortable annual rent estimate</li><li>Monthly equivalent and suggested savings</li></ul></article>
-              <article className="case-feature"><div className="case-feature-top"><span>06</span><span>FINANCIAL TOOLS</span></div><h3>Mortgage calculator</h3><p>A mortgage calculation view presents a repayment breakdown to support early financial planning.</p><ul><li>Loan amount</li><li>Total interest</li><li>Total amount repayable</li><li>Estimated monthly income needed</li></ul></article>
-              <article className="case-feature"><div className="case-feature-top"><span>07</span><span>TRUST &amp; CLARITY</span></div><h3>Plain, honest details</h3><p>Product messaging reinforces the importance of useful, understandable property information.</p><ul><li>Clear pricing presentation</li><li>Real property photographs</li><li>Useful nearby information</li><li>Practical property details</li></ul></article>
-              <article className="case-feature"><div className="case-feature-top"><span>08</span><span>ACCESS</span></div><h3>Mobile-first navigation</h3><p>The recorded experience uses compact navigation to keep key marketplace functions within reach.</p><ul><li>Home and Browse</li><li>Calculator access</li><li>Sign-in entry point</li><li>Responsive category and filter layouts</li></ul></article>
+              <article className="case-feature"><div className="case-feature-top"><span>01</span><span>DISCOVERY</span></div><h3>Location-led search</h3><p>Search begins with the place a person wants to live, work or invest in.</p><ul><li>Search by city, area or street</li><li>Location-first discovery</li><li>Clear entry points from the homepage and browsing experience</li></ul></article>
+              <article className="case-feature"><div className="case-feature-top"><span>02</span><span>CATEGORIES</span></div><h3>Multiple property types</h3><p>Category choices help visitors focus on the kind of property they need.</p><ul><li>Houses and apartments</li><li>Hostels and student accommodation</li><li>Land</li><li>Offices</li><li>Shops and commercial spaces</li><li>Rent and sale options</li></ul></article>
+              <article className="case-feature"><div className="case-feature-top"><span>03</span><span>LISTING EXPERIENCE</span></div><h3>Visual property listings</h3><p>Image-led cards make it easier to scan options before opening an individual listing.</p><ul><li>Property photographs and image counts</li><li>Price and rental period</li><li>Property title and location</li><li>Relevant room, floor or land details</li><li>Clear category and transaction labels</li></ul></article>
+              <article className="case-feature"><div className="case-feature-top"><span>04</span><span>REFINEMENT</span></div><h3>Practical search filters</h3><p>Filters help turn a broad set of listings into a more relevant shortlist.</p><ul><li>Budget range</li><li>Room count where applicable</li><li>Water, power and security</li><li>Parking and internet</li><li>Furnishing and other property amenities</li><li>Reset filters</li></ul></article>
+              <article className="case-feature"><div className="case-feature-top"><span>05</span><span>AFFORDABILITY</span></div><h3>Rent affordability calculator</h3><p>A planning tool that considers income and commitments alongside the rent being considered.</p><ul><li>Monthly take-home income</li><li>Existing monthly commitments</li><li>Annual rent under consideration</li><li>Suggested comfortable rent range</li><li>Monthly equivalent and savings context</li></ul></article>
+              <article className="case-feature"><div className="case-feature-top"><span>06</span><span>FINANCIAL PLANNING</span></div><h3>Mortgage calculator</h3><p>A repayment view for exploring the financial implications of a potential mortgage.</p><ul><li>Loan amount and repayment assumptions</li><li>Estimated monthly repayment</li><li>Total interest and amount repayable</li><li>Income context for planning</li></ul></article>
             </div>
+            <div className="case-mobile-note homefind-feature-note"><b>Product principle</b><p>Show the information people need to make an initial comparison, then make it easy to refine the search. The interface should reduce friction without overwhelming the visitor with controls.</p></div>
           </section>
+
           <section className="case-section" id="experience">
-            <p className="case-section-index">04 / Product experience</p><div className="case-section-heading"><h2>Designed around the <em>property search journey.</em></h2><p>The current interface connects discovery, comparison and affordability in a straightforward flow.</p></div>
+            <p className="case-section-index">04 / Product experience</p>
+            <div className="case-section-heading"><h2>A search journey built around <em>real decisions.</em></h2><p>The product experience connects discovery, evaluation and financial consideration.</p></div>
             <div className="case-timeline">
-              <article><span className="case-step-number">01</span><div><h3>Arrive and search</h3><p>The homepage introduces HomeFind and invites visitors to search by location or start from a property category.</p></div></article>
-              <article><span className="case-step-number">02</span><div><h3>Choose a category</h3><p>Visitors explore hostels, land, offices or shops, then switch between rent and sale where applicable.</p></div></article>
-              <article><span className="case-step-number">03</span><div><h3>Browse and compare</h3><p>Listing cards present property imagery, prices, locations and relevant details in a consistent format.</p></div></article>
-              <article><span className="case-step-number">04</span><div><h3>Refine the results</h3><p>Budget, room count and amenity filters help narrow the options to properties that better match the search.</p></div></article>
-              <article><span className="case-step-number">05</span><div><h3>Check affordability</h3><p>Rent and mortgage calculators provide additional context for planning the financial side of a property decision.</p></div></article>
+              <article><span className="case-step-number">01</span><div><h3>Start with a location</h3><p>Visitors enter a city, area or street to focus the search around where they want to be.</p></div></article>
+              <article><span className="case-step-number">02</span><div><h3>Select the property type</h3><p>They choose the relevant category—residential, student accommodation, land or commercial—and whether they are looking to rent or buy.</p></div></article>
+              <article><span className="case-step-number">03</span><div><h3>Scan the available options</h3><p>Visual cards bring photographs, price, location and key property details together for faster comparison.</p></div></article>
+              <article><span className="case-step-number">04</span><div><h3>Refine the shortlist</h3><p>Budget, room and amenity filters help narrow the results around the visitor's requirements.</p></div></article>
+              <article><span className="case-step-number">05</span><div><h3>Consider affordability</h3><p>Rent and mortgage calculators add financial context to the property decision.</p></div></article>
             </div>
           </section>
+
           <section className="case-section" id="marketplace">
-            <p className="case-section-index">05 / Marketplace structure</p><div className="case-section-heading"><h2>Three roles. <em>One property marketplace.</em></h2><p>A clear role model keeps the platform focused on the people who use it.</p></div>
-            <div className="case-problem-solution"><article><span>PROPERTY SEEKERS</span><h3>Find the right space.</h3><p>Search, browse, filter, compare listings, save options and contact the relevant advertiser through supported contact channels.</p></article><article><span>AGENTS &amp; OWNERS</span><h3>Present properties clearly.</h3><p>Real-estate agents and owners listing their own properties can publish structured listings with photographs, pricing, location and property details.</p></article></div>
-            <div className="case-vision"><span>ADVERTISING</span><p>Advertising placements provide a separate route for relevant property-related businesses to reach an audience without confusing paid promotion with ordinary property listings.</p></div>
+            <p className="case-section-index">05 / Marketplace model</p>
+            <div className="case-section-heading"><h2>Three participant groups. <em>One marketplace.</em></h2><p>A role structure that keeps the product understandable while serving both sides of property discovery.</p></div>
+            <div className="case-problem-solution">
+              <article><span>PROPERTY SEEKERS</span><h3>Discover and compare.</h3><p>Explore categories, search by location, filter options and evaluate listings. The product direction includes saved properties and clear ways to contact the advertiser.</p></article>
+              <article><span>AGENTS AND OWNERS</span><h3>Present properties.</h3><p>Real-estate agents and owners listing their own properties are treated as one advertiser group, with structured property information, pricing, location and photographs.</p></article>
+            </div>
+            <div className="case-vision"><span>ADVERTISERS</span><p>Property-related businesses can use distinct advertising placements. Paid promotion should remain recognisable as advertising rather than being confused with ordinary organic listings.</p></div>
+            <div className="case-tech-copy"><p>The intended role model has three groups: property seekers, real-estate agents (including owners listing their own properties), and advertisers. There is no separate landlord account type in the product model.</p></div>
           </section>
+
           <section className="case-section" id="design">
-            <p className="case-section-index">06 / Visual identity and UI/UX</p><div className="case-section-heading"><h2>A familiar, confident <em>property experience.</em></h2><p>Forest green, warm ivory and muted gold form the foundation of HomeFind&apos;s visual language.</p></div>
-            <div className="case-visual-language homefind-visual-language"><div className="homefind-palette"><span/><span/><span/><span/><span/></div><div><h3>Forest green, ivory and muted gold</h3><p>The interface pairs a warm, approachable ivory canvas with forest-green navigation and primary actions. Muted gold highlights search controls and small points of emphasis, while generous white cards, rounded corners and restrained shadows keep the property imagery at the centre of the experience.</p><p>The visual direction is intended to feel trustworthy and distinctly property-focused—not overly decorative or like a generic listing directory.</p></div></div>
+            <p className="case-section-index">06 / Visual identity and UI/UX</p>
+            <div className="case-section-heading"><h2>A calm, confident <em>property experience.</em></h2><p>Designed to feel approachable, trustworthy and practical, with the property imagery—not decoration—doing the visual work.</p></div>
+            <div className="case-visual-language homefind-visual-language">
+              <div className="homefind-palette"><span/><span/><span/><span/><span/></div>
+              <div><h3>Forest green, warm ivory and muted gold</h3><p>Forest green anchors navigation and primary actions. Warm ivory gives the interface a softer canvas, while muted gold is reserved for selected highlights and small moments of emphasis. Clean white cards and restrained shadows keep listings easy to scan.</p><p>Rounded components, clear hierarchy and generous spacing support a mobile-friendly browsing experience. The identity should feel like a considered property product—not a generic directory or a decorative logo exercise.</p></div>
+            </div>
           </section>
-          <section className="case-section" id="technology">
-            <p className="case-section-index">07 / Development approach</p><div className="case-section-heading"><h2>Built web-first, <em>ready to grow.</em></h2><p>A marketplace foundation designed around practical discovery and a Lagos-first launch.</p></div>
-            <div className="case-tech-panel"><div><span>BUILD APPROACH</span><strong>Lovable</strong><small>AI-assisted product development</small></div><div className="case-tech-stack"><span>PRODUCT FOUNDATIONS</span><ul><li>Responsive web experience</li><li>Location and category-led property discovery</li><li>Listing presentation and filtering</li><li>Affordability and mortgage calculations</li><li>Role-based marketplace direction</li><li>Moderation and listing quality principles</li><li>Search visibility and structured location content</li></ul></div></div>
-            <div className="case-tech-copy"><p>HomeFind is being shaped as a web-first platform, beginning with Lagos and structured for broader Nigerian coverage. The current walkthrough demonstrates the public-facing discovery experience and its financial planning tools.</p><p>The wider product direction includes account experiences for property seekers and advertisers, direct phone or WhatsApp contact, built-in messaging, listing moderation and search-friendly location pages. These are roadmap capabilities and should not be mistaken for fully verified live functionality solely on the basis of this walkthrough.</p></div>
-            <div className="case-role"><span>PRODUCT DIRECTION</span><p>HomeFind is a product initiative focused on property discovery, real-estate marketplace design and practical tools that support better housing and commercial property decisions.</p><small>The project prioritises clear information, mobile usability, trust and a marketplace structure that can expand beyond its initial Lagos focus.</small></div>
+
+          <section className="case-section" id="development">
+            <p className="case-section-index">07 / Development approach</p>
+            <div className="case-section-heading"><h2>Web-first, <em>Lagos-first, nationwide-ready.</em></h2><p>Start with a focused market and build a structure that can expand responsibly.</p></div>
+            <div className="case-tech-panel">
+              <div><span>BUILD PLATFORM</span><strong>Lovable</strong><small>AI-assisted web application development</small></div>
+              <div className="case-tech-stack"><span>PRODUCT FOUNDATIONS</span><ul><li>Responsive web application</li><li>Location and category-led discovery</li><li>Property listing and search filters</li><li>Affordability and mortgage tools</li><li>Role-based marketplace structure</li><li>Listing quality and moderation direction</li><li>Search-friendly location content</li></ul></div>
+            </div>
+            <div className="case-tech-copy"><p>The product is being developed as a web-first marketplace, with Lagos as the initial market and the information architecture intended to support wider Nigerian coverage.</p><p>The supplied walkthrough demonstrates the public discovery interface and financial calculators. Accounts, advertiser workflows, direct phone or WhatsApp contact, built-in messaging, moderation operations and broader marketplace administration remain part of the wider product direction unless verified in the live preview.</p></div>
+            <div className="case-role"><span>PRODUCT DIRECTION</span><p>HomeFind is a product initiative focused on making property discovery more organised and helping people evaluate options with better context.</p><small>Its development priorities are clarity, mobile usability, useful property information, trust and a marketplace model that can scale beyond the initial launch area.</small></div>
           </section>
+
+          <section className="case-section" id="challenges">
+            <p className="case-section-index">08 / Challenges and lessons</p>
+            <div className="case-section-heading"><h2>Designing for a high-consideration <em>decision.</em></h2><p>Property search is not a casual browse. The interface has to support comparison, confidence and practical constraints.</p></div>
+            <div className="case-challenge-list">
+              <article><span>01</span><div><h3>Balancing breadth and focus</h3><p>Residential, student, land and commercial searches have different information needs. A single marketplace must support those differences without making the experience feel fragmented.</p><blockquote><b>LESSON</b>Use a shared discovery framework while allowing category-specific details where they matter.</blockquote></div></article>
+              <article><span>02</span><div><h3>Making listings comparable</h3><p>People cannot make useful comparisons when prices, locations, images and property details are presented inconsistently.</p><blockquote><b>LESSON</b>Structured listing information is a core product feature, not merely a publishing form.</blockquote></div></article>
+              <article><span>03</span><div><h3>Building trust into discovery</h3><p>Property decisions involve significant money and personal risk. The product must avoid implying that a listing is verified unless an actual verification process supports that claim.</p><blockquote><b>LESSON</b>Trust requires clear information, transparent status labels and operational moderation—not visual polish alone.</blockquote></div></article>
+              <article><span>04</span><div><h3>Supporting financial reality</h3><p>The advertised price is only one part of affordability. Renters and buyers need tools that help them think about income, commitments and repayment assumptions.</p><blockquote><b>LESSON</b>Decision-support tools can make a marketplace more useful than a simple directory of listings.</blockquote></div></article>
+            </div>
+          </section>
+
           <section className="case-conclusion" id="conclusion">
-            <p className="case-section-index">08 / Project conclusion</p><p className="case-overline">Find with clarity. Choose with confidence.</p><h2>Your next property<br/><em>starts here.</em></h2>
-            <p>HomeFind brings property search, listing information and affordability tools into one accessible experience. Its direction is grounded in the everyday needs of people looking for a place to live, work, invest or build.</p>
-            <p>As the platform develops, the focus remains on making property information easier to discover, understand and act on across Nigeria.</p>
-            <strong>HomeFind is building a clearer starting point for Nigeria&apos;s property search journey.</strong>
-            <div className="case-conclusion-footer"><span>HOMEFIND / PRODUCT CASE STUDY</span><span>LAGOS, NIGERIA</span></div>
+            <p className="case-section-index">09 / Project conclusion</p>
+            <p className="case-overline">Discover. Compare. Find home.</p>
+            <h2>Your next property<br/><em>starts here.</em></h2>
+            <p>HomeFind brings property discovery, listing information and affordability planning into one accessible web experience. It is being shaped around the practical questions people ask when searching for a place to live, study, work, invest or build.</p>
+            <p>The ambition is not simply to show more listings. It is to make the options easier to understand, compare and act on—starting in Lagos and growing across Nigeria.</p>
+            <strong>HomeFind is building a clearer starting point for property decisions.</strong>
+            <div className="case-conclusion-footer"><span>HOMEFIND / PRODUCT CASE STUDY</span><a href="https://preview--home-find-hunt.lovable.app/" target="_blank" rel="noopener noreferrer">Explore product preview ↗</a></div>
           </section>
         </div>
       </main>
