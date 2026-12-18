@@ -265,7 +265,7 @@ export default async function ProjectPage({ params }: Props) {
             <div className="case-vision"><span>ADVERTISING</span><p>Advertising placements provide a separate route for relevant property-related businesses to reach an audience without confusing paid promotion with ordinary property listings.</p></div>
           </section>
           <section className="case-section" id="design">
-            <p className="case-section-index">06 / Visual identity and UI/UX</p><div className="case-section-heading"><h2>A familiar, confident <em>property experience.</em></h2><p>Forest green, warm ivory and muted gold form the foundation of HomeFind's visual language.</p></div>
+            <p className="case-section-index">06 / Visual identity and UI/UX</p><div className="case-section-heading"><h2>A familiar, confident <em>property experience.</em></h2><p>Forest green, warm ivory and muted gold form the foundation of HomeFind&apos;s visual language.</p></div>
             <div className="case-visual-language homefind-visual-language"><div className="homefind-palette"><span/><span/><span/><span/><span/></div><div><h3>Forest green, ivory and muted gold</h3><p>The interface pairs a warm, approachable ivory canvas with forest-green navigation and primary actions. Muted gold highlights search controls and small points of emphasis, while generous white cards, rounded corners and restrained shadows keep the property imagery at the centre of the experience.</p><p>The visual direction is intended to feel trustworthy and distinctly property-focused—not overly decorative or like a generic listing directory.</p></div></div>
           </section>
           <section className="case-section" id="technology">
@@ -278,7 +278,7 @@ export default async function ProjectPage({ params }: Props) {
             <p className="case-section-index">08 / Project conclusion</p><p className="case-overline">Find with clarity. Choose with confidence.</p><h2>Your next property<br/><em>starts here.</em></h2>
             <p>HomeFind brings property search, listing information and affordability tools into one accessible experience. Its direction is grounded in the everyday needs of people looking for a place to live, work, invest or build.</p>
             <p>As the platform develops, the focus remains on making property information easier to discover, understand and act on across Nigeria.</p>
-            <strong>HomeFind is building a clearer starting point for Nigeria's property search journey.</strong>
+            <strong>HomeFind is building a clearer starting point for Nigeria&apos;s property search journey.</strong>
             <div className="case-conclusion-footer"><span>HOMEFIND / PRODUCT CASE STUDY</span><span>LAGOS, NIGERIA</span></div>
           </section>
         </div>
