@@ -844,3 +844,49 @@ body,p,li,input,textarea,select,button {
   letter-spacing: .13em;
   text-transform: uppercase;
 }
+
+
+/* Arinade AI case-study visual system */
+.arinade-case-study-page{--case-paper:#090714;--case-ink:#F5F1FF;--case-muted:#B8AECF;--case-line:rgba(202,177,255,.17);--case-lilac:#A875FF;--case-mint:#8C64FF;--case-aqua:#D64EBD;background:#090714;color:#F5F1FF;font-family:var(--font-sans)}
+.arinade-case-study-page .detail-back{color:#C3A5FF}
+.arinade-case-study-page .case-study-progress{background:rgba(255,255,255,.08)}
+.arinade-case-study-page .case-study-progress span{background:linear-gradient(90deg,#7952FF,#B65DFF,#F05CA8)}
+.arinade-case-study-page .case-eyebrow,.arinade-case-study-page .case-section-index,.arinade-case-study-page .case-overline,.arinade-case-study-page .case-cover-meta span,.arinade-case-study-page .case-visual-language span,.arinade-case-study-page .ui-label,.arinade-case-study-page .case-feature-top,.arinade-case-study-page .case-tech-panel>div>span,.arinade-case-study-page .case-role>span,.arinade-case-study-page .case-conclusion-footer{color:#B7A5D7}
+.arinade-case-study-page .case-hero{border-color:var(--case-line)}
+.arinade-case-study-page .case-hero h1 span{color:#B18AFF}
+.arinade-case-study-page .case-hero h1 i{color:#F06CB6}
+.arinade-case-study-page .case-lede,.arinade-case-study-page .case-section-heading>p,.arinade-case-study-page .case-prose-grid p,.arinade-case-study-page .case-feature>p,.arinade-case-study-page .case-feature li,.arinade-case-study-page .case-timeline p,.arinade-case-study-page .case-challenge-list p,.arinade-case-study-page .case-tech-copy p,.arinade-case-study-page .case-conclusion>p{color:#B8AECF}
+.arinade-case-study-page .case-tags span{border-color:var(--case-line);color:#E8DFFF;background:rgba(128,83,205,.10)}
+.arinade-case-study-page .case-vision{background:linear-gradient(120deg,rgba(105,68,186,.22),rgba(196,67,159,.10));border-color:rgba(173,129,255,.25)}
+.arinade-case-study-page .case-vision>span,.arinade-case-study-page .case-problem-solution article>span{color:#C39DFF}
+.arinade-case-study-page .case-problem-solution article,.arinade-case-study-page .case-feature,.arinade-case-study-page .case-tech-panel,.arinade-case-study-page .case-role{background:rgba(255,255,255,.035);border-color:var(--case-line)}
+.arinade-case-study-page .case-feature-top span:first-child,.arinade-case-study-page .case-step-number,.arinade-case-study-page .case-challenge-list>article>span{color:#BE91FF}
+.arinade-case-study-page .case-feature h3,.arinade-case-study-page .case-problem-solution h3,.arinade-case-study-page .case-timeline h3,.arinade-case-study-page .case-challenge-list h3,.arinade-case-study-page .case-tech-panel strong,.arinade-case-study-page .case-visual-language h3{color:#F5F1FF}
+.arinade-case-study-page .case-feature li:before{color:#B18AFF}
+.arinade-case-study-page .case-feature-note,.arinade-case-study-page .case-challenge-list blockquote{background:rgba(143,91,225,.10);border-color:rgba(173,129,255,.28);color:#D7C9EE}
+.arinade-case-study-page .case-challenge-list blockquote b{color:#C39DFF}
+.arinade-case-study-page .case-cover-meta{border-color:var(--case-line)}
+.arinade-case-study-page .case-cover-meta b{color:#F5F1FF}
+.arinade-case-study-page .case-tech-stack li{color:#D1C5E4}
+.arinade-case-study-page .case-conclusion{background:radial-gradient(ellipse at 80% 12%,rgba(121,82,255,.20),transparent 42%),radial-gradient(ellipse at 12% 82%,rgba(214,78,189,.12),transparent 38%)}
+.arinade-case-study-page .case-conclusion h2 em{color:#B18AFF}
+.arinade-case-study-page .case-conclusion strong{color:#F4DFFF}
+.arinade-case-study-page .case-conclusion-footer{border-color:var(--case-line)}
+.arinade-case-study-page .arinade-live-link{margin-top:24px;border:1px solid rgba(189,145,255,.35);background:linear-gradient(110deg,#7046E8 0%,#9C4CE3 55%,#D64EBD 100%);color:white;box-shadow:0 10px 32px rgba(121,82,255,.20)}
+.arinade-case-study-page .arinade-live-link:hover{box-shadow:0 14px 38px rgba(121,82,255,.32)}
+.arinade-case-study-page .arinade-hero-art{position:relative;min-height:390px;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(circle at center,rgba(119,75,231,.27),rgba(46,25,82,.14) 48%,transparent 74%)}
+.arinade-glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(176,97,255,.34),rgba(213,69,174,.12) 48%,transparent 72%);filter:blur(12px)}
+.arinade-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid rgba(178,133,255,.38);border-radius:42% 58% 52% 48%}
+.arinade-orbit-one{transform:rotate(28deg)}.arinade-orbit-two{width:88%;transform:rotate(-38deg);border-color:rgba(219,92,198,.32)}
+.arinade-mark{position:relative;display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:30% 70% 55% 45%;transform:rotate(-9deg);background:linear-gradient(145deg,#A778FF,#683AE3 58%,#D64EBD);box-shadow:0 24px 90px rgba(115,65,224,.35);font:800 clamp(74px,10vw,118px)/1 var(--font-display);color:#fff}
+.arinade-mark span{position:absolute;right:17%;top:12%;font-size:24px;color:#F5D9FF}
+.arinade-float{position:absolute;padding:10px 14px;border:1px solid rgba(202,177,255,.24);border-radius:999px;background:rgba(20,13,37,.78);color:#E9DFFF;font:9px var(--font-mono);letter-spacing:.14em;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.arinade-float-build{top:18%;left:4%}.arinade-float-research{top:19%;right:2%}.arinade-float-pitch{bottom:17%;right:8%}
+.arinade-showcase-image{margin:34px 0 26px;padding:12px;border:1px solid var(--case-line);border-radius:22px;background:rgba(255,255,255,.035)}
+.arinade-showcase-image img{display:block;width:100%;height:auto;border-radius:14px}
+.arinade-showcase-image figcaption{padding:12px 8px 3px;color:#B8AECF;font:10px var(--font-mono);letter-spacing:.06em}
+.arinade-showcase-secondary{max-width:900px;margin-inline:auto}
+.arinade-palette{display:flex;gap:9px;align-items:center;flex-wrap:wrap;max-width:180px}
+.arinade-palette span{display:block;width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.13)}
+.arinade-palette span:nth-child(1){background:#090714}.arinade-palette span:nth-child(2){background:#21113D}.arinade-palette span:nth-child(3){background:#7046E8}.arinade-palette span:nth-child(4){background:#A778FF}.arinade-palette span:nth-child(5){background:#D64EBD}.arinade-palette span:nth-child(6){background:#F5F1FF}
+@media(max-width:760px){.arinade-case-study-page .arinade-hero-art{min-height:300px}.arinade-case-study-page .arinade-showcase-image{padding:7px;border-radius:14px}.arinade-case-study-page .arinade-showcase-image img{border-radius:9px}}
