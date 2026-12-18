@@ -29,7 +29,7 @@ export const navigation = [
 
 export const products = [
   { slug: "aunty-ire-ai", name: "Aunty Ire AI", type: "AI-powered student ecosystem", status: "Live" },
-  { slug: "arinade-ai", name: "Arinade AI", type: "AI product-building workspace", status: "In development" },
+  { slug: "arinade-ai", name: "Arinade AI", type: "AI product-building workspace", status: "Live" },
   { slug: "vintage-automations", name: "Vintage Automations", type: "Business automation concept", status: "In development" },
   { slug: "pocket-ledger", name: "Pocket Ledger", type: "Student finance management concept", status: "Concept" },
   { slug: "home-find", name: "Home Find", type: "Digital product concept", status: "Concept" },
