@@ -889,4 +889,25 @@ body,p,li,input,textarea,select,button {
 .arinade-palette{display:flex;gap:9px;align-items:center;flex-wrap:wrap;max-width:180px}
 .arinade-palette span{display:block;width:48px;height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.13)}
 .arinade-palette span:nth-child(1){background:#090714}.arinade-palette span:nth-child(2){background:#21113D}.arinade-palette span:nth-child(3){background:#7046E8}.arinade-palette span:nth-child(4){background:#A778FF}.arinade-palette span:nth-child(5){background:#D64EBD}.arinade-palette span:nth-child(6){background:#F5F1FF}
+
+/* Arinade palette panel: dark surfaces and readable contrast */
+.arinade-case-study-page .case-visual-language{
+  background:linear-gradient(145deg,#10091D 0%,#160B29 58%,#1D0C30 100%);
+  border:1px solid rgba(167,108,242,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 18px 48px rgba(0,0,0,.20);
+}
+.arinade-case-study-page .case-visual-language h3{color:#F7F3FF}
+.arinade-case-study-page .case-visual-language p{color:#C9BEDD;font-size:13px;line-height:1.9}
+.arinade-case-study-page .arinade-palette span{border:1px solid rgba(255,255,255,.16);box-shadow:0 5px 16px rgba(0,0,0,.22)}
+.arinade-case-study-page .arinade-palette span:nth-child(1){background:#080611}
+.arinade-case-study-page .arinade-palette span:nth-child(2){background:#24103F}
+.arinade-case-study-page .arinade-palette span:nth-child(3){background:#713FE8}
+.arinade-case-study-page .arinade-palette span:nth-child(4){background:#A56CF2}
+.arinade-case-study-page .arinade-palette span:nth-child(5){background:#D83DB7}
+.arinade-case-study-page .arinade-palette span:nth-child(6){background:#F7F3FF}
+@media(max-width:760px){
+  .arinade-case-study-page .case-visual-language{background:linear-gradient(145deg,#10091D 0%,#160B29 58%,#1D0C30 100%);padding:24px}
+  .arinade-case-study-page .case-visual-language p{color:#C9BEDD;font-size:13px}
+}
+
 @media(max-width:760px){.arinade-case-study-page .arinade-hero-art{min-height:300px}.arinade-case-study-page .arinade-showcase-image{padding:7px;border-radius:14px}.arinade-case-study-page .arinade-showcase-image img{border-radius:9px}}
