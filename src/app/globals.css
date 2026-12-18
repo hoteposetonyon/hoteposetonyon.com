@@ -1059,3 +1059,43 @@ body,p,li,input,textarea,select,button {
  .arinade-case-study-page .arinade-showcase-image{padding:7px;border-radius:14px}
  .arinade-case-study-page .arinade-showcase-image img{border-radius:9px}
 }
+
+
+/* HomeFind case-study visual identity */
+.homefind-case-study-page{--case-paper:#F7F5EF;--case-ink:#183D2E;--case-muted:#6F776F;--case-line:rgba(24,61,46,.14);background:#F7F5EF;color:#183D2E}
+.homefind-case-study-page .detail-back{color:#315F49}
+.homefind-case-study-page .case-study-progress span{background:linear-gradient(90deg,#174B35,#C8A83D)}
+.homefind-case-study-page .case-eyebrow,.homefind-case-study-page .case-section-index,.homefind-case-study-page .case-overline,.homefind-case-study-page .case-cover-meta span,.homefind-case-study-page .case-visual-language span,.homefind-case-study-page .case-tech-panel>div>span,.homefind-case-study-page .case-role>span{color:#7B806F}
+.homefind-case-study-page .case-hero,.homefind-case-study-page .case-section,.homefind-case-study-page .case-cover-meta{border-color:rgba(24,61,46,.15)}
+.homefind-case-study-page .case-hero h1,.homefind-case-study-page .case-section-heading h2,.homefind-case-study-page .case-conclusion h2{color:#183D2E}
+.homefind-case-study-page .case-hero h1 span{color:#34724F}
+.homefind-case-study-page .case-hero h1 i,.homefind-case-study-page .case-section-heading h2 em,.homefind-case-study-page .case-conclusion h2 em{color:#B89A37}
+.homefind-case-study-page .case-tagline,.homefind-case-study-page .case-cover-meta b,.homefind-case-study-page .case-feature h3,.homefind-case-study-page .case-problem-solution h3,.homefind-case-study-page .case-timeline h3,.homefind-case-study-page .case-tech-panel strong,.homefind-case-study-page .case-visual-language h3{color:#183D2E}
+.homefind-case-study-page .case-lede,.homefind-case-study-page .case-section-heading>p,.homefind-case-study-page .case-prose-grid p,.homefind-case-study-page .case-feature>p,.homefind-case-study-page .case-feature li,.homefind-case-study-page .case-timeline p,.homefind-case-study-page .case-tech-copy p,.homefind-case-study-page .case-conclusion>p{color:#687168}
+.homefind-case-study-page .case-tags span{background:#FFFEFA;border-color:rgba(24,61,46,.14);color:#315F49}
+.homefind-case-study-page .case-vision{background:linear-gradient(115deg,#E6EEE5,#F5F0DF);border:1px solid rgba(24,61,46,.10)}
+.homefind-case-study-page .case-vision>span,.homefind-case-study-page .case-problem-solution article>span{color:#A1842F}
+.homefind-case-study-page .case-vision p{color:#183D2E}
+.homefind-case-study-page .case-problem-solution article,.homefind-case-study-page .case-feature,.homefind-case-study-page .case-tech-panel,.homefind-case-study-page .case-role,.homefind-case-study-page .case-visual-language{background:#FFFEFA;border-color:rgba(24,61,46,.12)}
+.homefind-case-study-page .case-feature-top span:first-child,.homefind-case-study-page .case-step-number,.homefind-case-study-page .case-challenge-list>article>span{color:#34724F}
+.homefind-case-study-page .case-feature li:before{color:#B89A37}
+.homefind-case-study-page .case-tech-stack li,.homefind-case-study-page .case-role small{color:#687168}
+.homefind-case-study-page .case-conclusion{background:linear-gradient(135deg,#F7F5EF,#E8EFE7 65%,#F2EDDA)}
+.homefind-case-study-page .case-conclusion strong{color:#183D2E}
+.homefind-case-study-page .case-conclusion-footer{border-color:rgba(24,61,46,.15);color:#687168}
+.homefind-case-study-page .homefind-hero-art{position:relative;min-height:340px;overflow:hidden;border-radius:28px;background:linear-gradient(145deg,#123F2D 0%,#1D5A3E 58%,#0F3327 100%);display:grid;place-items:center;isolation:isolate}
+.homefind-case-study-page .homefind-sun{position:absolute;width:240px;height:240px;border-radius:50%;right:7%;top:3%;background:radial-gradient(circle at 35% 30%,#F7E7A9,#C9A94B 55%,rgba(201,169,75,.05) 72%);opacity:.92}
+.homefind-case-study-page .homefind-house{position:relative;width:180px;height:130px;margin-top:45px;background:#F8F5EA;border-radius:8px 8px 4px 4px;box-shadow:0 24px 45px rgba(0,0,0,.25)}
+.homefind-case-study-page .homefind-house:before{content:"";position:absolute;width:132px;height:132px;left:24px;top:-65px;background:#E9E4D4;transform:rotate(45deg);border-radius:8px;z-index:-1;border-top:8px solid #C6A541;border-left:8px solid #C6A541}
+.homefind-case-study-page .homefind-house span{position:absolute;left:22px;bottom:0;width:42px;height:70px;background:#315F49;border-radius:20px 20px 0 0}
+.homefind-case-study-page .homefind-house i{position:absolute;right:22px;bottom:28px;width:48px;height:42px;background:#D6E5D9;border:4px solid #315F49}
+.homefind-case-study-page .homefind-house b{position:absolute;right:36px;bottom:0;width:24px;height:46px;background:#B89A37}
+.homefind-case-study-page .homefind-hero-label{position:absolute;bottom:25px;left:24px;color:#F6F2E6;font:10px var(--font-mono);letter-spacing:.16em}
+.homefind-case-study-page .homefind-palette{display:flex;gap:10px;flex-wrap:wrap;max-width:190px}
+.homefind-case-study-page .homefind-palette span{display:block;width:48px;height:48px;border-radius:13px;border:1px solid rgba(24,61,46,.12)}
+.homefind-case-study-page .homefind-palette span:nth-child(1){background:#174B35}
+.homefind-case-study-page .homefind-palette span:nth-child(2){background:#F7F5EF}
+.homefind-case-study-page .homefind-palette span:nth-child(3){background:#FFFEFA}
+.homefind-case-study-page .homefind-palette span:nth-child(4){background:#C8A83D}
+.homefind-case-study-page .homefind-palette span:nth-child(5){background:#DCE8DE}
+@media(max-width:760px){.homefind-case-study-page .homefind-hero-art{min-height:270px}}
