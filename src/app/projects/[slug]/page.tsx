@@ -277,7 +277,7 @@ export default async function ProjectPage({ params }: Props) {
               <article><span className="case-step-number">01</span><div><h3>Start with a location</h3><p>Visitors enter a city, area or street to focus the search around where they want to be.</p></div></article>
               <article><span className="case-step-number">02</span><div><h3>Select the property type</h3><p>They choose the relevant category—residential, student accommodation, land or commercial—and whether they are looking to rent or buy.</p></div></article>
               <article><span className="case-step-number">03</span><div><h3>Scan the available options</h3><p>Visual cards bring photographs, price, location and key property details together for faster comparison.</p></div></article>
-              <article><span className="case-step-number">04</span><div><h3>Refine the shortlist</h3><p>Budget, room and amenity filters help narrow the results around the visitor's requirements.</p></div></article>
+              <article><span className="case-step-number">04</span><div><h3>Refine the shortlist</h3><p>Budget, room and amenity filters help narrow the results around the visitor&apos;s requirements.</p></div></article>
               <article><span className="case-step-number">05</span><div><h3>Consider affordability</h3><p>Rent and mortgage calculators add financial context to the property decision.</p></div></article>
             </div>
           </section>
