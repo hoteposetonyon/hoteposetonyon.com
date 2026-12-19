@@ -376,7 +376,6 @@ export default async function ProjectPage({ params }: Props) {
               <p className="case-tagline">More than an AI assistant. A smarter way to navigate student life.</p>
               <p className="case-lede">An AI-powered student ecosystem bringing academic assistance, research, learning, writing and everyday productivity into one connected experience.</p>
               <div className="case-tags"><span>AI Application</span><span>EdTech</span><span>SaaS</span><span>Productivity</span></div>
-              <a className="button button-primary case-live-link" href="https://auntyire.base44.app" target="_blank" rel="noopener noreferrer">Visit live application <span aria-hidden="true">↗</span></a>
             </div>
             <div className="case-hero-art" aria-label="Abstract illustration representing connected student tools">
               <div className="case-orbit orbit-a" /><div className="case-orbit orbit-b" /><div className="case-orbit orbit-c" />
