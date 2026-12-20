@@ -88,6 +88,41 @@ export default function WritingPage() {
           </div>
         </section>
 
+        <section className="writing-index-section writing-publication-section" aria-labelledby="open-column-title">
+          <div className="writing-index-heading">
+            <div>
+              <p className="section-kicker">External publication / The Open Column</p>
+              <h2 id="open-column-title">The Open <span className="gradient-text">Column.</span></h2>
+            </div>
+            <p>Independent commentary and analysis on society, public affairs, the economy and human rights. Published on WordPress.</p>
+          </div>
+          <div className="writing-index-list">
+            <a className="writing-index-item" href="https://opencolumnjournal.wordpress.com/2026/12/09/jungle-justice-institutional-failure-fundamental-human-rights/" target="_blank" rel="noreferrer">
+              <span className="writing-index-number">01</span>
+              <span className="writing-index-main">
+                <span className="writing-index-category">Human rights · Justice · Nigeria</span>
+                <span className="writing-index-title">Jungle Justice: A Legitimate Response to Institutional Failure or a Violation of Fundamental Human Rights?</span>
+                <span className="writing-index-description">An examination of mob justice in Nigeria, institutional distrust and the fundamental rights and due-process principles it violates.</span>
+              </span>
+              <span className="writing-index-focus">The Open Column</span>
+              <span className="writing-index-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a className="writing-index-item" href="https://opencolumnjournal.wordpress.com/2026/12/09/nigerias-oil-dependence-road-to-diversification/" target="_blank" rel="noreferrer">
+              <span className="writing-index-number">02</span>
+              <span className="writing-index-main">
+                <span className="writing-index-category">Energy · Economy · Nigeria</span>
+                <span className="writing-index-title">How Did We Get Here? Nigeria’s Oil Dependence and the Road to Diversification</span>
+                <span className="writing-index-description">A reflection on Nigeria’s dependence on crude oil and the need to rebuild a diversified economy.</span>
+              </span>
+              <span className="writing-index-focus">The Open Column</span>
+              <span className="writing-index-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div className="writing-publication-link">
+            <a className="button button-secondary" href="https://opencolumnjournal.wordpress.com" target="_blank" rel="noreferrer">Visit The Open Column ↗</a>
+          </div>
+        </section>
+
         <footer className="writing-endnote">
           <div>
             <p className="section-kicker">Beyond this collection</p>
