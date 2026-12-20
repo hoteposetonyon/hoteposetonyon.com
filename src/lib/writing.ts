@@ -28,15 +28,6 @@ export const writingWorks: WritingWork[] = [
     file: "evolution-of-advertising",
   },
   {
-    slug: "africa-un-security-council",
-    number: "03",
-    title: "Africa and the UN Security Council: Permanent Seats, Veto Power and the Reform Debate",
-    category: "Political analysis",
-    description: "An exploration of Africa's representation in the United Nations Security Council and the debate around permanent membership, veto power and institutional reform.",
-    focus: "Africa · Global governance · Diplomacy",
-    file: "africa-un-security-council",
-  },
-  {
     slug: "nigerian-youths-political-apathy",
     number: "04",
     title: "Nigerian Youths and Political Apathy: Lessons to Be Learned from Serbia Youths",
@@ -44,15 +35,6 @@ export const writingWorks: WritingWork[] = [
     description: "A reflection on youth participation in Nigerian politics, the barriers that discourage involvement, and lessons drawn from youth movements in Serbia.",
     focus: "Youth · Politics · Civic participation",
     file: "nigerian-youths-political-apathy",
-  },
-  {
-    slug: "us-as-the-world-police",
-    number: "05",
-    title: "US as the World Police: An Agenda to Global Dictatorship",
-    category: "Opinion essay",
-    description: "A critical opinion piece examining American influence in international affairs through the lenses of sovereignty, power and the international rule of law.",
-    focus: "International relations · Power · Sovereignty",
-    file: "us-as-the-world-police",
   },
   {
     slug: "the-three-princes-of-cyprus",
